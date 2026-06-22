@@ -54,6 +54,10 @@ export interface SimConfig {
   SPLAT_FORCE: number;
   /** Radial fan-out push on impact. */
   RADIAL_PUSH: number;
+  /** Cup-tilt body force, x component (normalized −1..1; 0 = level). */
+  TILT_X: number;
+  /** Cup-tilt body force, y component (normalized −1..1; 0 = level). */
+  TILT_Y: number;
   /** Foam absorption in the display composite. */
   FOAM_ABSORPTION: number;
   /** Pitcher height: 0 = low (visible "draw"), 1 = high (invisible "fill"). */
@@ -103,9 +107,11 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   PRESSURE: 1,
   PRESSURE_ITERATIONS: 20,
   CURL: 0,
-  SPLAT_RADIUS: 4.0,
-  SPLAT_FORCE: 100,
+  SPLAT_RADIUS: 5.0,
+  SPLAT_FORCE: 60,
   RADIAL_PUSH: 0.25,
+  TILT_X: 0,
+  TILT_Y: 0,
   FOAM_ABSORPTION: 1.0,
   PITCHER_HEIGHT: 0.05,
   MASK_HARDEN: 0.3,
@@ -114,7 +120,7 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   SPECULAR_CLAMP: 0.48,
   MILK_OPACITY: 1.0,
   CREMA_STRENGTH: 0.0,
-  VALLEY_STRENGTH: 0.9,
+  VALLEY_STRENGTH: 1.0,
   PAUSED: false,
   RIM_THICKNESS_FRAC: 0.04,
   RIM_COLOR: { r: 0.92, g: 0.88, b: 0.82 },
@@ -136,6 +142,14 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
  * aspect. Tune visually against the original (≈ 0.09–0.12).
  */
 const SPLAT_CUP_RADIUS_FRACTION = 0.1;
+
+/**
+ * Cup-tilt body-force strength (velocity units per second at full tilt). Tuned
+ * so a leaning cup nudges the whole pool noticeably without overpowering the
+ * pour. Applied across the cup each frame, scaled by `dt` and the normalized
+ * `TILT_X`/`TILT_Y`.
+ */
+const TILT_FORCE = 6.0;
 
 /** Cup geometry in UV space (ellipse so it stays circular under any aspect). */
 export interface CupParams {
@@ -742,6 +756,40 @@ export function createFluidSimulator({
     }
   }
 
+  /**
+   * Apply the cup-tilt body force: a gentle, cup-wide directional velocity that
+   * makes the pool (and the pattern in it) lean the way the cup is tilted.
+   * Reuses the velocity-only path of the splat shader — no dye is deposited.
+   * @param dt - Frame delta in seconds.
+   */
+  function applyTilt(dt: number) {
+    if (config.TILT_X === 0 && config.TILT_Y === 0) return;
+    const extent = cupParams.radiusUV[1] * 0.9;
+    const radius = extent * extent;
+    const force = TILT_FORCE * dt;
+    splatProgram.bind();
+    gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
+    gl.uniform1f(
+      splatProgram.uniforms.uAspectRatio,
+      gl.drawingBufferWidth / gl.drawingBufferHeight,
+    );
+    gl.uniform2f(splatProgram.uniforms.uPoint, cupParams.center[0], cupParams.center[1]);
+    gl.uniform1f(splatProgram.uniforms.uMaskMode, 0.0);
+    gl.uniform1f(splatProgram.uniforms.uRadialMode, 0.0);
+    gl.uniform1f(splatProgram.uniforms.uHeightFactor, 0.0);
+    gl.uniform2f(splatProgram.uniforms.uPourDir, 0.0, -1.0);
+    gl.uniform3f(
+      splatProgram.uniforms.uColor,
+      config.TILT_X * force,
+      config.TILT_Y * force,
+      0.0,
+    );
+    gl.uniform1f(splatProgram.uniforms.uRadius, radius);
+    setCupUniforms(splatProgram);
+    blit(velocity.write);
+    velocity.swap();
+  }
+
   function drawDisplay() {
     displayProgram.bind();
     const u = displayProgram.uniforms;
@@ -822,6 +870,10 @@ export function createFluidSimulator({
 
   function step(dt: number) {
     gl.disable(gl.BLEND);
+
+    // Cup tilt is injected before the pressure projection so it's made
+    // incompressible like any other force in the velocity field.
+    applyTilt(dt);
 
     if (config.CURL !== 0) {
       curlProgram.bind();

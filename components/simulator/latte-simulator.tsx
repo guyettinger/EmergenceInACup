@@ -5,7 +5,12 @@ import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion"
 import { SimulatorControls } from "./simulator-controls";
 import { SimulatorFallback } from "./simulator-fallback";
 import { useFluidSimulator } from "./use-fluid-simulator";
-import { DEFAULT_PARAMS, type SimulatorParams } from "./types";
+import {
+  DEFAULT_APPEARANCE_PARAMS,
+  DEFAULT_POUR_PARAMS,
+  type AppearanceParams,
+  type PourParams,
+} from "./types";
 
 /**
  * The Section 5 payoff: an interactive WebGL latte-pour simulator. Manages the
@@ -15,10 +20,14 @@ import { DEFAULT_PARAMS, type SimulatorParams } from "./types";
  */
 export function LatteSimulator() {
   const reduced = usePrefersReducedMotion();
-  const [params, setParams] = useState<SimulatorParams>(DEFAULT_PARAMS);
+  const [pour, setPour] = useState<PourParams>(DEFAULT_POUR_PARAMS);
+  const [appearance, setAppearance] = useState<AppearanceParams>(
+    DEFAULT_APPEARANCE_PARAMS,
+  );
 
   const { canvasRef, supported, pourDemo, reset } = useFluidSimulator({
-    params,
+    pour,
+    appearance,
     enabled: !reduced,
   });
 
@@ -49,9 +58,13 @@ export function LatteSimulator() {
 
       <div className="flex flex-col gap-5">
         <SimulatorControls
-          params={params}
-          onChange={(key, value) =>
-            setParams((prev) => ({ ...prev, [key]: value }))
+          pour={pour}
+          appearance={appearance}
+          onPourChange={(key, value) =>
+            setPour((prev) => ({ ...prev, [key]: value }))
+          }
+          onAppearanceChange={(key, value) =>
+            setAppearance((prev) => ({ ...prev, [key]: value }))
           }
         />
         {!showFallback ? (
@@ -74,7 +87,10 @@ export function LatteSimulator() {
         ) : null}
         <button
           type="button"
-          onClick={() => setParams(DEFAULT_PARAMS)}
+          onClick={() => {
+            setPour(DEFAULT_POUR_PARAMS);
+            setAppearance(DEFAULT_APPEARANCE_PARAMS);
+          }}
           className="text-sm font-medium text-muted underline underline-offset-2 hover:text-crema"
         >
           Reset controls to defaults

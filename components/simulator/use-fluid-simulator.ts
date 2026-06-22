@@ -10,12 +10,15 @@ import {
   type SimConfig,
   type SplatInput,
 } from "./fluid-engine";
-import type { SimulatorParams } from "./types";
+import { deriveSimConfig } from "./pour-mapping";
+import type { AppearanceParams, PourParams } from "./types";
 
 /** Parameters for {@link useFluidSimulator}. */
 interface UseFluidSimulatorParams {
-  /** Current user control values (applied live onto the engine config). */
-  params: SimulatorParams;
+  /** Current pour parameters (translated to engine knobs via {@link deriveSimConfig}). */
+  pour: PourParams;
+  /** Current appearance parameters (applied 1:1 onto the engine config). */
+  appearance: AppearanceParams;
   /** When false, the simulator does not initialize (e.g. reduced motion). */
   enabled: boolean;
 }
@@ -32,7 +35,7 @@ interface UseFluidSimulatorResult {
   reset: () => void;
 }
 
-const DEMO_DURATION = 6500; // ms
+const DEMO_DURATION = 18000; // ms
 
 /**
  * Sets up and drives the PourMyFriends fluid simulator on a canvas: WebGL
@@ -43,7 +46,8 @@ const DEMO_DURATION = 6500; // ms
  * @returns Canvas ref, support flag, and demo/reset controls.
  */
 export function useFluidSimulator({
-  params,
+  pour,
+  appearance,
   enabled,
 }: UseFluidSimulatorParams): UseFluidSimulatorResult {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -56,10 +60,11 @@ export function useFluidSimulator({
   );
   const [supported, setSupported] = useState<boolean>(true);
 
-  // Apply live control changes onto the config object the engine reads.
+  // Apply live control changes onto the config object the engine reads. Pour
+  // params are translated to engine knobs; appearance params map straight on.
   useEffect(() => {
-    Object.assign(configRef.current, params);
-  }, [params]);
+    Object.assign(configRef.current, deriveSimConfig(pour), appearance);
+  }, [pour, appearance]);
 
   const pourDemo = useCallback(() => {
     simRef.current?.reset();
@@ -67,7 +72,7 @@ export function useFluidSimulator({
     demoRef.current = {
       active: true,
       start: performance.now(),
-      prev: { x: 0.5, y: 0.66 },
+      prev: { x: 0.5, y: 0.26 },
     };
   }, []);
 
@@ -190,15 +195,38 @@ export function useFluidSimulator({
         return;
       }
       const t = elapsed / DEMO_DURATION;
+      // UV space is y-up (y = 1 is the top of the cup, the "far" side; y = 0 is
+      // the bottom, the "near" side toward the viewer). A rosetta is poured by
+      // laying stacked leaves while easing the pitcher away, then pulling a thin
+      // stem back through them toward the viewer so the leaf tips fan downward.
+      const BASE = 0.08; // settle the rounded apex first
+      const WIGGLE_END = 0.85; // wiggle through here, then drag the stem (a quick final pull)
       let next: { x: number; y: number };
-      if (t < 0.78) {
-        // Wiggle side to side while easing the pour toward the front.
-        const wiggle = Math.sin(elapsed * 0.012) * 0.14;
-        next = { x: 0.5 + wiggle, y: 0.66 - t * 0.16 };
+      if (t < BASE) {
+        // Settle the rounded apex near the bottom (near side).
+        next = { x: 0.5, y: 0.26 };
+      } else if (t < WIGGLE_END) {
+        // Wiggle side to side while easing the pour up toward the far side. A
+        // narrow-wide-narrow envelope gives the leaf silhouette (small apex on
+        // the bottom, widest in the middle, narrowing to the tail). The leaves
+        // are laid flat here; their curve comes from the stem drag below.
+        const v = (t - BASE) / (WIGGLE_END - BASE); // 0 (bottom) → 1 (top)
+        const periods = 7; // many thin leaves
+        const theta = v * Math.PI * 2 * periods;
+        const env = Math.exp(-1.5 * v); // leaves shrink exponentially, bottom → top
+        const amplitude = 0.29 * env;
+        const wiggle = Math.sin(theta) * amplitude;
+        const curve = 0.1 * env; // arc the leaf tips upward, scaled by leaf size
+        next = {
+          x: 0.5 + wiggle,
+          y: 0.24 + v * 0.5 + curve * Math.abs(Math.sin(theta)), // 0.24 → 0.74
+        };
       } else {
-        // Pull a stem straight up the middle to finish the leaf.
-        const k = (t - 0.78) / 0.22;
-        next = { x: 0.5, y: 0.34 + k * 0.42 };
+        // Drag a thin stem from the far side down through the whole pattern to
+        // the apex — this pulls the leaf tips down into their curved arcs and
+        // leaves the tail at the top.
+        const k = (t - WIGGLE_END) / (1 - WIGGLE_END);
+        next = { x: 0.5, y: 0.74 - k * 0.52 }; // 0.74 → 0.22 (drag down)
       }
       emitStroke(demo.prev, next, 1);
       demo.prev = next;

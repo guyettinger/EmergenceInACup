@@ -125,7 +125,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Change the rules. Watch the pattern change with them.",
     body: [
       {
-        text: "This is a real fluid simulation. You set the initial conditions — pour height, speed, angle, flow rate, milk temperature — and the pattern emerges from the physics, not from a script. Pour slowly and it blends; pour faster and structure appears, just as the research describes.",
+        text: "This is a real fluid simulation. You set the initial conditions — pour height, speed, angle, flow rate, milk temperature — and the pattern emerges from the physics, not from a script. Pour slowly and it blends; pour faster and structure appears, just as the research describes. (The temperature knob is a stand-in for how warmth thins the milk — an intuition to play with, not a measured number.)",
         cites: ["nature-2017", "smithsonian-2017"],
       },
     ],
