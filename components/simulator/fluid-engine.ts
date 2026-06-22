@@ -127,6 +127,16 @@ export const DEFAULT_SIM_CONFIG: SimConfig = {
   CUP_BACKGROUND_COLOR: { r: 25 / 255, g: 15 / 255, b: 8 / 255 },
 };
 
+/**
+ * Splat 1/e radius as a fraction of the cup radius, at the default
+ * {@link DEFAULT_SIM_CONFIG}.SPLAT_RADIUS. The original PourMyFriends ran
+ * full-screen portrait, where the splat (scaled to canvas height) was ~2x
+ * larger relative to the cup (scaled to the short edge) than on this square
+ * canvas. Sizing splats relative to the cup radius reproduces that look on any
+ * aspect. Tune visually against the original (≈ 0.09–0.12).
+ */
+const SPLAT_CUP_RADIUS_FRACTION = 0.1;
+
 /** Cup geometry in UV space (ellipse so it stays circular under any aspect). */
 export interface CupParams {
   /** Cup center in UV. */
@@ -655,7 +665,15 @@ export function createFluidSimulator({
     radialForce: number,
     heightFactor: number,
   ) {
-    const radius = radiusPct / 10000.0;
+    // Cup-relative splat size (was `radiusPct / 10000.0`, which tied size to
+    // canvas height and so shrank on this square canvas vs. the original
+    // portrait phone).
+    const cupRadiusUV = cupParams.radiusUV[1];
+    // Normalize against the DEFAULT (not live config) so the "Pour width"
+    // control still scales size: radiusPct ∝ SPLAT_RADIUS, extent ∝ sqrt(radiusPct).
+    const sizeScale = Math.sqrt(radiusPct / DEFAULT_SIM_CONFIG.SPLAT_RADIUS);
+    const extent = SPLAT_CUP_RADIUS_FRACTION * cupRadiusUV * sizeScale;
+    const radius = extent * extent;
     splatProgram.bind();
     gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
     gl.uniform1f(
