@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Espresso / latte design tokens.
+ * RGB values for espresso, crema, milk, milk-rim, specular, rim and rim-shadow
+ * are derived directly from the PourMyFriends fluid-shader uniforms
+ * (see content/research and CLAUDE.md). Tailwind v4 exposes every `--color-*`
+ * token here as `bg-*`, `text-*`, `border-*`, etc.
+ */
+@theme {
+  --color-espresso: #381f0d; /* deepest crema brown — near-black */
+  --color-espresso-ink: #241308; /* primary body text */
+  --color-crema: #7a4a24; /* crema brown — primary accent */
+  --color-crema-deep: #40261a; /* crema tint */
+  --color-milk: #fffaf5; /* milk — card/surface */
+  --color-foam: #ebe0d1; /* foam off-white — borders/dividers */
+  --color-cream: #f7efe4; /* page background */
+  --color-milk-rim: #73471f; /* warm rim accent */
+  --color-rim-shadow: #594738; /* shadow band / strong muted */
+  --color-specular: #fff7eb; /* highlight */
+  --color-muted: #6b5341; /* muted text (AA on cream) */
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: var(--color-cream);
+  --foreground: var(--color-espresso-ink);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Generous, readable defaults for long-form reading comfort. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Smooth anchor scrolling for the jump-to-section nav — disabled below for
+   users who prefer reduced motion. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Accessibility: honor prefers-reduced-motion globally as a safety net.
+   Components additionally gate motion via the useReducedMotion hook. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus across the app. */
+:focus-visible {
+  outline: 2px solid var(--color-milk-rim);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

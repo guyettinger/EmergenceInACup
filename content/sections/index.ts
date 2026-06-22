@@ -1,0 +1,168 @@
+import type { SectionContent, SectionId } from "./types";
+
+/**
+ * All section content, in narrative order. Copy derives from the validated
+ * research doc (`content/research/latte-emergence.md`); scientific sentences
+ * carry citation IDs.
+ */
+export const SECTIONS: Record<SectionId, SectionContent> = {
+  hero: {
+    id: "hero",
+    navLabel: "Start",
+    kicker: "Emergence in a Cup",
+    title: "The heart in your latte",
+    lede: "Nobody draws it. It draws itself.",
+    body: [
+      {
+        text: "A barista decides only a few things — where to pour, how fast, how high, at what angle. They never place a single bubble. Yet a heart, a fern, a tulip appears. The pattern organizes itself out of simple physics.",
+        cites: ["wikipedia-latte-art", "nature-2017"],
+      },
+      {
+        text: "That is emergence: simple local rules, followed by countless tiny parts, adding up to a complex global pattern. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
+      },
+    ],
+  },
+
+  history: {
+    id: "history",
+    navLabel: "History",
+    kicker: "A Short History",
+    title: "A young art on very old physics.",
+    body: [
+      {
+        text: "Latte art is only a few decades old. It appeared once espresso machines could whip milk into silky “microfoam,” independently in Italy and in Seattle in the 1980s and ’90s.",
+        cites: ["wikipedia-latte-art"],
+      },
+      {
+        text: "In Seattle, David Schomer made it famous — the heart was his signature by 1989, and he worked out the rosetta in 1992 from a photo he saw at an Italian café. In Italy, Luigi Lupi spread it through instructional videos; the two later collaborated across the Atlantic.",
+        cites: ["wikipedia-latte-art"],
+      },
+    ],
+  },
+
+  micro: {
+    id: "micro",
+    navLabel: "Micro",
+    kicker: "The Micro Level",
+    title: "Meet the agents.",
+    lede: "Thousands of tiny parts, each obeying the same simple rules.",
+    body: [
+      {
+        text: "Zoom in and a latte is a crowd. The “agents” are microfoam — milk steamed into countless tiny, even bubbles held together by milk proteins — floating on espresso topped with crema, a foam of coffee oils, gas, and fine solids.",
+        cites: ["livescience-2016", "wikipedia-latte-art"],
+      },
+      {
+        text: "No agent can see the whole cup. Each just follows local rules: float if you're lighter than your surroundings, sink if you're heavier, and hold your neighbors with surface tension.",
+        cites: ["livescience-2016"],
+      },
+    ],
+    conceptsIntro:
+      "Every particle you just watched obeys the same simple rules:",
+    concepts: [
+      {
+        term: "Density & buoyancy",
+        plain: "The lighter microfoam rose and the heavier coffee sank — which is why the white settles on top instead of mixing in.",
+        cites: ["livescience-2016"],
+      },
+      {
+        term: "Surface tension",
+        plain: "Watch the foam: its films pull on each other, so it gathers into one connected skin rather than scattered specks.",
+        cites: ["livescience-2016"],
+      },
+      {
+        term: "Local, not global",
+        plain: "No particle could see the whole cup. Each reacted only to its neighbours — there was no master plan, and that's the whole point.",
+      },
+    ],
+  },
+
+  macro: {
+    id: "macro",
+    navLabel: "Macro",
+    kicker: "The Macro Level",
+    title: "How a pattern appears from chaos.",
+    lede: "Local rules, repeated a million times, become a shape.",
+    body: [
+      {
+        text: "Those same rules — float, sink, hold your neighbours — don't stop at the micro level. Run them across the millions of foam bubbles in a single pour and something new appears: the white-on-brown contrast snaps into a shape nobody drew — a heart, a fern. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to. The edges only stay crisp when the pour is gentle enough that milk and coffee glide past each other in smooth sheets instead of churning together — laminar flow, a helpful way to picture why sharp boundaries survive.",
+        cites: ["wikipedia-latte-art", "nature-2017"],
+      },
+      {
+        text: "Here's the catch: the rules never change — only the starting point does. Because the flow is nonlinear, a hair's difference in where or how fast the milk goes in sends everything down a completely different path — a crisp rosetta, or a muddy blob. Same rules, tiny nudge, an entirely different shape.",
+        cites: ["nature-2017"],
+      },
+      {
+        text: "The same idea has one last trick, and it's the one scientists find most striking. Pour espresso into warm milk fast enough and it doesn't blend — it organizes itself into clean horizontal stripes, a layered latte. The local rule is simple: every bit of liquid seeks the level that matches its own density. No single drop is trying to build a stripe — but let every drop do that at once and the whole glass sorts itself from top to bottom. In a real glass the cool walls do one thing more, chilling the edges so the sorted layers lock into crisp, stable bands. Princeton researchers named this double-diffusive convection, and it's the same engine that layers oceans and stars.",
+        cites: ["nature-2017", "jfm-2020", "princeton-news-2017", "smithsonian-2017"],
+      },
+    ],
+    conceptsIntro:
+      "Three ideas, one engine — each is the same story: simple local rules, repeated, becoming structure.",
+    concepts: [
+      {
+        term: "Simple rules → complex pattern",
+        plain: "Floating, sinking, and spreading are dead simple. Run them across millions of bubbles and a detailed design emerges.",
+        cites: ["wikipedia-latte-art", "nature-2017"],
+      },
+      {
+        term: "Sensitivity to initial conditions",
+        plain: "The rules stay fixed, but the flow is nonlinear — so a minuscule change at the start can completely change the picture at the end.",
+        cites: ["nature-2017"],
+      },
+      {
+        term: "Double-diffusive convection",
+        plain: "Every parcel of liquid seeks the level that matches its own density; repeat that across the whole glass and it sorts into layers, which the cool walls then lock into crisp, stable bands — the same physics that layers oceans and stars.",
+        cites: ["nature-2017", "jfm-2020", "princeton-news-2017"],
+      },
+    ],
+  },
+
+  simulator: {
+    id: "simulator",
+    navLabel: "Pour",
+    kicker: "The Latte Art Simulator",
+    title: "Now you pour.",
+    lede: "Change the rules. Watch the pattern change with them.",
+    body: [
+      {
+        text: "This is a real fluid simulation. You set the initial conditions — pour height, speed, angle, flow rate, milk temperature — and the pattern emerges from the physics, not from a script. Pour slowly and it blends; pour faster and structure appears, just as the research describes.",
+        cites: ["nature-2017", "smithsonian-2017"],
+      },
+    ],
+  },
+
+  recap: {
+    id: "recap",
+    navLabel: "Recap",
+    kicker: "What You Just Learned",
+    title: "Emergence, in plain words.",
+    body: [
+      {
+        text: "You watched simple local rules — float, sink, spread — become a complex pattern with no one drawing it. You saw how a tiny change in how you pour flips the whole result. And you met double-diffusive convection turning chaos into clean layers.",
+        cites: ["nature-2017", "princeton-news-2017"],
+      },
+      {
+        text: "That's emergence. The next time a barista hands you a fern in a cup, you'll know you're holding a little physics experiment — and you can explain exactly why it works.",
+      },
+    ],
+  },
+};
+
+/**
+ * Sections in display order.
+ */
+export const SECTION_ORDER: SectionId[] = [
+  "hero",
+  "history",
+  "micro",
+  "macro",
+  "simulator",
+  "recap",
+];
+
+/**
+ * Sections that appear in the persistent jump-to nav, in order.
+ */
+export const NAV_SECTIONS: SectionContent[] = SECTION_ORDER.map(
+  (id) => SECTIONS[id],
+);
