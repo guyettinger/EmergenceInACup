@@ -10,7 +10,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     id: "hero",
     navLabel: "Start",
     kicker: "Emergence in a Cup",
-    title: "The heart in your latte",
+    title: "The heart in your latte.",
     lede: "Nobody draws it. It draws itself.",
     body: [
       {
@@ -18,7 +18,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "That is emergence: simple local rules, followed by countless tiny parts, adding up to a complex global pattern. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
+        text: "That is emergence: simple local rules, followed by countless tiny parts — scientists call them agents — adding up to a complex global pattern. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
       },
     ],
   },
@@ -48,11 +48,11 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Thousands of tiny parts, each obeying the same simple rules.",
     body: [
       {
-        text: "Zoom in and a latte is a crowd. The “agents” are microfoam — milk steamed into countless tiny, even bubbles held together by milk proteins — floating on espresso topped with crema, a foam of coffee oils, gas, and fine solids.",
+        text: "An agent is just a simple individual that follows its own local rules, with no view of the whole. Zoom in and a latte is a crowd of them: microfoam — milk steamed into countless tiny, even bubbles held together by milk proteins — floating on espresso topped with crema, a foam of coffee oils, gas, and fine solids.",
         cites: ["livescience-2016", "wikipedia-latte-art"],
       },
       {
-        text: "No agent can see the whole cup. Each just follows local rules: float if you're lighter than your surroundings, sink if you're heavier, and hold your neighbors with surface tension.",
+        text: "So no agent here can see the whole cup. Each just follows its rules: float if you're lighter than your surroundings, sink if you're heavier, and hold your neighbors with surface tension.",
         cites: ["livescience-2016"],
       },
     ],
@@ -121,7 +121,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     id: "simulator",
     navLabel: "Pour",
     kicker: "The Latte Art Simulator",
-    title: "Now you pour.",
+    title: "Pour my friends.",
     lede: "Change the rules. Watch the pattern change with them.",
     body: [
       {
