@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
+import { useInView } from "@/lib/hooks/use-in-view";
 
 const PER_GROUP = 60;
 const GROUP_A = "#fff2dc"; // foam-light pour
@@ -72,6 +73,7 @@ export function SensitivityDemo() {
   const rafRef = useRef<number>(0);
   const tRef = useRef(0);
   const reduced = usePrefersReducedMotion();
+  const inView = useInView(canvasRef);
   const [gap, setGap] = useState(0.02);
 
   const render = useCallback(
@@ -118,6 +120,7 @@ export function SensitivityDemo() {
   );
 
   useEffect(() => {
+    if (!inView) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -153,7 +156,7 @@ export function SensitivityDemo() {
     };
     rafRef.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [reduced, render]);
+  }, [inView, reduced, render]);
 
   return (
     <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">

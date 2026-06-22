@@ -211,9 +211,9 @@ export function useFluidSimulator({
         // the bottom, widest in the middle, narrowing to the tail). The leaves
         // are laid flat here; their curve comes from the stem drag below.
         const v = (t - BASE) / (WIGGLE_END - BASE); // 0 (bottom) → 1 (top)
-        const periods = 7; // many thin leaves
+        const periods = 4; // many thin leaves
         const theta = v * Math.PI * 2 * periods;
-        const env = Math.exp(-1.5 * v); // leaves shrink exponentially, bottom → top
+        const env = Math.exp(-2 * v); // leaves shrink exponentially, bottom → top
         const amplitude = 0.29 * env;
         const wiggle = Math.sin(theta) * amplitude;
         const curve = 0.1 * env; // arc the leaf tips upward, scaled by leaf size

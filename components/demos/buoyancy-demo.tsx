@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
+import { useInView } from "@/lib/hooks/use-in-view";
 
 /**
  * Which of the three agents this particle is — the three "ingredients" the
@@ -213,6 +214,7 @@ export function BuoyancyDemo() {
   const agentsRef = useRef<Agent[]>([]);
   const rafRef = useRef<number>(0);
   const reduced = usePrefersReducedMotion();
+  const inView = useInView(canvasRef);
   const [running, setRunning] = useState(true);
 
   const sizeOf = useCallback((canvas: HTMLCanvasElement) => {
@@ -232,6 +234,7 @@ export function BuoyancyDemo() {
   }, []);
 
   useEffect(() => {
+    if (!inView) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -260,7 +263,7 @@ export function BuoyancyDemo() {
     };
     rafRef.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [reduced, sizeOf, running]);
+  }, [inView, reduced, sizeOf, running]);
 
   return (
     <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">

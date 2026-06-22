@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
+import { useInView } from "@/lib/hooks/use-in-view";
 import { cn } from "@/lib/utils";
 import { LayeredLatte } from "./layered-latte";
 
@@ -270,6 +271,7 @@ export function LayeringDemo() {
   const glassRef = useRef<Glass>({ left: 0, right: 0, top: 0, bottom: 0 });
   const rafRef = useRef<number>(0);
   const reduced = usePrefersReducedMotion();
+  const inView = useInView(canvasRef);
   const [pour, setPour] = useState<Pour>("fast");
   // Bumped on every (re-)pour so the animation effect re-seeds and restarts,
   // even when the pour speed is unchanged (the "Pour again" button).
@@ -281,7 +283,7 @@ export function LayeringDemo() {
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !inView) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -306,7 +308,7 @@ export function LayeringDemo() {
     };
     rafRef.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [reduced, pour, runId]);
+  }, [inView, reduced, pour, runId]);
 
   if (reduced) {
     return (
