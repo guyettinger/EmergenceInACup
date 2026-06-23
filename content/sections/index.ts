@@ -84,29 +84,29 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Local rules, repeated a million times, become a shape.",
     body: [
       {
-        text: "Those same rules — float, sink, hold your neighbours — don't stop at the micro level. Run them across the millions of foam bubbles in a single pour and something new appears: the white-on-brown contrast snaps into a shape nobody drew — a heart, a fern. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to. The edges only stay crisp when the pour is gentle enough that milk and coffee glide past each other in smooth sheets instead of churning together — laminar flow, a helpful way to picture why sharp boundaries survive.",
+        text: "Take the rules from the last section — float, sink, hold your neighbours — and run them across the millions of foam bubbles in a single pour. Out of that, a shape builds itself: the white-on-brown contrast gathers into a heart, a fern, a tulip that nobody drew. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to. It holds its edges because a gentle pour lets milk and coffee glide past each other in smooth sheets instead of churning together — laminar flow, a helpful way to picture why a clean boundary can form at all.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "Here's the catch: the rules never change — only the starting point does. Because the flow is nonlinear, a hair's difference in where or how fast the milk goes in sends everything down a completely different path — a crisp rosetta, or a muddy blob. Same rules, tiny nudge, an entirely different shape.",
+        text: "So if the rules are always the same, what decides which shape you get? The very first instant of the pour. The flow is nonlinear, which means a hair's difference in where, how fast, or how high the milk goes in gets amplified as the shape assembles — the same rules build a crisp rosetta from one starting point and a muddy blob from a nearly identical one. The shape isn't drawn; it's set in motion, and the opening moment chooses which one grows.",
         cites: ["nature-2017"],
       },
       {
-        text: "The same idea has one last trick, and it's the one scientists find most striking. Pour espresso into warm milk fast enough and it doesn't blend — it organizes itself into clean horizontal stripes, a layered latte. The local rule is simple: every bit of liquid seeks the level that matches its own density. No single drop is trying to build a stripe — but let every drop do that at once and the whole glass sorts itself from top to bottom. In a real glass the cool walls do one thing more, chilling the edges so the sorted layers lock into crisp, stable bands. Princeton researchers named this double-diffusive convection, and it's the same engine that layers oceans and stars.",
+        text: "Shapes don't only form across the surface — they can build downward through the cup too. Pour espresso into warm milk fast enough and instead of blending it assembles into clean horizontal stripes, a layered latte. The local rule is still simple: every bit of liquid settles to the level that matches its own density. No single drop is trying to build a stripe, but let every drop do that at once and the whole glass sorts itself top to bottom. The cool walls finish the job, chilling the edges so the sorted bands lock into place and hold for minutes. Princeton researchers named this self-stacking double-diffusive convection — the same shape-building engine that layers oceans and stars.",
         cites: ["nature-2017", "jfm-2020", "princeton-news-2017", "smithsonian-2017"],
       },
     ],
     conceptsIntro:
-      "Three ideas, one engine — each is the same story: simple local rules, repeated, becoming structure.",
+      "Three facets of one shape-building engine — each is the same story: simple local rules, repeated, assembling structure.",
     concepts: [
       {
         term: "Simple rules → complex pattern",
-        plain: "Floating, sinking, and spreading are dead simple. Run them across millions of bubbles and a detailed design emerges.",
+        plain: "Floating, sinking, and spreading are dead simple. Run them across millions of bubbles and a detailed shape builds itself.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
         term: "Sensitivity to initial conditions",
-        plain: "The rules stay fixed, but the flow is nonlinear — so a minuscule change at the start can completely change the picture at the end.",
+        plain: "The rules stay fixed, but the flow is nonlinear — so the opening instant of the pour decides which shape grows: a minuscule nudge at the start can build a completely different picture at the end.",
         cites: ["nature-2017"],
       },
       {
@@ -125,7 +125,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Change the rules. Watch the pattern change with them.",
     body: [
       {
-        text: "This is a real fluid simulation. You set the initial conditions — pour height, speed, angle, flow rate, milk temperature — and the pattern emerges from the physics, not from a script. Pour slowly and it blends; pour faster and structure appears, just as the research describes. (The temperature knob is a stand-in for how warmth thins the milk — an intuition to play with, not a measured number.)",
+        text: "This is a real fluid simulation. You set the initial conditions — pour height, speed, angle, flow rate, milk temperature — and the pattern emerges from the physics, not from a script. Pour slowly and it blends; pour faster and structure appears, just as the research describes.",
         cites: ["nature-2017", "smithsonian-2017"],
       },
     ],
