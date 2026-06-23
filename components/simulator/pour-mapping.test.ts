@@ -33,7 +33,12 @@ describe("deriveSimConfig", () => {
   it("maps height, speed, and flow rate straight through", () => {
     const c = deriveSimConfig(
       // Pin temperature to the neutral 60°C so the spread factor is exactly 1.
-      withPour({ pourHeight: 0.7, pourSpeed: 320, flowRate: 6, milkTemperature: 60 }),
+      withPour({
+        pourHeight: 0.7,
+        pourSpeed: 320,
+        flowRate: 6,
+        milkTemperature: 60,
+      }),
     );
     expect(c.PITCHER_HEIGHT).toBe(0.7);
     expect(c.SPLAT_FORCE).toBe(320);
@@ -43,11 +48,15 @@ describe("deriveSimConfig", () => {
   it("makes cooler milk more viscous (higher dissipation) than warmer milk", () => {
     const cold = deriveSimConfig(withPour({ milkTemperature: 50 }));
     const hot = deriveSimConfig(withPour({ milkTemperature: 70 }));
-    expect(cold.VELOCITY_DISSIPATION!).toBeGreaterThan(hot.VELOCITY_DISSIPATION!);
+    expect(cold.VELOCITY_DISSIPATION!).toBeGreaterThan(
+      hot.VELOCITY_DISSIPATION!,
+    );
   });
 
   it("spreads warmer milk wider than cooler milk for the same flow rate", () => {
-    const cold = deriveSimConfig(withPour({ milkTemperature: 50, flowRate: 5 }));
+    const cold = deriveSimConfig(
+      withPour({ milkTemperature: 50, flowRate: 5 }),
+    );
     const hot = deriveSimConfig(withPour({ milkTemperature: 70, flowRate: 5 }));
     expect(hot.SPLAT_RADIUS!).toBeGreaterThan(cold.SPLAT_RADIUS!);
   });
@@ -66,7 +75,12 @@ describe("deriveSimConfig", () => {
 
   it("clamps outputs to the engine's tuned envelope", () => {
     const extreme = deriveSimConfig(
-      withPour({ pourHeight: 5, pourSpeed: 9000, flowRate: 100, pourAngle: 90 }),
+      withPour({
+        pourHeight: 5,
+        pourSpeed: 9000,
+        flowRate: 100,
+        pourAngle: 90,
+      }),
     );
     expect(extreme.PITCHER_HEIGHT).toBeLessThanOrEqual(1);
     expect(extreme.SPLAT_FORCE).toBeLessThanOrEqual(1000);

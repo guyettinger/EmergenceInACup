@@ -38,19 +38,19 @@ export function LatteSimulator() {
     : "Your browser doesn't support WebGL2 — here's a still latte instead.";
 
   return (
-    <div className="grid gap-6 rounded-3xl border border-foam bg-milk p-5 shadow-sm sm:p-6 lg:grid-cols-[1fr_320px]">
+    <div className="border-foam bg-milk grid gap-6 rounded-3xl border p-5 shadow-md sm:p-6 lg:grid-cols-[1fr_320px]">
       <div className="relative">
         {showFallback ? (
           <SimulatorFallback reason={fallbackReason} />
         ) : (
-          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-foam bg-espresso">
+          <div className="border-foam bg-espresso relative aspect-square w-full overflow-hidden rounded-2xl border">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full touch-none"
               aria-label="Interactive latte pour simulator. Drag on the cup to pour milk and watch patterns emerge."
               role="img"
             />
-            <p className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-espresso/70 px-3 py-1 text-xs text-foam">
+            <p className="bg-espresso/70 text-foam pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs">
               Drag on the cup to pour
             </p>
           </div>
@@ -89,7 +89,7 @@ export function LatteSimulator() {
             setPour(DEFAULT_POUR_PARAMS);
             setAppearance(DEFAULT_APPEARANCE_PARAMS);
           }}
-          className="text-sm font-medium text-muted underline underline-offset-2 hover:text-crema"
+          className="text-muted hover:text-crema text-sm font-medium underline underline-offset-2"
         >
           Reset controls to defaults
         </button>

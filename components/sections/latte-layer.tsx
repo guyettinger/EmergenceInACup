@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import { LatteBubbles, type LayerName } from "@/components/sections/latte-bubbles";
+import {
+  LatteBubbles,
+  type LayerName,
+} from "@/components/sections/latte-bubbles";
 import { cn } from "@/lib/utils";
 
 /** Maps each layer to its (statically referenced) band-background class. */

@@ -42,7 +42,7 @@ nature-2017]_
   techniques spread globally. _[wikipedia-latte-art]_
 
 **Plain-language takeaway for the app:** latte art is young (a few decades old)
-and spread through a handful of named people — but the *physics* it relies on is
+and spread through a handful of named people — but the _physics_ it relies on is
 old and universal.
 
 ---
@@ -76,12 +76,14 @@ The components that self-organize into a pattern:
 ## 4. The macro level — emergence (Section 4)
 
 ### 4.1 Simple rules → complex global patterns
+
 When microfoam is poured near the surface it floats and spreads, and the
 white-on-brown contrast **self-organizes** into a macroscopic shape (heart,
 rosetta, tulip) without the barista drawing it. The global pattern is a
 collective result of many local interactions. _[wikipedia-latte-art, nature-2017]_
 
 ### 4.2 Nonlinearity & sensitivity to initial conditions
+
 Fluid flow in the cup is **nonlinear**: small differences in pour height, speed,
 flow rate, or cup angle can lead to large differences in the final pattern — a
 clean rosetta versus a muddy blob. This sensitivity to initial conditions is a
@@ -92,6 +94,7 @@ layers appear — i.e., a small change in one input flips the macroscopic outcom
 _[nature-2017]_
 
 ### 4.3 Laminar flow & viscoelastic boundaries
+
 - **Laminar flow** — at the gentle speeds of a careful pour, the milk and coffee
   can slide past one another in smooth layers (laminar) rather than mixing
   turbulently, which is part of why sharp boundaries between light and dark can
@@ -104,6 +107,7 @@ _[nature-2017]_
   (see §6). _[analogy]_
 
 ### 4.4 Double-diffusive convection — the layered latte (the strongest result)
+
 This is the most rigorous science in the project and the conceptual anchor of the
 simulator payoff.
 
@@ -141,14 +145,14 @@ simulator payoff.
 
 ## 5. Mapping claims → app sections
 
-| App section | Claims used | Citations |
-|---|---|---|
-| 1 Hero | thesis framing | wikipedia-latte-art, nature-2017 |
-| 2 History | Italy/Seattle, Schomer, Kelly, Lupi, dates | wikipedia-latte-art |
-| 3 Micro | microfoam, crema colloid, density/buoyancy/surface tension | livescience-2016, wikipedia-latte-art |
-| 4 Macro | self-organization, sensitivity, laminar [analogy], DDC | nature-2017, jfm-2020, princeton-news-2017, smithsonian-2017 |
-| 5 Simulator | pour velocity as control parameter; mixing vs. layering | nature-2017, smithsonian-2017 |
-| 6 Recap | ties all of the above back together | (all) |
+| App section | Claims used                                                | Citations                                                    |
+| ----------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| 1 Hero      | thesis framing                                             | wikipedia-latte-art, nature-2017                             |
+| 2 History   | Italy/Seattle, Schomer, Kelly, Lupi, dates                 | wikipedia-latte-art                                          |
+| 3 Micro     | microfoam, crema colloid, density/buoyancy/surface tension | livescience-2016, wikipedia-latte-art                        |
+| 4 Macro     | self-organization, sensitivity, laminar [analogy], DDC     | nature-2017, jfm-2020, princeton-news-2017, smithsonian-2017 |
+| 5 Simulator | pour velocity as control parameter; mixing vs. layering    | nature-2017, smithsonian-2017                                |
+| 6 Recap     | ties all of the above back together                        | (all)                                                        |
 
 ---
 
@@ -169,10 +173,10 @@ simulator payoff.
    complex and hard to characterize without dedicated study. **Action:** these two
    claims are re-cast in the app as **clearly-labelled teaching analogies**
    ([analogy]), not cited measurements. Live Science is retained only for the
-   well-supported microfoam *texture/steaming* and *buoyancy* description.
+   well-supported microfoam _texture/steaming_ and _buoyancy_ description.
 3. **Added the rigorous follow-up.** Added the peer-reviewed **_Journal of Fluid
    Mechanics_ (2020)** paper (`jfm-2020`) that formalizes the layering as
-   *laterally cooled double-diffusive convection* — strengthening §4.4.
+   _laterally cooled double-diffusive convection_ — strengthening §4.4.
 4. **Removed low-quality sources.** Seed refs to Instagram reels ([4], [8]) and
    SEO coffee blogs ([3], [5], [10]–[15]) are **not used to support any
    scientific claim**. Scientific claims cite only Princeton / Nature / JFM /

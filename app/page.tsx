@@ -16,7 +16,11 @@ export default function Home() {
   return (
     <>
       <SectionNav />
-      <main className="flex w-full flex-col pb-20 lg:pb-0">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex w-full flex-col pb-20 lg:pb-0"
+      >
         <LatteLayer layer="foam">
           <Hero />
         </LatteLayer>

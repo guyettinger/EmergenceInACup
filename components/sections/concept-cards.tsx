@@ -32,11 +32,11 @@ export function ConceptCards({ concepts, intro }: ConceptCardsProps) {
       <div className={cn("grid gap-4 sm:grid-cols-2", intro && "mt-6")}>
         {concepts.map((c, i) => (
           <Reveal key={c.term} delay={i * 0.06}>
-            <article className="h-full rounded-2xl border border-foam bg-milk p-5 shadow-sm">
-              <h3 className="text-base font-semibold text-espresso-ink">
+            <article className="border-foam bg-milk h-full rounded-2xl border p-5 shadow-sm">
+              <h3 className="text-espresso-ink text-base font-semibold">
                 {c.term}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-muted">
+              <p className="text-muted mt-2 text-sm leading-6">
                 {c.plain}
                 {c.cites ? <CitationRefs ids={c.cites} /> : null}
               </p>

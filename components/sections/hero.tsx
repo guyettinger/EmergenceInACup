@@ -17,21 +17,21 @@ export function Hero() {
       className="relative flex min-h-[92vh] flex-col items-center justify-center px-6 text-center"
     >
       <Reveal>
-        <p className="text-sm font-semibold tracking-[0.3em] text-crema uppercase">
+        <p className="text-crema text-sm font-semibold tracking-[0.3em] uppercase">
           {hero.kicker}
         </p>
       </Reveal>
       <Reveal delay={0.1}>
         <h1
           id="hero-title"
-          className="mt-5 max-w-4xl text-4xl font-bold tracking-tight text-balance text-espresso-ink sm:text-6xl"
+          className="text-espresso-ink mt-5 max-w-4xl text-4xl font-bold tracking-tight text-balance sm:text-6xl"
         >
           {hero.title}
         </h1>
       </Reveal>
       {hero.lede ? (
         <Reveal delay={0.2}>
-          <p className="mt-5 text-xl text-muted sm:text-2xl">{hero.lede}</p>
+          <p className="text-muted mt-5 text-xl sm:text-2xl">{hero.lede}</p>
         </Reveal>
       ) : null}
       <Reveal delay={0.3}>
@@ -47,7 +47,7 @@ export function Hero() {
       <Reveal delay={0.5}>
         <a
           href="#history"
-          className="mt-12 inline-flex flex-col items-center gap-1 text-sm font-medium text-crema"
+          className="text-crema mt-12 inline-flex flex-col items-center gap-1 text-sm font-medium"
         >
           Start scrolling
           <span aria-hidden className="animate-bounce text-lg">

@@ -13,7 +13,7 @@ interface SimulatorFallbackProps {
  */
 export function SimulatorFallback({ reason }: SimulatorFallbackProps) {
   return (
-    <div className="flex aspect-square w-full flex-col items-center justify-center rounded-2xl border border-foam bg-espresso">
+    <div className="border-foam bg-espresso flex aspect-square w-full flex-col items-center justify-center rounded-2xl border">
       <svg
         viewBox="0 0 200 200"
         className="h-3/4 w-3/4"
@@ -21,7 +21,14 @@ export function SimulatorFallback({ reason }: SimulatorFallbackProps) {
         aria-label="A latte with a poured leaf pattern in milk foam on espresso crema."
       >
         <circle cx="100" cy="100" r="92" fill="#3a2412" />
-        <circle cx="100" cy="100" r="92" fill="none" stroke="#ebe0d1" strokeWidth="3" />
+        <circle
+          cx="100"
+          cy="100"
+          r="92"
+          fill="none"
+          stroke="#ebe0d1"
+          strokeWidth="3"
+        />
         {/* stem */}
         <path
           d="M100 40 C 100 90, 100 130, 100 165"
@@ -44,7 +51,7 @@ export function SimulatorFallback({ reason }: SimulatorFallbackProps) {
           );
         })}
       </svg>
-      <p className="mt-4 px-6 text-center text-sm text-foam/80">{reason}</p>
+      <p className="text-foam/80 mt-4 px-6 text-center text-sm">{reason}</p>
     </div>
   );
 }

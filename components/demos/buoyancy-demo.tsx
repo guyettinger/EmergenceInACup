@@ -266,7 +266,7 @@ export function BuoyancyDemo() {
       captionClassName="flex items-center justify-between gap-3"
       caption={
         <>
-          <span className="text-sm text-muted">
+          <span className="text-muted text-sm">
             Float or sink, pull together, keep your distance. The layers
             organize themselves.
           </span>
@@ -280,7 +280,7 @@ export function BuoyancyDemo() {
         ref={canvasRef}
         className="block h-64 w-full"
         role="img"
-        aria-label="A simulation of three ingredients — milk foam, crema, and espresso. Each particle follows the same simple rules: float if it is light and sink if it is heavy, pull gently toward neighbours of its own kind (surface tension), and push apart when too close. With no one arranging them, they self-organize into layers — milk foam on top, crema in the middle, dark espresso below."
+        aria-label="A simulation of three ingredients — milk foam, crema, and espresso. Each particle follows the same simple rules: float if it is light and sink if it is heavy, pull gently toward neighbors of its own kind (surface tension), and push apart when too close. With no one arranging them, they self-organize into layers — milk foam on top, crema in the middle, dark espresso below."
       />
     </DemoFigure>
   );

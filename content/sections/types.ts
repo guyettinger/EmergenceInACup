@@ -55,4 +55,7 @@ export interface SectionContent {
   conceptsIntro?: string;
   /** Optional concept cards highlighted in the section. */
   concepts?: ConceptCard[];
+  /** Optional closing paragraph rendered after any concept cards (e.g. the
+   * recap's emotional send-off). */
+  outro?: Paragraph;
 }

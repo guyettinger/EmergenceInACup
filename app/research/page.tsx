@@ -17,11 +17,11 @@ export const metadata: Metadata = {
  */
 export default function ResearchPage() {
   return (
-    <main className="min-h-full bg-cream">
+    <main className="bg-cream min-h-full">
       <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:py-16">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-crema underline-offset-4 transition-colors hover:text-milk-rim hover:underline"
+          className="text-crema hover:text-milk-rim inline-flex items-center gap-2 text-sm font-medium underline-offset-4 transition-colors hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Emergence in a Cup

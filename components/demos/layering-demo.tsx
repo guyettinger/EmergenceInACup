@@ -117,9 +117,7 @@ function seedParcels(glass: Glass, pour: Pour): Parcel[] {
   return Array.from({ length: COUNT }, () => {
     const roll = Math.random();
     const density =
-      pour === "fast"
-        ? Math.round(roll * (LEVELS - 1)) / (LEVELS - 1)
-        : roll;
+      pour === "fast" ? Math.round(roll * (LEVELS - 1)) / (LEVELS - 1) : roll;
     return {
       x: glass.left + Math.random() * w,
       y: glass.top + Math.random() * h,
@@ -234,13 +232,23 @@ function draw(
     glass.bottom,
   );
   path.lineTo(glass.left + radius, glass.bottom);
-  path.quadraticCurveTo(glass.left, glass.bottom, glass.left, glass.bottom - radius);
+  path.quadraticCurveTo(
+    glass.left,
+    glass.bottom,
+    glass.left,
+    glass.bottom - radius,
+  );
   path.closePath();
 
   ctx.save();
   ctx.clip(path);
   ctx.fillStyle = "#2a1a0e";
-  ctx.fillRect(glass.left, glass.top, glass.right - glass.left, glass.bottom - glass.top);
+  ctx.fillRect(
+    glass.left,
+    glass.top,
+    glass.right - glass.left,
+    glass.bottom - glass.top,
+  );
   for (const p of parcels) {
     ctx.beginPath();
     // Draw a touch larger than the physics radius so neighbouring parcels merge
@@ -337,7 +345,7 @@ export function LayeringDemo() {
       captionClassName="space-y-3"
       caption={
         <>
-          <p className="text-sm text-muted">
+          <p className="text-muted text-sm">
             Same rule everywhere — each parcel just settles to its own density.
             Pour fast and the glass stacks itself into clean layers; pour slow
             and it blends.
@@ -346,7 +354,7 @@ export function LayeringDemo() {
             <div
               role="radiogroup"
               aria-label="Pour speed"
-              className="inline-flex rounded-full border border-foam p-0.5"
+              className="border-foam inline-flex rounded-full border p-0.5"
             >
               {(["fast", "slow"] as const).map((p) => (
                 <button
@@ -380,7 +388,7 @@ export function LayeringDemo() {
         ref={canvasRef}
         className="block h-[360px] w-full"
         role="img"
-        aria-label="A tall glass of chaotically mixed coffee and milk. Each parcel follows one rule: settle toward the height that matches its own density, never overlapping its neighbours. With no one arranging them, the parcels self-organize from chaos into horizontal bands — dark espresso at the bottom fading to pale milk on top. Poured fast, they form clean layers; poured slowly, they blend into a muddy gradient."
+        aria-label="A tall glass of chaotically mixed coffee and milk. Each parcel follows one rule: settle toward the height that matches its own density, never overlapping its neighbors. With no one arranging them, the parcels self-organize from chaos into horizontal bands — dark espresso at the bottom fading to pale milk on top. Poured fast, they form clean layers; poured slowly, they blend into a muddy gradient."
       />
     </DemoFigure>
   );

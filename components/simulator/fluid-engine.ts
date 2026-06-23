@@ -327,7 +327,17 @@ export function createFluidSimulator({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, 4, 4, 0, format, type, null);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      internalFormat,
+      4,
+      4,
+      0,
+      format,
+      type,
+      null,
+    );
     const fbo = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.framebufferTexture2D(
@@ -400,10 +410,7 @@ export function createFluidSimulator({
     );
   };
 
-  const setColorUniform = (
-    loc: WebGLUniformLocation | null,
-    c: RGBColor,
-  ) => {
+  const setColorUniform = (loc: WebGLUniformLocation | null, c: RGBColor) => {
     gl.uniform3f(loc, c.r, c.g, c.b);
   };
 
@@ -437,7 +444,9 @@ export function createFluidSimulator({
     gl.bindAttribLocation(program, 0, "aPosition");
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      throw new Error(`Program link failed: ${gl.getProgramInfoLog(program) ?? ""}`);
+      throw new Error(
+        `Program link failed: ${gl.getProgramInfoLog(program) ?? ""}`,
+      );
     }
     return program;
   }
@@ -543,7 +552,9 @@ export function createFluidSimulator({
         gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
       }
       const texelX = target ? 1.0 / target.width : 1.0 / gl.drawingBufferWidth;
-      const texelY = target ? 1.0 / target.height : 1.0 / gl.drawingBufferHeight;
+      const texelY = target
+        ? 1.0 / target.height
+        : 1.0 / gl.drawingBufferHeight;
       const loc = currentGLProgram?.uniforms.uTexelSize;
       if (loc) gl.uniform2f(loc, texelX, texelY);
       gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
@@ -565,7 +576,17 @@ export function createFluidSimulator({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filtering);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, w, h, 0, format, type, null);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      internalFormat,
+      w,
+      h,
+      0,
+      format,
+      type,
+      null,
+    );
     const fbo = gl.createFramebuffer()!;
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.framebufferTexture2D(
@@ -616,7 +637,10 @@ export function createFluidSimulator({
     return result;
   }
 
-  function getResolution(resolution: number): { width: number; height: number } {
+  function getResolution(resolution: number): {
+    width: number;
+    height: number;
+  } {
     let aspectRatio = gl.drawingBufferWidth / gl.drawingBufferHeight;
     if (!isFinite(aspectRatio) || aspectRatio === 0) aspectRatio = 1;
     if (aspectRatio < 1) aspectRatio = 1.0 / aspectRatio;
@@ -654,15 +678,78 @@ export function createFluidSimulator({
     const filtering = supportLinearFiltering ? gl.LINEAR : gl.NEAREST;
     gl.disable(gl.BLEND);
 
-    dye = createDoubleFBO(dyeRes.width, dyeRes.height, rgba.internalFormat, rgba.format, texType, filtering);
-    velocity = createDoubleFBO(simRes.width, simRes.height, rg.internalFormat, rg.format, texType, filtering);
-    curl = createFBO(simRes.width, simRes.height, r.internalFormat, r.format, texType, gl.NEAREST);
-    divergence = createFBO(simRes.width, simRes.height, r.internalFormat, r.format, texType, gl.NEAREST);
-    pressure = createDoubleFBO(simRes.width, simRes.height, r.internalFormat, r.format, texType, gl.NEAREST);
-    velHat = createFBO(simRes.width, simRes.height, rg.internalFormat, rg.format, texType, filtering);
-    velBar = createFBO(simRes.width, simRes.height, rg.internalFormat, rg.format, texType, filtering);
-    dyeHat = createFBO(dyeRes.width, dyeRes.height, rgba.internalFormat, rgba.format, texType, filtering);
-    dyeBar = createFBO(dyeRes.width, dyeRes.height, rgba.internalFormat, rgba.format, texType, filtering);
+    dye = createDoubleFBO(
+      dyeRes.width,
+      dyeRes.height,
+      rgba.internalFormat,
+      rgba.format,
+      texType,
+      filtering,
+    );
+    velocity = createDoubleFBO(
+      simRes.width,
+      simRes.height,
+      rg.internalFormat,
+      rg.format,
+      texType,
+      filtering,
+    );
+    curl = createFBO(
+      simRes.width,
+      simRes.height,
+      r.internalFormat,
+      r.format,
+      texType,
+      gl.NEAREST,
+    );
+    divergence = createFBO(
+      simRes.width,
+      simRes.height,
+      r.internalFormat,
+      r.format,
+      texType,
+      gl.NEAREST,
+    );
+    pressure = createDoubleFBO(
+      simRes.width,
+      simRes.height,
+      r.internalFormat,
+      r.format,
+      texType,
+      gl.NEAREST,
+    );
+    velHat = createFBO(
+      simRes.width,
+      simRes.height,
+      rg.internalFormat,
+      rg.format,
+      texType,
+      filtering,
+    );
+    velBar = createFBO(
+      simRes.width,
+      simRes.height,
+      rg.internalFormat,
+      rg.format,
+      texType,
+      filtering,
+    );
+    dyeHat = createFBO(
+      dyeRes.width,
+      dyeRes.height,
+      rgba.internalFormat,
+      rgba.format,
+      texType,
+      filtering,
+    );
+    dyeBar = createFBO(
+      dyeRes.width,
+      dyeRes.height,
+      rgba.internalFormat,
+      rgba.format,
+      texType,
+      filtering,
+    );
 
     // Prime the cup with a full crema layer (green channel).
     clearFBO(dye.read, 0.0, 1.0, 0.0, 1.0);
@@ -715,7 +802,12 @@ export function createFluidSimulator({
     }
 
     const velScale = 1.0 - 0.6 * heightFactor;
-    gl.uniform3f(splatProgram.uniforms.uColor, dx * velScale, dy * velScale, 0.0);
+    gl.uniform3f(
+      splatProgram.uniforms.uColor,
+      dx * velScale,
+      dy * velScale,
+      0.0,
+    );
     gl.uniform1f(splatProgram.uniforms.uRadius, radius);
     gl.uniform1f(splatProgram.uniforms.uRadialMode, 0.0);
     blit(velocity.write);
@@ -773,7 +865,11 @@ export function createFluidSimulator({
       splatProgram.uniforms.uAspectRatio,
       gl.drawingBufferWidth / gl.drawingBufferHeight,
     );
-    gl.uniform2f(splatProgram.uniforms.uPoint, cupParams.center[0], cupParams.center[1]);
+    gl.uniform2f(
+      splatProgram.uniforms.uPoint,
+      cupParams.center[0],
+      cupParams.center[1],
+    );
     gl.uniform1f(splatProgram.uniforms.uMaskMode, 0.0);
     gl.uniform1f(splatProgram.uniforms.uRadialMode, 0.0);
     gl.uniform1f(splatProgram.uniforms.uHeightFactor, 0.0);
@@ -882,7 +978,10 @@ export function createFluidSimulator({
       blit(curl);
 
       vorticityProgram.bind();
-      gl.uniform1i(vorticityProgram.uniforms.uVelocity, velocity.read.attach(0));
+      gl.uniform1i(
+        vorticityProgram.uniforms.uVelocity,
+        velocity.read.attach(0),
+      );
       gl.uniform1i(vorticityProgram.uniforms.uCurl, curl.attach(1));
       gl.uniform1f(vorticityProgram.uniforms.uCurlStrength, config.CURL);
       gl.uniform1f(vorticityProgram.uniforms.uDt, dt);
@@ -913,8 +1012,14 @@ export function createFluidSimulator({
 
     gradientSubtractProgram.bind();
     setCupUniforms(gradientSubtractProgram);
-    gl.uniform1i(gradientSubtractProgram.uniforms.uPressure, pressure.read.attach(0));
-    gl.uniform1i(gradientSubtractProgram.uniforms.uVelocity, velocity.read.attach(1));
+    gl.uniform1i(
+      gradientSubtractProgram.uniforms.uPressure,
+      pressure.read.attach(0),
+    );
+    gl.uniform1i(
+      gradientSubtractProgram.uniforms.uVelocity,
+      velocity.read.attach(1),
+    );
     blit(velocity.write);
     velocity.swap();
 
@@ -945,7 +1050,10 @@ export function createFluidSimulator({
   function resizeCanvas(): boolean {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const side = Math.max(1, Math.round(Math.min(rect.width, rect.height) * dpr));
+    const side = Math.max(
+      1,
+      Math.round(Math.min(rect.width, rect.height) * dpr),
+    );
     if (canvas.width !== side || canvas.height !== side) {
       canvas.width = side;
       canvas.height = side;

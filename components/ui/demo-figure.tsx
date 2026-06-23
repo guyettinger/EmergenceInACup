@@ -24,10 +24,10 @@ export function DemoFigure({
   captionClassName,
 }: DemoFigureProps) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">
+    <figure className="border-foam bg-milk overflow-hidden rounded-2xl border shadow-sm">
       {children}
       <figcaption
-        className={cn("border-t border-foam px-4 py-3", captionClassName)}
+        className={cn("border-foam border-t px-4 py-3", captionClassName)}
       >
         {caption}
       </figcaption>

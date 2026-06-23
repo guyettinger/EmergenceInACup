@@ -8,16 +8,16 @@ a single area of ownership so that work composes cleanly and reviews stay sharp.
 
 ## The fleet
 
-| Agent | Owns | Use it when |
-|---|---|---|
-| `research-validator` | `content/research/` — facts, citations, source quality | a claim needs verifying, a citation is added/changed, or copy might be unsupported |
-| `content-writer` | plain-language section copy in `content/sections/*` | turning validated research into audience-appropriate prose |
-| `simulator-engineer` | Section 5 WebGL/GLSL fluid sim, perf, controls, fallback | anything touching `components/simulator/**` or `shaders/**` |
-| `teaching-visuals-engineer` | Sections 1–4 micro-demos in `components/demos/**` | building/altering a concept demo; picks the lightest technique per demo |
-| `motion-designer` | scroll animation, pacing, reduced-motion correctness | scroll/animation behavior, `useReducedMotion`, pinned sequences |
-| `design-system-guardian` | espresso/latte tokens, typography, contrast, consistency | visual/token changes; contrast or hierarchy concerns |
-| `accessibility-auditor` | keyboard nav, semantics, contrast, reduced-motion, a11y | before merging UI; auditing a section |
-| `presentation-critic` | the live experience vs. "best presentation available" | reviewing a milestone build; empowered to demand iteration |
+| Agent                       | Owns                                                     | Use it when                                                                        |
+| --------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `research-validator`        | `content/research/` — facts, citations, source quality   | a claim needs verifying, a citation is added/changed, or copy might be unsupported |
+| `content-writer`            | plain-language section copy in `content/sections/*`      | turning validated research into audience-appropriate prose                         |
+| `simulator-engineer`        | Section 5 WebGL/GLSL fluid sim, perf, controls, fallback | anything touching `components/simulator/**` or `shaders/**`                        |
+| `teaching-visuals-engineer` | Sections 1–4 micro-demos in `components/demos/**`        | building/altering a concept demo; picks the lightest technique per demo            |
+| `motion-designer`           | scroll animation, pacing, reduced-motion correctness     | scroll/animation behavior, `useReducedMotion`, pinned sequences                    |
+| `design-system-guardian`    | espresso/latte tokens, typography, contrast, consistency | visual/token changes; contrast or hierarchy concerns                               |
+| `accessibility-auditor`     | keyboard nav, semantics, contrast, reduced-motion, a11y  | before merging UI; auditing a section                                              |
+| `presentation-critic`       | the live experience vs. "best presentation available"    | reviewing a milestone build; empowered to demand iteration                         |
 
 ## Boundaries that matter
 

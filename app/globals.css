@@ -50,10 +50,7 @@
   background: var(--color-layer-foam);
 }
 .layer-milk {
-  background: linear-gradient(
-    var(--color-layer-foam),
-    var(--color-layer-milk)
-  );
+  background: linear-gradient(var(--color-layer-foam), var(--color-layer-milk));
 }
 .layer-milk-2 {
   background: linear-gradient(

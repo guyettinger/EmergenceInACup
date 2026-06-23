@@ -29,7 +29,7 @@ export function SectionNav() {
       {/* Scroll progress bar */}
       <motion.div
         aria-hidden
-        className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-crema"
+        className="bg-crema fixed inset-x-0 top-0 z-50 h-1 origin-left"
         style={reduced ? undefined : { scaleX: progress }}
       />
 
@@ -45,7 +45,7 @@ export function SectionNav() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   className="group flex items-center justify-end gap-2"
                 >
                   <span
@@ -61,7 +61,7 @@ export function SectionNav() {
                       "block size-2.5 rounded-full border transition-colors",
                       isActive
                         ? "border-crema bg-crema"
-                        : "border-rim-shadow/40 bg-transparent group-hover:border-crema",
+                        : "border-rim-shadow/70 group-hover:border-crema bg-transparent",
                     )}
                   />
                 </a>
@@ -74,7 +74,7 @@ export function SectionNav() {
       {/* Mobile / tablet: horizontal pill bar */}
       <nav
         aria-label="Sections"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-foam bg-milk/90 backdrop-blur lg:hidden"
+        className="border-foam bg-milk/90 fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur lg:hidden"
       >
         <ul className="mx-auto flex max-w-3xl items-center justify-between gap-1 overflow-x-auto px-2 py-2">
           {NAV_SECTIONS.map((s) => {
@@ -83,7 +83,7 @@ export function SectionNav() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "block rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
                     isActive

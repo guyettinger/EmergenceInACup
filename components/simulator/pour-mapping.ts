@@ -40,7 +40,8 @@ function clamp(v: number, lo: number, hi: number): number {
  */
 export function deriveSimConfig(p: PourParams): Partial<SimConfig> {
   const t = clamp((p.milkTemperature - TEMP_MIN) / (TEMP_MAX - TEMP_MIN), 0, 1);
-  const velocityDissipation = DISSIPATION_COLD + t * (DISSIPATION_HOT - DISSIPATION_COLD);
+  const velocityDissipation =
+    DISSIPATION_COLD + t * (DISSIPATION_HOT - DISSIPATION_COLD);
   const tempSpread = SPREAD_COLD + t * (SPREAD_HOT - SPREAD_COLD);
   const tilt = clamp(p.pourAngle / MAX_TILT_DEGREES, -1, 1);
 

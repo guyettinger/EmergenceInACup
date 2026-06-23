@@ -49,10 +49,10 @@ function Slider<K extends string>({ spec, value, onChange }: SliderProps<K>) {
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-sm font-medium text-espresso-ink">
+        <label htmlFor={id} className="text-espresso-ink text-sm font-medium">
           {spec.label}
         </label>
-        <span className="text-xs font-semibold text-crema tabular-nums">
+        <span className="text-crema text-xs font-semibold tabular-nums">
           {formatValue(spec, value)}
         </span>
       </div>
@@ -64,10 +64,10 @@ function Slider<K extends string>({ spec, value, onChange }: SliderProps<K>) {
         step={spec.step}
         value={value}
         onChange={(e) => onChange(spec.key, Number(e.target.value))}
-        className="mt-1.5 h-2 w-full cursor-pointer appearance-none rounded-full bg-foam accent-crema"
+        className="bg-foam accent-crema mt-1.5 h-2 w-full cursor-pointer appearance-none rounded-full"
         aria-describedby={`${id}-hint`}
       />
-      <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
+      <p id={`${id}-hint`} className="text-muted mt-1 text-xs">
         {spec.hint}
       </p>
     </div>
@@ -98,8 +98,8 @@ export function SimulatorControls({
         ))}
       </div>
 
-      <details className="rounded-xl border border-foam bg-cream/40 px-4 py-3">
-        <summary className="cursor-pointer text-sm font-medium text-espresso-ink marker:text-crema">
+      <details className="border-foam bg-cream/40 rounded-xl border px-4 py-3">
+        <summary className="text-espresso-ink marker:text-crema cursor-pointer text-sm font-medium">
           Appearance
         </summary>
         <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">

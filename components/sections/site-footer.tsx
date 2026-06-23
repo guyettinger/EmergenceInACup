@@ -8,15 +8,15 @@ import { ArrowRight } from "lucide-react";
  */
 export function SiteFooter() {
   return (
-    <footer className="w-full bg-espresso text-foam">
+    <footer className="bg-espresso text-foam w-full">
       <div className="mx-auto w-full max-w-3xl px-6 py-12 sm:py-16">
-        <p className="text-sm leading-7 text-foam/80">
+        <p className="text-foam/80 text-sm leading-7">
           Built as an interactive lens on emergent dynamics. Every scientific
           claim traces to a fact-checked, primary source.
         </p>
         <Link
           href="/research"
-          className="mt-4 inline-flex items-center gap-2 text-base font-medium text-specular underline decoration-foam/50 underline-offset-4 transition-colors hover:text-milk hover:decoration-milk"
+          className="text-specular decoration-foam/50 hover:text-milk hover:decoration-milk mt-4 inline-flex items-center gap-2 text-base font-medium underline underline-offset-4 transition-colors"
         >
           Read the validated research
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

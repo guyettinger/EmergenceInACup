@@ -34,8 +34,11 @@ export function useInView(
   ref: RefObject<Element | null>,
   options?: UseInViewOptions,
 ): boolean {
-  const { rootMargin = "0px 0px -10% 0px", threshold = 0, once = true } =
-    options ?? {};
+  const {
+    rootMargin = "0px 0px -10% 0px",
+    threshold = 0,
+    once = true,
+  } = options ?? {};
   const [inView, setInView] = useState(false);
 
   useEffect(() => {

@@ -50,19 +50,19 @@ export function CitationRefs({ ids }: CitationRefsProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Source ${i + 1}: ${c.title}, ${c.publisher} ${c.year} (${tierLabel(c.tier)})`}
-              className="rounded-[3px] px-[3px] py-px text-crema no-underline transition-colors hover:bg-crema hover:text-milk focus-visible:bg-crema focus-visible:text-milk"
+              className="text-crema hover:bg-crema hover:text-milk focus-visible:bg-crema focus-visible:text-milk rounded-[3px] px-[3px] py-px no-underline transition-colors"
             >
               {i + 1}
             </a>
             <span
               role="tooltip"
-              className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-30 w-56 -translate-x-1/2 rounded-lg border border-foam bg-milk p-3 text-left text-[11px] leading-snug font-normal text-espresso-ink opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+              className="border-foam bg-milk text-espresso-ink pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-30 w-56 -translate-x-1/2 rounded-lg border p-3 text-left text-[11px] leading-snug font-normal opacity-0 shadow-lg transition-opacity duration-150 group-focus-within:opacity-100 group-hover:opacity-100"
             >
-              <span className="block font-semibold text-crema">
+              <span className="text-crema block font-semibold">
                 {c.publisher} · {c.year}
               </span>
-              <span className="mt-1 block text-espresso-ink/80">{c.title}</span>
-              <span className="mt-1.5 block text-[10px] tracking-wide text-muted uppercase">
+              <span className="text-espresso-ink/80 mt-1 block">{c.title}</span>
+              <span className="text-muted mt-1.5 block text-[10px] tracking-wide uppercase">
                 {tierLabel(c.tier)}
               </span>
             </span>

@@ -24,10 +24,8 @@ function MarkdownLink({
   return (
     <a
       href={href}
-      className="font-medium text-crema underline decoration-foam underline-offset-2 transition-colors hover:text-milk-rim"
-      {...(isExternal
-        ? { target: "_blank", rel: "noopener noreferrer" }
-        : {})}
+      className="text-crema decoration-foam hover:text-milk-rim font-medium underline underline-offset-2 transition-colors"
+      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
     </a>
@@ -41,57 +39,57 @@ function MarkdownLink({
  */
 const MARKDOWN_COMPONENTS: Components = {
   h1: ({ children }) => (
-    <h1 className="mt-2 mb-6 text-3xl font-bold tracking-tight text-espresso-ink sm:text-4xl">
+    <h1 className="text-espresso-ink mt-2 mb-6 text-3xl font-bold tracking-tight sm:text-4xl">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="mt-12 mb-4 border-b border-foam pb-2 text-2xl font-semibold tracking-tight text-espresso-ink">
+    <h2 className="border-foam text-espresso-ink mt-12 mb-4 border-b pb-2 text-2xl font-semibold tracking-tight">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="mt-8 mb-3 text-xl font-semibold text-espresso-ink">
+    <h3 className="text-espresso-ink mt-8 mb-3 text-xl font-semibold">
       {children}
     </h3>
   ),
   p: ({ children }) => (
-    <p className="my-4 text-base leading-7 text-espresso-ink">{children}</p>
+    <p className="text-espresso-ink my-4 text-base leading-7">{children}</p>
   ),
   ul: ({ children }) => (
-    <ul className="my-4 list-disc space-y-2 pl-6 text-espresso-ink marker:text-crema">
+    <ul className="text-espresso-ink marker:text-crema my-4 list-disc space-y-2 pl-6">
       {children}
     </ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-4 list-decimal space-y-2 pl-6 text-espresso-ink marker:text-crema">
+    <ol className="text-espresso-ink marker:text-crema my-4 list-decimal space-y-2 pl-6">
       {children}
     </ol>
   ),
   li: ({ children }) => <li className="leading-7">{children}</li>,
   a: MarkdownLink,
   strong: ({ children }) => (
-    <strong className="font-semibold text-espresso-ink">{children}</strong>
+    <strong className="text-espresso-ink font-semibold">{children}</strong>
   ),
   em: ({ children }) => <em className="italic">{children}</em>,
   blockquote: ({ children }) => (
-    <blockquote className="my-6 border-l-4 border-crema bg-milk/60 py-2 pr-4 pl-4 text-muted italic">
+    <blockquote className="border-crema bg-milk/60 text-muted my-6 border-l-4 py-2 pr-4 pl-4 italic">
       {children}
     </blockquote>
   ),
-  hr: () => <hr className="my-10 border-t border-foam" />,
+  hr: () => <hr className="border-foam my-10 border-t" />,
   code: ({ children }) => (
-    <code className="rounded bg-foam px-1.5 py-0.5 font-mono text-[0.9em] text-crema-deep">
+    <code className="bg-foam text-crema-deep rounded px-1.5 py-0.5 font-mono text-[0.9em]">
       {children}
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="my-6 overflow-x-auto rounded-lg bg-espresso p-4 font-mono text-sm text-cream">
+    <pre className="bg-espresso text-cream my-6 overflow-x-auto rounded-lg p-4 font-mono text-sm">
       {children}
     </pre>
   ),
   table: ({ children }) => (
-    <div className="my-6 overflow-x-auto rounded-lg border border-foam">
+    <div className="border-foam my-6 overflow-x-auto rounded-lg border">
       <table className="w-full border-collapse text-left text-sm">
         {children}
       </table>
@@ -101,10 +99,10 @@ const MARKDOWN_COMPONENTS: Components = {
     <thead className="bg-milk text-espresso-ink">{children}</thead>
   ),
   th: ({ children }) => (
-    <th className="border-b border-foam px-4 py-2 font-semibold">{children}</th>
+    <th className="border-foam border-b px-4 py-2 font-semibold">{children}</th>
   ),
   td: ({ children }) => (
-    <td className="border-b border-foam px-4 py-2 align-top text-espresso-ink">
+    <td className="border-foam text-espresso-ink border-b px-4 py-2 align-top">
       {children}
     </td>
   ),

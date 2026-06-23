@@ -20,20 +20,20 @@ familiar object carries the abstract idea.
   velocity is a literal control parameter for whether a cup mixes or layers.
 - **Two-track fidelity strategy.** The Section 5 simulator is a real GPU
   Navier–Stokes fluid solver (max fidelity, the "wow"). The teaching demos in
-  Sections 3–4 deliberately use the *simplest* technique that makes each idea
+  Sections 3–4 deliberately use the _simplest_ technique that makes each idea
   obvious (Canvas2D particles for self-organization; a chaotic double-gyre flow for
   sensitivity to initial conditions). Clarity beats realism where the goal is
   comprehension.
 
 ## Key design decisions & tradeoffs
 
-| Decision | Why | Tradeoff |
-|---|---|---|
+| Decision                                                                                                                                                     | Why                                                                                                                                                                   | Tradeoff                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | **Direct raw-WebGL port** of the PourMyFriends sim (actual `.vert`/`.frag` files, dual-res sim/dye, MacCormack, milk+crema dye, cup mask, latte-art display) | Faithfulness to the real fidelity target beats an in-spirit rewrite; the imperative multi-pass pipeline (feedback-loop handling, scratch buffers) ports cleanly as-is | More code than a wrapper; WebGL2 preferred with WebGL1 half-float fallback |
-| **Framer Motion** for scroll reveals | Declarative `whileInView`, first-class reduced-motion | A client dependency; gated behind `useReducedMotion` |
-| **Typed content modules + citations.ts** | Every claim traces to a verified source at compile time | More plumbing than inline copy — worth it for trust |
-| **Graceful static fallback** | The page must read beautifully with no WebGL / reduced motion | A second rendering path to maintain |
-| **Research validation as a graded first step** | Caught a corrupted Princeton URL and a mis-attributed viscoelasticity claim in the seed | Time spent before any feature code |
+| **Framer Motion** for scroll reveals                                                                                                                         | Declarative `whileInView`, first-class reduced-motion                                                                                                                 | A client dependency; gated behind `useReducedMotion`                       |
+| **Typed content modules + citations.ts**                                                                                                                     | Every claim traces to a verified source at compile time                                                                                                               | More plumbing than inline copy — worth it for trust                        |
+| **Graceful static fallback**                                                                                                                                 | The page must read beautifully with no WebGL / reduced motion                                                                                                         | A second rendering path to maintain                                        |
+| **Research validation as a graded first step**                                                                                                               | Caught a corrupted Princeton URL and a mis-attributed viscoelasticity claim in the seed                                                                               | Time spent before any feature code                                         |
 
 ## What I'd change / extend next
 

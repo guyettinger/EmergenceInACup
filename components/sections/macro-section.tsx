@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { SECTIONS } from "@/content/sections";
+import { LaminarDemo } from "@/components/demos/laminar-demo";
 import { LayeringDemo } from "@/components/demos/layering-demo";
 import { SensitivityDemo } from "@/components/demos/sensitivity-demo";
 import { Reveal } from "@/components/ui/reveal";
@@ -10,15 +11,17 @@ import { SectionShell } from "./section-shell";
 const macro = SECTIONS.macro;
 
 /**
- * The demo that illustrates each macro body paragraph, by paragraph index:
- * the sensitivity demo follows the "sensitivity to initial conditions" beat and
- * the layering demo follows the "double-diffusive convection" beat. Mapping the
- * demos to the copy here (rather than positional destructuring) keeps the two in
- * step and avoids an out-of-bounds break if the copy changes.
+ * The visual that illustrates each macro body paragraph, keyed by paragraph
+ * index: the laminar-flow illustration follows the "clean edge" beat (1), the
+ * sensitivity demo follows the "initial conditions" beat (2), and the layering
+ * demo follows the double-diffusive-convection beat (4). Mapping demos to copy
+ * here (rather than positional destructuring) keeps the two in step and avoids
+ * an out-of-bounds break if the copy changes.
  */
 const DEMO_FOR_PARAGRAPH: Record<number, ReactNode> = {
-  1: <SensitivityDemo />,
-  2: <LayeringDemo />,
+  1: <LaminarDemo />,
+  2: <SensitivityDemo />,
+  4: <LayeringDemo />,
 };
 
 /**
@@ -31,7 +34,10 @@ export function MacroSection() {
     <SectionShell section={macro}>
       {macro.body.map((p, i) => (
         <Fragment key={p.text}>
-          <RevealedParagraph paragraph={p} className={i > 0 ? "mt-10" : undefined} />
+          <RevealedParagraph
+            paragraph={p}
+            className={i > 0 ? "mt-10" : undefined}
+          />
           {DEMO_FOR_PARAGRAPH[i] ? (
             <Reveal className="mt-6">{DEMO_FOR_PARAGRAPH[i]}</Reveal>
           ) : null}

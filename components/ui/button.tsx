@@ -19,7 +19,10 @@ const SIZES: Record<ButtonSize, string> = {
 /**
  * Props for the {@link Button} component.
  */
-interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
+interface ButtonProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  "type"
+> {
   /** Visual style. Defaults to `primary`. */
   variant?: ButtonVariant;
   /** Padding/weight scale. Defaults to `sm`. */

@@ -56,9 +56,11 @@ export function useFluidSimulator({
   const queueRef = useRef<SplatInput[]>([]);
   const simRef = useRef<FluidSimulator | null>(null);
   const visibleRef = useRef<boolean>(true);
-  const demoRef = useRef<{ active: boolean; start: number; prev: { x: number; y: number } }>(
-    { active: false, start: 0, prev: { x: 0.5, y: 0.62 } },
-  );
+  const demoRef = useRef<{
+    active: boolean;
+    start: number;
+    prev: { x: number; y: number };
+  }>({ active: false, start: 0, prev: { x: 0.5, y: 0.62 } });
   const [supported, setSupported] = useState<boolean>(true);
 
   // Apply live control changes onto the config object the engine reads. Pour
@@ -127,7 +129,8 @@ export function useFluidSimulator({
       const dist = Math.sqrt(ddx * ddx + ddy * ddy);
       const baseVel = configRef.current.SPLAT_FORCE / 25;
       const vx = dist > 0 ? (ddx / dist) * baseVel * pressure : 0;
-      const vy = dist > 0 ? (ddy / dist) * baseVel * pressure : -baseVel * pressure;
+      const vy =
+        dist > 0 ? (ddy / dist) * baseVel * pressure : -baseVel * pressure;
       const step = 0.012;
       const steps = Math.max(1, Math.ceil(dist / step));
       const elapsedTime = (performance.now() - pourStartRef.t) / 1000;

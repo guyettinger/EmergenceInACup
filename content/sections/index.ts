@@ -18,7 +18,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "This is emergence: simple local rules, followed by countless tiny parts — scientists call them agents — adding up to a complex global pattern. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
+        text: "This is emergence: simple local rules, followed by countless tiny parts, adding up to a pattern far more complex than any one of them. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
       },
     ],
   },
@@ -48,7 +48,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Thousands of tiny parts, each obeying the same simple rules.",
     body: [
       {
-        text: "An agent is just a simple individual that follows its own local rules, with no view of the whole. Zoom in and a latte is a crowd of them: microfoam — milk steamed into countless tiny, even bubbles held together by milk proteins — floating on espresso topped with crema, a foam of coffee oils, gas, and fine solids.",
+        text: "An agent is just a simple individual that follows its own local rules, with no view of the whole. Zoom in and a latte is a crowd of them: microfoam — milk steamed into countless tiny, even bubbles held together by milk proteins — floating on espresso topped with crema, a foam of coffee oils, gas, and tiny coffee particles.",
         cites: ["livescience-2016", "wikipedia-latte-art"],
       },
       {
@@ -61,17 +61,20 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     concepts: [
       {
         term: "Density & buoyancy",
-        plain: "The lighter microfoam rose and the heavier coffee sank — which is why the white settles on top instead of mixing in.",
+        plain:
+          "The lighter microfoam rose and the heavier coffee sank — which is why the white settles on top instead of mixing in.",
         cites: ["livescience-2016"],
       },
       {
         term: "Surface tension",
-        plain: "Watch the foam: its films pull on each other, so it gathers into one connected skin rather than scattered specks.",
+        plain:
+          "Watch the foam: its films pull on each other, so it gathers into one connected skin rather than scattered specks.",
         cites: ["livescience-2016"],
       },
       {
         term: "Local, not global",
-        plain: "No particle could see the whole cup. Each reacted only to its neighbours — there was no master plan, and that's the whole point.",
+        plain:
+          "No particle could see the whole cup. Each reacted only to its neighbors — there was no master plan, and that's the whole point.",
       },
     ],
   },
@@ -84,34 +87,54 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Local rules, repeated a million times, become a shape.",
     body: [
       {
-        text: "Take the rules from the last section — float, sink, hold your neighbours — and run them across the millions of foam bubbles in a single pour. Out of that, a shape builds itself: the white-on-brown contrast gathers into a heart, a fern, a tulip that nobody drew. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to. It holds its edges because a gentle pour lets milk and coffee glide past each other in smooth sheets instead of churning together — laminar flow, a helpful way to picture why a clean boundary can form at all.",
+        text: "Take the rules from the last section — float, sink, hold your neighbors — and run them across the millions of foam bubbles in a single pour. Out of that, a shape builds itself: the white-on-brown contrast gathers into a heart, a fern, a tulip that nobody drew. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "So if the rules are always the same, what decides which shape you get? The very first instant of the pour. The flow is nonlinear, which means a hair's difference in where, how fast, or how high the milk goes in gets amplified as the shape assembles — the same rules build a crisp rosetta from one starting point and a muddy blob from a nearly identical one. The shape isn't drawn; it's set in motion, and the opening moment chooses which one grows.",
+        text: "Why does it hold a clean edge instead of smearing? A gentle pour lets milk and coffee glide past each other in smooth, separate sheets rather than churning together. Picture two decks of cards sliding past one another — that smooth, layered flow is called laminar flow, and it's a helpful way to see why a sharp boundary can form at all.",
+      },
+      {
+        text: "So if the rules are always the same, what decides which shape you get? The very first instant of the pour. Tiny differences get amplified as the shape assembles: a hair's difference in where, how fast, or how high the milk goes in is the gap between a crisp rosetta and a muddy blob. The shape isn't drawn; it's set in motion, and the opening moment chooses which one grows.",
         cites: ["nature-2017"],
       },
       {
-        text: "Shapes don't only form across the surface — they can build downward through the cup too. Pour espresso into warm milk fast enough and instead of blending it assembles into clean horizontal stripes, a layered latte. The local rule is still simple: every bit of liquid settles to the level that matches its own density. No single drop is trying to build a stripe, but let every drop do that at once and the whole glass sorts itself top to bottom. The cool walls finish the job, chilling the edges so the sorted bands lock into place and hold for minutes. Princeton researchers named this self-stacking double-diffusive convection — the same shape-building engine that layers oceans and stars.",
-        cites: ["nature-2017", "jfm-2020", "princeton-news-2017", "smithsonian-2017"],
+        text: "Shapes don't only form across the surface — they can build downward through the cup too. Pour espresso into warm milk fast enough and, instead of blending, it settles into clean horizontal stripes: a layered latte. The local rule is still simple — every bit of liquid sinks or rises to the level that matches its own weight. No single drop is trying to build a stripe, but let every drop do that at once and the whole glass sorts itself top to bottom.",
+        cites: ["nature-2017", "jfm-2020"],
+      },
+      {
+        text: "The cool walls of the glass finish the job, chilling the edges so the sorted bands lock into place and hold for minutes. Princeton researchers identified this self-stacking as double-diffusive convection — the same pattern-building at work in oceans and stars.",
+        cites: [
+          "nature-2017",
+          "jfm-2020",
+          "princeton-news-2017",
+          "smithsonian-2017",
+        ],
       },
     ],
     conceptsIntro:
-      "Three facets of one shape-building engine — each is the same story: simple local rules, repeated, assembling structure.",
+      "Four facets of one shape-building engine — each is the same story: simple local rules, repeated, assembling structure.",
     concepts: [
       {
         term: "Simple rules → complex pattern",
-        plain: "Floating, sinking, and spreading are dead simple. Run them across millions of bubbles and a detailed shape builds itself.",
+        plain:
+          "Floating, sinking, and spreading are dead simple. Run them across millions of bubbles and a detailed shape builds itself.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
+        term: "Laminar flow",
+        plain:
+          "A gentle pour keeps milk and coffee sliding past each other in smooth, separate sheets instead of churning together — which is how a crisp edge can survive at all. (A helpful picture, not a precise measurement.)",
+      },
+      {
         term: "Sensitivity to initial conditions",
-        plain: "The rules stay fixed, but the flow is nonlinear — so the opening instant of the pour decides which shape grows: a minuscule nudge at the start can build a completely different picture at the end.",
+        plain:
+          "The rules stay fixed, but the opening instant of the pour decides which shape grows: a minuscule nudge at the start can build a completely different picture at the end.",
         cites: ["nature-2017"],
       },
       {
         term: "Double-diffusive convection",
-        plain: "Every parcel of liquid seeks the level that matches its own density; repeat that across the whole glass and it sorts into layers, which the cool walls then lock into crisp, stable bands — the same physics that layers oceans and stars.",
+        plain:
+          "Every parcel of liquid seeks the level that matches its own density; repeat that across the whole glass and it sorts into layers, which the cool walls then lock into crisp, stable bands — the same physics that layers oceans and stars.",
         cites: ["nature-2017", "jfm-2020", "princeton-news-2017"],
       },
     ],
@@ -138,14 +161,41 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     title: "Emergence, in plain words.",
     body: [
       {
-        text: "You watched simple local rules — float, sink, spread — become a pattern no one drew. You saw how a hair's difference in how you pour sends the whole result down a different path. And you watched a chaotic splash settle itself into clean, stable layers — double-diffusive convection, order quietly sorting itself out of chaos.",
-        cites: ["wikipedia-latte-art", "nature-2017", "princeton-news-2017"],
+        text: "Everything you just poured came from one idea: simple local rules — float, sink, spread — repeated across millions of tiny parts until a pattern no one drew appears. In the simulator you set only the initial conditions; the shape emerged from the physics, not from a script.",
+        cites: ["wikipedia-latte-art", "nature-2017"],
+      },
+    ],
+    conceptsIntro:
+      "The four ideas you can now explain — and where you just saw each one:",
+    concepts: [
+      {
+        term: "Simple rules → complex pattern",
+        plain:
+          "Float, sink, and spread are dead simple. Run them across millions of bubbles — as every demo did — and a detailed shape builds itself.",
+        cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "That's emergence. No single bubble was trying to make something beautiful — each only did its one small job, blind to the whole. Together they made something worth looking at. That's nature's quiet habit, from a cup to the oceans and the stars: let many small parts each do their part, and a beauty no one could have drawn appears on its own.",
+        term: "Sensitivity to initial conditions",
+        plain:
+          "A hair's change to pour height or speed in the simulator sent the whole result down a different path — a crisp rosetta or a muddy blob.",
+        cites: ["nature-2017"],
+      },
+      {
+        term: "Laminar flow",
+        plain:
+          "Pour gently and milk and coffee glide past each other in smooth sheets, holding a clean edge instead of churning together. (A helpful picture, not a precise measurement.)",
+      },
+      {
+        term: "Double-diffusive convection",
+        plain:
+          "Pour fast into the cup and the chaos sorts itself into stable layers — the same physics that layers oceans and stars.",
         cites: ["nature-2017", "princeton-news-2017", "smithsonian-2017"],
       },
     ],
+    outro: {
+      text: "That's emergence. No single bubble was trying to make something beautiful — each just did its one small job, blind to the whole. That's nature's quiet habit, from a cup to the oceans and the stars: let many small parts each follow simple rules, and a beauty no one could have drawn appears on its own.",
+      cites: ["nature-2017", "princeton-news-2017", "smithsonian-2017"],
+    },
   },
 };
 

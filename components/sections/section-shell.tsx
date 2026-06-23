@@ -35,17 +35,17 @@ export function SectionShell({
       )}
     >
       <Reveal>
-        <p className="text-sm font-semibold tracking-[0.2em] text-crema uppercase">
+        <p className="text-crema text-sm font-semibold tracking-[0.2em] uppercase">
           {section.kicker}
         </p>
         <h2
           id={`${section.id}-title`}
-          className="mt-3 text-3xl font-bold tracking-tight text-espresso-ink sm:text-4xl"
+          className="text-espresso-ink mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
         >
           {section.title}
         </h2>
         {section.lede ? (
-          <p className="mt-4 text-lg text-muted sm:text-xl">{section.lede}</p>
+          <p className="text-muted mt-4 text-lg sm:text-xl">{section.lede}</p>
         ) : null}
       </Reveal>
       <div className="mt-8">{children}</div>

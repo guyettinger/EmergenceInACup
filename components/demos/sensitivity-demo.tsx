@@ -32,7 +32,8 @@ function velocity(x: number, y: number, t: number): [number, number] {
   const f = s * x * x + (1 - 2 * s) * x;
   const dfdx = 2 * s * x + (1 - 2 * s);
   const u = -Math.PI * AMP * Math.sin(Math.PI * f) * Math.cos(Math.PI * y);
-  const v = Math.PI * AMP * Math.cos(Math.PI * f) * Math.sin(Math.PI * y) * dfdx;
+  const v =
+    Math.PI * AMP * Math.cos(Math.PI * f) * Math.sin(Math.PI * y) * dfdx;
   return [u, v];
 }
 
@@ -107,20 +108,17 @@ export function SensitivityDemo() {
     [],
   );
 
-  const restart = useCallback(
-    (nextGap: number) => {
-      groupsRef.current = seed(nextGap);
-      tRef.current = 0;
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext("2d");
-      if (canvas && ctx) {
-        const rect = canvas.getBoundingClientRect();
-        ctx.fillStyle = "#221308";
-        ctx.fillRect(0, 0, rect.width, rect.height);
-      }
-    },
-    [],
-  );
+  const restart = useCallback((nextGap: number) => {
+    groupsRef.current = seed(nextGap);
+    tRef.current = 0;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (canvas && ctx) {
+      const rect = canvas.getBoundingClientRect();
+      ctx.fillStyle = "#221308";
+      ctx.fillRect(0, 0, rect.width, rect.height);
+    }
+  }, []);
 
   useEffect(() => {
     if (!inView) return;
@@ -163,10 +161,10 @@ export function SensitivityDemo() {
       captionClassName="space-y-3"
       caption={
         <>
-          <p className="text-sm text-muted">
+          <p className="text-muted text-sm">
             Two pours following the exact same rules, differing only by where
             they start — just{" "}
-            <span className="font-semibold text-espresso-ink">
+            <span className="text-espresso-ink font-semibold">
               {(gap * 100).toFixed(1)}%
             </span>{" "}
             of the cup apart. Watch them end up nowhere near each other.
@@ -174,7 +172,7 @@ export function SensitivityDemo() {
           <div className="flex items-center gap-3">
             <label
               htmlFor="sensitivity-gap"
-              className="text-xs font-medium whitespace-nowrap text-muted"
+              className="text-muted text-xs font-medium whitespace-nowrap"
             >
               Starting gap
             </label>
@@ -190,7 +188,7 @@ export function SensitivityDemo() {
                 setGap(next);
                 restart(next);
               }}
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-foam accent-crema"
+              className="bg-foam accent-crema h-2 w-full cursor-pointer appearance-none rounded-full"
             />
             <Button className="whitespace-nowrap" onClick={() => restart(gap)}>
               Re-pour

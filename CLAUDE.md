@@ -68,19 +68,19 @@ docs/input/          source material + the TS/React rule files
 Defined as Tailwind v4 `@theme` tokens in `app/globals.css`. RGB values are
 derived directly from the **PourMyFriends** fluid-shader uniforms:
 
-| Token (`--color-…`) | Hex | Use |
-|---|---|---|
-| `espresso` | `#381F0D` | deepest brown / near-black |
-| `espresso-ink` | `#241308` | body text |
-| `crema` | `#7A4A24` | primary accent |
-| `crema-deep` | `#40261A` | crema tint |
-| `milk` | `#FFFAF5` | surfaces/cards |
-| `foam` | `#EBE0D1` | borders/dividers |
-| `cream` | `#F7EFE4` | page background |
-| `milk-rim` | `#73471F` | warm rim accent / focus ring |
-| `rim-shadow` | `#594738` | shadow band |
-| `specular` | `#FFF7EB` | highlights |
-| `muted` | `#6B5341` | muted text (AA on cream) |
+| Token (`--color-…`) | Hex       | Use                          |
+| ------------------- | --------- | ---------------------------- |
+| `espresso`          | `#381F0D` | deepest brown / near-black   |
+| `espresso-ink`      | `#241308` | body text                    |
+| `crema`             | `#7A4A24` | primary accent               |
+| `crema-deep`        | `#40261A` | crema tint                   |
+| `milk`              | `#FFFAF5` | surfaces/cards               |
+| `foam`              | `#EBE0D1` | borders/dividers             |
+| `cream`             | `#F7EFE4` | page background              |
+| `milk-rim`          | `#73471F` | warm rim accent / focus ring |
+| `rim-shadow`        | `#594738` | shadow band                  |
+| `specular`          | `#FFF7EB` | highlights                   |
+| `muted`             | `#6B5341` | muted text (AA on cream)     |
 
 Use as `bg-espresso`, `text-muted`, `border-foam`, etc. Always verify AA contrast.
 

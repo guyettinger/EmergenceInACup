@@ -72,17 +72,80 @@ export interface ControlSpec<K extends string = string> {
  * knob back to the concepts the surrounding copy teaches.
  */
 export const POUR_SPECS: ControlSpec<keyof PourParams>[] = [
-  { key: "pourHeight", label: "Pour height", min: 0, max: 1, step: 0.05, hint: "Low draws a pattern on top; high sinks in and fills the cup" },
-  { key: "pourSpeed", label: "Pour speed", min: 50, max: 500, step: 10, hint: "How fast the stream hits — tiny changes here send the pattern in wildly different directions" },
-  { key: "pourAngle", label: "Pour angle", min: -20, max: 20, step: 1, hint: "Tilt of the cup — the pattern leans the way you lean" },
-  { key: "flowRate", label: "Flow rate", min: 0.5, max: 10, step: 0.1, hint: "How much milk pours at once — a thin stream layers, a thick one mixes" },
-  { key: "milkTemperature", label: "Milk temperature", min: 50, max: 70, step: 1, hint: "Cooler milk is thicker and sluggish; warmer milk is looser and spreads" },
+  {
+    key: "pourHeight",
+    label: "Pour height",
+    min: 0,
+    max: 1,
+    step: 0.05,
+    hint: "Low draws a pattern on top; high sinks in and fills the cup",
+  },
+  {
+    key: "pourSpeed",
+    label: "Pour speed",
+    min: 50,
+    max: 500,
+    step: 10,
+    hint: "How fast the stream hits — tiny changes here send the pattern in wildly different directions",
+  },
+  {
+    key: "pourAngle",
+    label: "Pour angle",
+    min: -20,
+    max: 20,
+    step: 1,
+    hint: "Tilt of the cup — the pattern leans the way you lean",
+  },
+  {
+    key: "flowRate",
+    label: "Flow rate",
+    min: 0.5,
+    max: 10,
+    step: 0.1,
+    hint: "How much milk pours at once — a thin stream layers, a thick one mixes",
+  },
+  {
+    key: "milkTemperature",
+    label: "Milk temperature",
+    min: 50,
+    max: 70,
+    step: 1,
+    hint: "Cooler milk is thicker and sluggish; warmer milk is looser and spreads",
+  },
 ];
 
 /** The secondary appearance controls, shown in a collapsible group. */
 export const APPEARANCE_SPECS: ControlSpec<keyof AppearanceParams>[] = [
-  { key: "CURL", label: "Swirl", min: 0, max: 10, step: 0.5, hint: "Extra curl in the flow" },
-  { key: "VALLEY_STRENGTH", label: "Edge definition", min: 0, max: 1, step: 0.05, hint: "Crispness of the rosetta petals" },
-  { key: "FOAM_ABSORPTION", label: "Foam", min: 0, max: 2, step: 0.1, hint: "How opaque the milk foam reads" },
-  { key: "MILK_SPECULAR", label: "Milk shine", min: 0, max: 0.6, step: 0.02, hint: "Wet-foam highlight" },
+  {
+    key: "CURL",
+    label: "Swirl",
+    min: 0,
+    max: 10,
+    step: 0.5,
+    hint: "Extra curl in the flow",
+  },
+  {
+    key: "VALLEY_STRENGTH",
+    label: "Edge definition",
+    min: 0,
+    max: 1,
+    step: 0.05,
+    hint: "Crispness of the rosetta petals",
+  },
+  {
+    key: "FOAM_ABSORPTION",
+    label: "Foam",
+    min: 0,
+    max: 2,
+    step: 0.1,
+    hint: "How opaque the milk foam reads",
+  },
+  {
+    key: "MILK_SPECULAR",
+    label: "Milk shine",
+    min: 0,
+    max: 0.6,
+    step: 0.02,
+    hint: "Wet-foam highlight",
+  },
 ];
