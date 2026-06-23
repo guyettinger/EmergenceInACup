@@ -77,7 +77,7 @@ generate.
    research-validation step caught a broken source.
 5. **(2:45–3:45) The payoff.** Drive the WebGL simulator live — pour, change height/
    speed/temp, watch patterns emerge; show the graceful fallback.
-6. **(3:45–4:30) Architecture & decisions.** regl/Framer Motion, typed-content +
+6. **(3:45–4:30) Architecture & decisions.** raw-WebGL/Framer Motion, typed-content +
    citations, accessibility (reduced-motion, keyboard), the agent fleet.
 7. **(4:30–5:00) Extensions + AI transparency.** What I'd build next; how human
    direction shaped the build; transcripts included.

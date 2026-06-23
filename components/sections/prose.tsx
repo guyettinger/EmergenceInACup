@@ -1,6 +1,5 @@
 import type { Paragraph } from "@/content/sections/types";
-import { CitationRefs } from "@/components/ui/citation-ref";
-import { Reveal } from "@/components/ui/reveal";
+import { RevealedParagraph } from "@/components/ui/revealed-paragraph";
 
 /**
  * Props for the {@link Prose} component.
@@ -12,18 +11,13 @@ interface ProseProps {
 
 /**
  * Renders body paragraphs at a comfortable reading measure, each followed by its
- * source chips so claims visibly trace to validated research.
+ * source citations so claims visibly trace to validated research.
  */
 export function Prose({ body }: ProseProps) {
   return (
     <div className="space-y-6">
       {body.map((p, i) => (
-        <Reveal key={i} delay={i * 0.05}>
-          <p className="text-lg leading-8 text-espresso-ink/90">
-            {p.text}
-            {p.cites ? <CitationRefs ids={p.cites} /> : null}
-          </p>
-        </Reveal>
+        <RevealedParagraph key={p.text} paragraph={p} delay={i * 0.05} />
       ))}
     </div>
   );

@@ -1,6 +1,7 @@
 import type { ConceptCard } from "@/content/sections/types";
 import { CitationRefs } from "@/components/ui/citation-ref";
 import { Reveal } from "@/components/ui/reveal";
+import { BODY_TEXT } from "@/components/ui/revealed-paragraph";
 import { cn } from "@/lib/utils";
 
 /**
@@ -25,7 +26,7 @@ export function ConceptCards({ concepts, intro }: ConceptCardsProps) {
     <div className="mt-10">
       {intro ? (
         <Reveal>
-          <p className="text-lg leading-8 text-espresso-ink/90">{intro}</p>
+          <p className={BODY_TEXT}>{intro}</p>
         </Reveal>
       ) : null}
       <div className={cn("grid gap-4 sm:grid-cols-2", intro && "mt-6")}>

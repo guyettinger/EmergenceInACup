@@ -1,6 +1,7 @@
 import { SECTIONS } from "@/content/sections";
 import { CitationRefs } from "@/components/ui/citation-ref";
 import { Reveal } from "@/components/ui/reveal";
+import { BODY_TEXT } from "@/components/ui/revealed-paragraph";
 
 const hero = SECTIONS.hero;
 
@@ -35,8 +36,8 @@ export function Hero() {
       ) : null}
       <Reveal delay={0.3}>
         <div className="mt-8 max-w-xl space-y-4">
-          {hero.body.map((p, i) => (
-            <p key={i} className="text-lg leading-8 text-espresso-ink/85">
+          {hero.body.map((p) => (
+            <p key={p.text} className={BODY_TEXT}>
               {p.text}
               {p.cites ? <CitationRefs ids={p.cites} /> : null}
             </p>

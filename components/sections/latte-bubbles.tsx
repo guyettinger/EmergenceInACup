@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useInView } from "@/lib/hooks/use-in-view";
+import { observeResize, resizeCanvasForDPR } from "@/lib/utils";
 
 /**
  * Which latte layer a band represents — sets the bubble tint so the foam reads
@@ -162,13 +163,10 @@ export function LatteBubbles({ layer }: LatteBubblesProps) {
   const inView = useInView(canvasRef, { once: false });
 
   const sizeOf = useCallback((canvas: HTMLCanvasElement) => {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
+    const { width, height, dpr } = resizeCanvasForDPR(canvas);
     const ctx = canvas.getContext("2d");
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { width: rect.width, height: rect.height };
+    return { width, height };
   }, []);
 
   useEffect(() => {
@@ -182,17 +180,17 @@ export function LatteBubbles({ layer }: LatteBubblesProps) {
     const tint = BUBBLE_TINT[layer];
 
     // Re-fit on resize (band height changes with content reflow / breakpoints).
-    const observer = new ResizeObserver(() => {
+    const stopResize = observeResize(canvas, () => {
       dims = sizeOf(canvas);
       bubblesRef.current = seedBubbles(dims.width, dims.height);
-      if (reduced || !inView) draw(ctx, bubblesRef.current, dims.width, dims.height, tint);
+      if (reduced || !inView)
+        draw(ctx, bubblesRef.current, dims.width, dims.height, tint);
     });
-    observer.observe(canvas);
 
     // Reduced motion, or off-screen: one static frame, no loop.
     if (reduced || !inView) {
       draw(ctx, bubblesRef.current, dims.width, dims.height, tint);
-      return () => observer.disconnect();
+      return stopResize;
     }
 
     const loop = () => {
@@ -203,7 +201,7 @@ export function LatteBubbles({ layer }: LatteBubblesProps) {
     rafRef.current = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(rafRef.current);
-      observer.disconnect();
+      stopResize();
     };
   }, [layer, reduced, inView, sizeOf]);
 

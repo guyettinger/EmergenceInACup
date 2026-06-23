@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useInView } from "@/lib/hooks/use-in-view";
+import { resizeCanvasForDPR } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { DemoFigure } from "@/components/ui/demo-figure";
 
 const PER_GROUP = 60;
 const GROUP_A = "#fff2dc"; // foam-light pour
@@ -126,13 +129,10 @@ export function SensitivityDemo() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    ctx.scale(dpr, dpr);
+    const { width, height, dpr } = resizeCanvasForDPR(canvas);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#221308";
-    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillRect(0, 0, width, height);
 
     const dt = 0.08;
 
@@ -142,7 +142,7 @@ export function SensitivityDemo() {
         for (const p of groupsRef.current.a) advect(p, tRef.current, dt);
         for (const p of groupsRef.current.b) advect(p, tRef.current, dt);
         tRef.current += dt;
-        render(ctx, rect.width, rect.height, false);
+        render(ctx, width, height, false);
       }
       return;
     }
@@ -151,7 +151,7 @@ export function SensitivityDemo() {
       for (const p of groupsRef.current.a) advect(p, tRef.current, dt);
       for (const p of groupsRef.current.b) advect(p, tRef.current, dt);
       tRef.current += dt;
-      render(ctx, rect.width, rect.height, true);
+      render(ctx, width, height, true);
       rafRef.current = requestAnimationFrame(loop);
     };
     rafRef.current = requestAnimationFrame(loop);
@@ -159,52 +159,52 @@ export function SensitivityDemo() {
   }, [inView, reduced, render]);
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">
+    <DemoFigure
+      captionClassName="space-y-3"
+      caption={
+        <>
+          <p className="text-sm text-muted">
+            Two pours following the exact same rules, differing only by where
+            they start — just{" "}
+            <span className="font-semibold text-espresso-ink">
+              {(gap * 100).toFixed(1)}%
+            </span>{" "}
+            of the cup apart. Watch them end up nowhere near each other.
+          </p>
+          <div className="flex items-center gap-3">
+            <label
+              htmlFor="sensitivity-gap"
+              className="text-xs font-medium whitespace-nowrap text-muted"
+            >
+              Starting gap
+            </label>
+            <input
+              id="sensitivity-gap"
+              type="range"
+              min={0.002}
+              max={0.08}
+              step={0.002}
+              value={gap}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                setGap(next);
+                restart(next);
+              }}
+              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-foam accent-crema"
+            />
+            <Button className="whitespace-nowrap" onClick={() => restart(gap)}>
+              Re-pour
+            </Button>
+          </div>
+        </>
+      }
+    >
       <canvas
         ref={canvasRef}
         className="block h-64 w-full"
         role="img"
         aria-label="Two pours of milk start almost on top of each other, then follow completely different paths as the coffee is stirred — showing how a tiny change at the start leads to a very different result."
       />
-      <figcaption className="space-y-3 border-t border-foam px-4 py-3">
-        <p className="text-sm text-muted">
-          Two pours following the exact same rules, differing only by where they
-          start — just{" "}
-          <span className="font-semibold text-espresso-ink">
-            {(gap * 100).toFixed(1)}%
-          </span>{" "}
-          of the cup apart. Watch them end up nowhere near each other.
-        </p>
-        <div className="flex items-center gap-3">
-          <label
-            htmlFor="sensitivity-gap"
-            className="text-xs font-medium whitespace-nowrap text-muted"
-          >
-            Starting gap
-          </label>
-          <input
-            id="sensitivity-gap"
-            type="range"
-            min={0.002}
-            max={0.08}
-            step={0.002}
-            value={gap}
-            onChange={(e) => {
-              const next = Number(e.target.value);
-              setGap(next);
-              restart(next);
-            }}
-            className="h-2 w-full cursor-pointer appearance-none rounded-full bg-foam accent-crema"
-          />
-          <button
-            type="button"
-            onClick={() => restart(gap)}
-            className="rounded-full bg-crema px-4 py-1.5 text-sm font-medium whitespace-nowrap text-milk transition-colors hover:bg-crema-deep"
-          >
-            Re-pour
-          </button>
-        </div>
-      </figcaption>
-    </figure>
+    </DemoFigure>
   );
 }

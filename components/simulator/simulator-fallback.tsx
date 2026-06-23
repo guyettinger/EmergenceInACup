@@ -36,7 +36,7 @@ export function SimulatorFallback({ reason }: SimulatorFallbackProps) {
           const w = 42 - i * 4;
           return (
             <path
-              key={i}
+              key={y}
               d={`M100 ${y} C ${100 - w} ${y + 4}, ${100 - w} ${y + 18}, 100 ${y + 16} C ${100 + w} ${y + 18}, ${100 + w} ${y + 4}, 100 ${y}`}
               fill="#fff2dc"
               opacity={0.92}

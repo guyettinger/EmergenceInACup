@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
+import { Button } from "@/components/ui/button";
 import { SimulatorControls } from "./simulator-controls";
 import { SimulatorFallback } from "./simulator-fallback";
 import { useFluidSimulator } from "./use-fluid-simulator";
@@ -69,20 +70,17 @@ export function LatteSimulator() {
         />
         {!showFallback ? (
           <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={pourDemo}
-              className="flex-1 rounded-full bg-crema px-4 py-2 text-sm font-semibold text-milk transition-colors hover:bg-crema-deep"
-            >
+            <Button size="md" className="flex-1" onClick={pourDemo}>
               Pour for me
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="secondary"
+              size="md"
+              className="flex-1"
               onClick={reset}
-              className="flex-1 rounded-full border border-foam px-4 py-2 text-sm font-semibold text-espresso-ink transition-colors hover:bg-foam/50"
             >
               Reset cup
-            </button>
+            </Button>
           </div>
         ) : null}
         <button

@@ -46,17 +46,19 @@ gracefully (static fallback when WebGL2 is unavailable).
 
 ```
 app/                 App Router (one long scroll page + section anchors), layout, globals.css
+  research/          /research page — renders the validated research doc (markdown viewer)
 components/
   sections/          Hero, History, Micro, Macro, Simulator, Recap
   demos/             Sections 1–4 teaching micro-demos (SVG / Canvas2D / CSS)
-  simulator/         Section 5 WebGL fluid sim (regl), controls, fallback
+  simulator/         Section 5 WebGL fluid sim (raw-WebGL), controls, fallback
   nav/               persistent jump-to-section nav + scroll progress
-  ui/                shadcn/ui primitives (@/components/ui)
+  research/          markdown-viewer for the /research page
+  ui/                shared primitives (shadcn conventions) — buttons, reveal, citations, demo figure
 content/
   research/          latte-emergence.md (VALIDATED) + citations.ts (typed)
   sections/          typed TS content modules (copy + citation refs)
-lib/                 utils (cn), hooks, design-token + gl helpers
-shaders/             GLSL ported from the PourMyFriends approach (as TS string exports)
+lib/                 utils (cn, canvas/observer helpers), hooks
+shaders/             GLSL ported from the PourMyFriends approach (raw-string imports)
 .claude/agents/      the agent fleet
 docs/input/          source material + the TS/React rule files
 ```

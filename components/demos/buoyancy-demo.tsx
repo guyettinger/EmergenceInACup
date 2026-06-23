@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useInView } from "@/lib/hooks/use-in-view";
+import { resizeCanvasForDPR } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { DemoFigure } from "@/components/ui/demo-figure";
 
 /**
  * Which of the three agents this particle is — the three "ingredients" the
@@ -215,22 +218,15 @@ export function BuoyancyDemo() {
   const rafRef = useRef<number>(0);
   const reduced = usePrefersReducedMotion();
   const inView = useInView(canvasRef);
-  const [running, setRunning] = useState(true);
-
-  const sizeOf = useCallback((canvas: HTMLCanvasElement) => {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    return { width: rect.width, height: rect.height, dpr };
-  }, []);
+  // Bumped by "Stir & re-pour" to re-seed and restart the animation loop.
+  const [runId, setRunId] = useState(0);
 
   const repour = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
     agentsRef.current = seedAgents(rect.width, rect.height);
-    setRunning(true);
+    setRunId((n) => n + 1);
   }, []);
 
   useEffect(() => {
@@ -240,8 +236,8 @@ export function BuoyancyDemo() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const { width, height, dpr } = sizeOf(canvas);
-    ctx.scale(dpr, dpr);
+    const { width, height, dpr } = resizeCanvasForDPR(canvas);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (agentsRef.current.length === 0) {
       agentsRef.current = seedAgents(width, height);
     }
@@ -258,34 +254,34 @@ export function BuoyancyDemo() {
       step(agentsRef.current, width, height);
       draw(ctx, agentsRef.current, width, height);
       frames++;
-      if (frames > 900) setRunning(false);
-      if (frames <= 900) rafRef.current = requestAnimationFrame(loop);
+      if (frames > 900) return; // settle, then stop scheduling
+      rafRef.current = requestAnimationFrame(loop);
     };
     rafRef.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [inView, reduced, sizeOf, running]);
+  }, [inView, reduced, runId]);
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">
+    <DemoFigure
+      captionClassName="flex items-center justify-between gap-3"
+      caption={
+        <>
+          <span className="text-sm text-muted">
+            Float or sink, pull together, keep your distance. The layers
+            organize themselves.
+          </span>
+          <Button onClick={repour}>
+            {reduced ? "Re-pour" : "Stir & re-pour"}
+          </Button>
+        </>
+      }
+    >
       <canvas
         ref={canvasRef}
         className="block h-64 w-full"
         role="img"
         aria-label="A simulation of three ingredients — milk foam, crema, and espresso. Each particle follows the same simple rules: float if it is light and sink if it is heavy, pull gently toward neighbours of its own kind (surface tension), and push apart when too close. With no one arranging them, they self-organize into layers — milk foam on top, crema in the middle, dark espresso below."
       />
-      <figcaption className="flex items-center justify-between gap-3 border-t border-foam px-4 py-3">
-        <span className="text-sm text-muted">
-          Float or sink, pull together, keep your distance. The layers organize
-          themselves.
-        </span>
-        <button
-          type="button"
-          onClick={repour}
-          className="rounded-full bg-crema px-4 py-1.5 text-sm font-medium text-milk transition-colors hover:bg-crema-deep"
-        >
-          {reduced ? "Re-pour" : "Stir & re-pour"}
-        </button>
-      </figcaption>
-    </figure>
+    </DemoFigure>
   );
 }

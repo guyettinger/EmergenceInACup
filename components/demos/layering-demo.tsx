@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/use-prefers-reduced-motion";
 import { useInView } from "@/lib/hooks/use-in-view";
-import { cn } from "@/lib/utils";
+import { cn, resizeCanvasForDPR } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { DemoFigure } from "@/components/ui/demo-figure";
 import { LayeredLatte } from "./layered-latte";
 
 /**
@@ -130,6 +132,31 @@ function seedParcels(glass: Glass, pour: Pour): Parcel[] {
 }
 
 /**
+ * Keeps a parcel inside the glass interior, damping its velocity on contact with
+ * any wall or the floor/surface.
+ * @param p - The parcel to constrain (mutated in place).
+ * @param glass - The glass interior bounds.
+ */
+function constrainToGlass(p: Parcel, glass: Glass): void {
+  if (p.x < glass.left + p.r) {
+    p.x = glass.left + p.r;
+    p.vx *= -0.3;
+  }
+  if (p.x > glass.right - p.r) {
+    p.x = glass.right - p.r;
+    p.vx *= -0.3;
+  }
+  if (p.y < glass.top + p.r) {
+    p.y = glass.top + p.r;
+    p.vy *= -0.3;
+  }
+  if (p.y > glass.bottom - p.r) {
+    p.y = glass.bottom - p.r;
+    p.vy *= -0.3;
+  }
+}
+
+/**
  * Advances every parcel one step using only local rules: settle toward the
  * height that matches your own density (heavy sinks, light rises) and never
  * overlap your neighbours. The bands are never assigned: each parcel just seeks
@@ -172,22 +199,7 @@ function step(parcels: Parcel[], glass: Glass, settleK: number): void {
     a.vy *= DAMP;
     a.x += a.vx;
     a.y += a.vy;
-    if (a.x < glass.left + a.r) {
-      a.x = glass.left + a.r;
-      a.vx *= -0.3;
-    }
-    if (a.x > glass.right - a.r) {
-      a.x = glass.right - a.r;
-      a.vx *= -0.3;
-    }
-    if (a.y < glass.top + a.r) {
-      a.y = glass.top + a.r;
-      a.vy *= -0.3;
-    }
-    if (a.y > glass.bottom - a.r) {
-      a.y = glass.bottom - a.r;
-      a.vy *= -0.3;
-    }
+    constrainToGlass(a, glass);
   }
 }
 
@@ -289,19 +301,16 @@ export function LayeringDemo() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    ctx.scale(dpr, dpr);
+    const { width, height, dpr } = resizeCanvasForDPR(canvas);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    glassRef.current = glassOf(rect.width, rect.height);
+    glassRef.current = glassOf(width, height);
     parcelsRef.current = seedParcels(glassRef.current, pour);
 
     let frames = 0;
     const loop = () => {
       step(parcelsRef.current, glassRef.current, SETTLE_K[pour]);
-      draw(ctx, parcelsRef.current, glassRef.current, rect.width, rect.height);
+      draw(ctx, parcelsRef.current, glassRef.current, width, height);
       frames++;
       if (frames > 1100) return;
       rafRef.current = requestAnimationFrame(loop);
@@ -312,68 +321,67 @@ export function LayeringDemo() {
 
   if (reduced) {
     return (
-      <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">
+      <DemoFigure
+        captionClassName="text-sm text-muted"
+        caption="Poured fast enough, every parcel settling to its own density stacks the glass into stable horizontal layers — double-diffusive convection."
+      >
         <div className="flex justify-center py-8">
           <LayeredLatte />
         </div>
-        <figcaption className="border-t border-foam px-4 py-3 text-sm text-muted">
-          Poured fast enough, every parcel settling to its own density stacks the
-          glass into stable horizontal layers — double-diffusive convection.
-        </figcaption>
-      </figure>
+      </DemoFigure>
     );
   }
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-foam bg-milk shadow-sm">
+    <DemoFigure
+      captionClassName="space-y-3"
+      caption={
+        <>
+          <p className="text-sm text-muted">
+            Same rule everywhere — each parcel just settles to its own density.
+            Pour fast and the glass stacks itself into clean layers; pour slow
+            and it blends.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="radiogroup"
+              aria-label="Pour speed"
+              className="inline-flex rounded-full border border-foam p-0.5"
+            >
+              {(["fast", "slow"] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  role="radio"
+                  aria-checked={pour === p}
+                  onClick={() => {
+                    setPour(p);
+                    repour(p);
+                  }}
+                  className={cn(
+                    "rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-colors",
+                    pour === p
+                      ? "bg-crema text-milk"
+                      : "text-muted hover:text-espresso-ink",
+                  )}
+                >
+                  {p} pour
+                </button>
+              ))}
+            </div>
+            <Button className="whitespace-nowrap" onClick={() => repour(pour)}>
+              Pour again
+            </Button>
+          </div>
+        </>
+      }
+    >
       <canvas
         ref={canvasRef}
         className="block h-[360px] w-full"
         role="img"
         aria-label="A tall glass of chaotically mixed coffee and milk. Each parcel follows one rule: settle toward the height that matches its own density, never overlapping its neighbours. With no one arranging them, the parcels self-organize from chaos into horizontal bands — dark espresso at the bottom fading to pale milk on top. Poured fast, they form clean layers; poured slowly, they blend into a muddy gradient."
       />
-      <figcaption className="space-y-3 border-t border-foam px-4 py-3">
-        <p className="text-sm text-muted">
-          Same rule everywhere — each parcel just settles to its own density. Pour
-          fast and the glass stacks itself into clean layers; pour slow and it
-          blends.
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <div
-            role="radiogroup"
-            aria-label="Pour speed"
-            className="inline-flex rounded-full border border-foam p-0.5"
-          >
-            {(["fast", "slow"] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                role="radio"
-                aria-checked={pour === p}
-                onClick={() => {
-                  setPour(p);
-                  repour(p);
-                }}
-                className={cn(
-                  "rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-colors",
-                  pour === p
-                    ? "bg-crema text-milk"
-                    : "text-muted hover:text-espresso-ink",
-                )}
-              >
-                {p} pour
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => repour(pour)}
-            className="rounded-full bg-crema px-4 py-1.5 text-sm font-medium whitespace-nowrap text-milk transition-colors hover:bg-crema-deep"
-          >
-            Pour again
-          </button>
-        </div>
-      </figcaption>
-    </figure>
+    </DemoFigure>
   );
 }

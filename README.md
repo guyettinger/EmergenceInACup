@@ -32,6 +32,7 @@ npm run lint           # ESLint (flat config)
 npm run typecheck      # tsc --noEmit
 npm run test           # vitest
 npm run build          # next build  (needs network for next/font)
+npm run format         # prettier --write .   (format:check to verify only)
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint + typecheck + test + build.
@@ -46,6 +47,53 @@ CI (`.github/workflows/ci.yml`) runs lint + typecheck + test + build.
 - See [`CLAUDE.md`](CLAUDE.md) for architecture and the design system, and
   [`AGENTS.md`](AGENTS.md) for the Claude Code agent fleet that maintains it.
 - See [`RATIONALE.md`](RATIONALE.md) for the design rationale and video script.
+
+## Developing with the agent fleet
+
+This repo is built to be maintained with **Claude Code** and a fleet of focused
+subagents defined in [`.claude/agents/`](.claude/agents/). Each agent owns one
+area, so changes stay scoped and reviews stay sharp. The full ownership table and
+boundaries live in [`AGENTS.md`](AGENTS.md); this is the short version for getting
+started.
+
+**The fleet:** `research-validator` (facts + citations), `content-writer`
+(plain-language copy), `simulator-engineer` (Section 5 WebGL sim + shaders),
+`teaching-visuals-engineer` (Sections 1–4 demos), `motion-designer` (scroll
+animation + reduced motion), `design-system-guardian` (tokens, type, contrast),
+`accessibility-auditor` (keyboard, semantics, a11y), and `presentation-critic`
+(adversarial reviewer that judges the live build and dispatches fixes).
+
+**How to invoke one** — ask Claude Code to use the agent by name, e.g.:
+
+```
+> Use the accessibility-auditor to review the simulator controls.
+> Have the content-writer tighten the Macro section copy, then research-validator to re-verify.
+```
+
+Claude Code dispatches the named subagent with only its tools and ownership in
+scope. You direct; the agent reports back; you decide what lands.
+
+**The workflow they compose into:**
+
+1. **Research → copy.** `research-validator` maintains the validated doc;
+   `content-writer` derives prose; `research-validator` signs off (every
+   scientific claim must trace to a citation in `citations.ts`).
+2. **Build.** `simulator-engineer`, `teaching-visuals-engineer`, and
+   `motion-designer` implement against the validated content and design tokens.
+3. **Guard.** `design-system-guardian` and `accessibility-auditor` review tokens,
+   contrast, typography, reduced motion, keyboard, and semantics.
+4. **Critique loop.** `presentation-critic` reviews the live build against the
+   quality bar, files concrete issues, and routes each to the owning specialist —
+   repeat until it clears the bar.
+
+**Boundaries worth remembering:** the simulator (Section 5) maximizes visual
+fidelity and is `simulator-engineer`'s alone; the teaching demos (Sections 1–4)
+maximize conceptual clarity and belong to `teaching-visuals-engineer` — keep the
+two stacks from bleeding into each other. And `research-validator` gates all copy.
+
+**Before merging:** `npm run lint && npm run typecheck && npm run test && npm run
+build` must be clean (the CI gate), the `accessibility-auditor` must pass, and all
+new copy must trace to the research doc.
 
 ## Accessibility & performance
 

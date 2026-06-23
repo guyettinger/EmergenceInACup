@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { observeVisibility } from "@/lib/utils";
 import {
   computeCupParams,
   createFluidSimulator,
@@ -232,19 +233,19 @@ export function useFluidSimulator({
       demo.prev = next;
     }, 16);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visibleRef.current = entry.isIntersecting;
+    const stopVisibility = observeVisibility(
+      canvas,
+      (visible) => {
+        visibleRef.current = visible;
       },
       { threshold: 0.05 },
     );
-    observer.observe(canvas);
 
     pourDemo();
 
     return () => {
       window.clearInterval(demoTick);
-      observer.disconnect();
+      stopVisibility();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
