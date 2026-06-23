@@ -52,7 +52,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         cites: ["livescience-2016", "wikipedia-latte-art"],
       },
       {
-        text: "So no agent here can see the whole cup. Each just follows its rules: float if you're lighter than your surroundings, sink if you're heavier, and hold your neighbors with surface tension.",
+        text: "No agent can see the whole cup. Each just follows its rules: float if you're lighter than your surroundings, sink if you're heavier, and hold your neighbors with surface tension.",
         cites: ["livescience-2016"],
       },
     ],

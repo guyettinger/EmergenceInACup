@@ -22,26 +22,46 @@ export function useActiveSection(ids: SectionId[]): SectionId {
 
     const visible = new Map<string, number>();
 
+    const computeActive = () => {
+      // Bottom-of-page guard: the final section is often too short to ever
+      // reach the detection band, so once the page is scrolled to the bottom
+      // it can never win on intersection ratio. Force it active there.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) {
+        setActive(ids[ids.length - 1]);
+        return;
+      }
+      let bestId = ids[0];
+      let bestRatio = -1;
+      for (const [id, ratio] of visible) {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestId = id as SectionId;
+        }
+      }
+      setActive(bestId);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           visible.set(entry.target.id, entry.intersectionRatio);
         }
-        let bestId = ids[0];
-        let bestRatio = -1;
-        for (const [id, ratio] of visible) {
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestId = id as SectionId;
-          }
-        }
-        setActive(bestId);
+        computeActive();
       },
       { threshold: [0.15, 0.35, 0.55, 0.75], rootMargin: "-10% 0px -45% 0px" },
     );
 
     for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", computeActive, { passive: true });
+    window.addEventListener("resize", computeActive);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", computeActive);
+      window.removeEventListener("resize", computeActive);
+    };
   }, [ids]);
 
   return active;
