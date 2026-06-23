@@ -18,7 +18,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "That is emergence: simple local rules, followed by countless tiny parts — scientists call them agents — adding up to a complex global pattern. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
+        text: "This is emergence: simple local rules, followed by countless tiny parts — scientists call them agents — adding up to a complex global pattern. Scroll down and we'll build the idea one cup at a time — then you'll pour your own.",
       },
     ],
   },
@@ -138,11 +138,12 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     title: "Emergence, in plain words.",
     body: [
       {
-        text: "You watched simple local rules — float, sink, spread — become a complex pattern with no one drawing it. You saw how a tiny change in how you pour flips the whole result. And you met double-diffusive convection turning chaos into clean layers.",
-        cites: ["nature-2017", "princeton-news-2017"],
+        text: "You watched simple local rules — float, sink, spread — become a pattern no one drew. You saw how a hair's difference in how you pour sends the whole result down a different path. And you watched a chaotic splash settle itself into clean, stable layers — double-diffusive convection, order quietly sorting itself out of chaos.",
+        cites: ["wikipedia-latte-art", "nature-2017", "princeton-news-2017"],
       },
       {
-        text: "That's emergence. The next time a barista hands you a fern in a cup, you'll know you're holding a little physics experiment — and you can explain exactly why it works.",
+        text: "That's emergence. No single bubble was trying to make something beautiful — each only did its one small job, blind to the whole. Together they made something worth looking at. That's nature's quiet habit, from a cup to the oceans and the stars: let many small parts each do their part, and a beauty no one could have drawn appears on its own.",
+        cites: ["nature-2017", "princeton-news-2017", "smithsonian-2017"],
       },
     ],
   },

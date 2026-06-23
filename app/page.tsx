@@ -1,4 +1,5 @@
 import { SectionNav } from "@/components/nav/section-nav";
+import { LatteLayer } from "@/components/sections/latte-layer";
 import { Hero } from "@/components/sections/hero";
 import { HistorySection } from "@/components/sections/history-section";
 import { MicroSection } from "@/components/sections/micro-section";
@@ -15,12 +16,24 @@ export default function Home() {
     <>
       <SectionNav />
       <main className="flex w-full flex-col pb-20 lg:pb-0">
-        <Hero />
-        <HistorySection />
-        <MicroSection />
-        <MacroSection />
-        <SimulatorSection />
-        <RecapSection />
+        <LatteLayer layer="foam">
+          <Hero />
+        </LatteLayer>
+        <LatteLayer layer="milk">
+          <HistorySection />
+        </LatteLayer>
+        <LatteLayer layer="milk-2">
+          <MicroSection />
+        </LatteLayer>
+        <LatteLayer layer="crema">
+          <MacroSection />
+        </LatteLayer>
+        <LatteLayer layer="crema-2">
+          <SimulatorSection />
+        </LatteLayer>
+        <LatteLayer layer="espresso">
+          <RecapSection />
+        </LatteLayer>
         <footer className="mx-auto w-full max-w-3xl px-6 pb-16 text-sm text-muted">
           <p>
             Built as an interactive lens on emergent dynamics. All scientific

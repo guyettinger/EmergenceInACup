@@ -37,7 +37,7 @@ export function LatteSimulator() {
     : "Your browser doesn't support WebGL2 — here's a still latte instead.";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <div className="grid gap-6 rounded-3xl border border-foam bg-milk p-5 shadow-sm sm:p-6 lg:grid-cols-[1fr_320px]">
       <div className="relative">
         {showFallback ? (
           <SimulatorFallback reason={fallbackReason} />

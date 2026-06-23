@@ -20,13 +20,64 @@
   --color-specular: #fff7eb; /* highlight */
   --color-muted: #6b5341; /* muted text (AA on cream) */
 
+  /* Per-section "latte layer" tints. Each band steps slightly deeper as the
+     reader descends through the cup (foam → milk → crema → a light hint of
+     espresso), yet every tint stays light enough that the dark espresso-ink /
+     muted text remains WCAG AA. */
+  --color-layer-foam: #fbf6ef; /* Hero — lightest, airy foam */
+  --color-layer-milk: #f7efe4; /* History — current cream */
+  --color-layer-milk-2: #f3e9da; /* Micro */
+  --color-layer-crema: #efe2cf; /* Macro — soft crema tint */
+  --color-layer-crema-2: #ebdcc4; /* Simulator — deeper crema tint */
+  --color-layer-espresso: #e7d6ba; /* Recap — warmest, still light */
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 :root {
-  --background: var(--color-cream);
+  /* Match the deepest layer so the region below the final band (footer) has no
+     visible seam. */
+  --background: var(--color-layer-espresso);
   --foreground: var(--color-espresso-ink);
+}
+
+/* Latte-layer band backgrounds. Each gradient runs from the *previous* layer's
+   colour into its own so adjacent band edges meet seamlessly as you scroll. The
+   first band is a flat fill. Class names are referenced statically (no runtime
+   string concatenation) from the LatteLayer wrapper. */
+.layer-foam {
+  background: var(--color-layer-foam);
+}
+.layer-milk {
+  background: linear-gradient(
+    var(--color-layer-foam),
+    var(--color-layer-milk)
+  );
+}
+.layer-milk-2 {
+  background: linear-gradient(
+    var(--color-layer-milk),
+    var(--color-layer-milk-2)
+  );
+}
+.layer-crema {
+  background: linear-gradient(
+    var(--color-layer-milk-2),
+    var(--color-layer-crema)
+  );
+}
+.layer-crema-2 {
+  background: linear-gradient(
+    var(--color-layer-crema),
+    var(--color-layer-crema-2)
+  );
+}
+.layer-espresso {
+  background: linear-gradient(
+    var(--color-layer-crema-2),
+    var(--color-layer-espresso)
+  );
 }
 
 body {
