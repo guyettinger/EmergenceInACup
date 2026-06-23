@@ -6,6 +6,7 @@ import { MicroSection } from "@/components/sections/micro-section";
 import { MacroSection } from "@/components/sections/macro-section";
 import { SimulatorSection } from "@/components/sections/simulator-section";
 import { RecapSection } from "@/components/sections/recap-section";
+import { SiteFooter } from "@/components/sections/site-footer";
 
 /**
  * The single scroll-driven page: a guided presentation from hook → history →
@@ -34,17 +35,8 @@ export default function Home() {
         <LatteLayer layer="espresso">
           <RecapSection />
         </LatteLayer>
-        <footer className="mx-auto w-full max-w-3xl px-6 pb-16 text-sm text-muted">
-          <p>
-            Built as an interactive lens on emergent dynamics. All scientific
-            claims trace to{" "}
-            <span className="font-medium text-espresso-ink">
-              content/research/latte-emergence.md
-            </span>
-            .
-          </p>
-        </footer>
       </main>
+      <SiteFooter />
     </>
   );
 }
