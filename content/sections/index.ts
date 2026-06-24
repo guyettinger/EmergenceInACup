@@ -98,7 +98,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         cites: ["nature-2017"],
       },
       {
-        text: "Shapes don't only form across the surface — they can build downward through the cup too. Pour espresso into warm milk fast enough and, instead of blending, it settles into clean horizontal stripes: a layered latte. The local rule is still simple — every bit of liquid sinks or rises to the level that matches its own weight. No single drop is trying to build a stripe, but let every drop do that at once and the whole glass sorts itself top to bottom.",
+        text: "Shapes don't only form across the surface — they can build downward through the cup too. Pour warm milk into espresso fast enough and, instead of blending, it settles into clean horizontal stripes: a layered latte. The local rule is still simple — every bit of liquid sinks or rises to the level that matches its own weight. No single drop is trying to build a stripe, but let every drop do that at once and the whole glass sorts itself top to bottom.",
         cites: ["nature-2017", "jfm-2020"],
       },
       {
