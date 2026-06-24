@@ -1,0 +1,11 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Latte cup with a heart">
+  <rect width="32" height="32" rx="7" fill="#381F0D"/>
+  <!-- handle -->
+  <circle cx="24" cy="16" r="4.4" fill="none" stroke="#FFFAF5" stroke-width="2.4"/>
+  <!-- cup rim / foam -->
+  <circle cx="14.5" cy="16" r="10" fill="#FFFAF5"/>
+  <!-- crema surface -->
+  <circle cx="14.5" cy="16" r="7.6" fill="#7A4A24"/>
+  <!-- latte heart in the foam -->
+  <path d="M14.5 20.6C9 16.6 9.4 12.5 12.2 12.5C13.6 12.5 14.5 13.6 14.5 14.6C14.5 13.6 15.4 12.5 16.8 12.5C19.6 12.5 20 16.6 14.5 20.6Z" fill="#FFFAF5"/>
+</svg>

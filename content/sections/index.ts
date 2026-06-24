@@ -14,7 +14,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Nobody draws it. It draws itself.",
     body: [
       {
-        text: "A barista decides only a few things — where to pour, how fast, how high, at what angle. They never place a single bubble. Yet a heart, a fern, a tulip appears. The pattern organizes itself out of simple physics.",
+        text: "A barista decides only a few things — where to pour, how fast, how high, at what angle. They never place a single bubble. Yet a heart, a rosetta, a tulip appears. The pattern organizes itself out of simple physics.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
@@ -87,7 +87,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     lede: "Local rules, repeated a million times, become a shape.",
     body: [
       {
-        text: "Take the rules from the last section — float, sink, hold your neighbors — and run them across the millions of foam bubbles in a single pour. Out of that, a shape builds itself: the white-on-brown contrast gathers into a heart, a fern, a tulip that nobody drew. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to.",
+        text: "Take the rules from the last section — float, sink, hold your neighbors — and run them across the millions of foam bubbles in a single pour. Out of that, a shape builds itself: the white-on-brown contrast gathers into a heart, a rosetta, a tulip that nobody drew. No single bubble knows it's part of a heart; the shape is simply what a million tiny float-and-spread decisions add up to.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
