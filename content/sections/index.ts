@@ -91,7 +91,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
       {
-        text: "Why does it hold a clean edge instead of smearing? A gentle pour lets milk and coffee glide past each other in smooth, separate sheets rather than churning together. Picture two decks of cards sliding past one another — that smooth, layered flow is called laminar flow, and it's a helpful way to see why a sharp boundary can form at all.",
+        text: "Why does it hold a clean edge instead of smearing? Even the smoothness is emergent. Zoom in and every parcel of liquid follows one local rule: drag along with the parcels touching you. Pour gently and that rule wins — the liquid moves in calm, parallel sheets that slide past each other instead of mixing, so a clean edge can form. That ordered flow, built from countless parcels each just matching their neighbors, is laminar flow. Pour too hard and momentum overwhelms the rule: the sheets curl into churning eddies and the edge smears. Same local rule, same pour-speed knob — it just tips from order into chaos.",
       },
       {
         text: "So if the rules are always the same, what decides which shape you get? The very first instant of the pour. Tiny differences get amplified as the shape assembles: a hair's difference in where, how fast, or how high the milk goes in is the gap between a crisp rosetta and a muddy blob. The shape isn't drawn; it's set in motion, and the opening moment chooses which one grows.",
@@ -123,7 +123,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
       {
         term: "Laminar flow",
         plain:
-          "A gentle pour keeps milk and coffee sliding past each other in smooth, separate sheets instead of churning together — which is how a crisp edge can survive at all. (A helpful picture, not a precise measurement.)",
+          "Laminar flow is itself emergent: each parcel just drags along with its neighbors, and a gentle pour lets that local rule win — so the liquid moves in smooth, separate sheets and a crisp edge survives. Pour too hard and it tips into churning turbulence. (A helpful picture, not a precise measurement.)",
       },
       {
         term: "Sensitivity to initial conditions",
@@ -163,33 +163,6 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
       {
         text: "Everything you just poured came from one idea: simple local rules — float, sink, spread — repeated across millions of tiny parts until a pattern no one drew appears. In the simulator you set only the initial conditions; the shape emerged from the physics, not from a script.",
         cites: ["wikipedia-latte-art", "nature-2017"],
-      },
-    ],
-    conceptsIntro:
-      "The four ideas you can now explain — and where you just saw each one:",
-    concepts: [
-      {
-        term: "Simple rules → complex pattern",
-        plain:
-          "Float, sink, and spread are dead simple. Run them across millions of bubbles — as every demo did — and a detailed shape builds itself.",
-        cites: ["wikipedia-latte-art", "nature-2017"],
-      },
-      {
-        term: "Sensitivity to initial conditions",
-        plain:
-          "A hair's change to pour height or speed in the simulator sent the whole result down a different path — a crisp rosetta or a muddy blob.",
-        cites: ["nature-2017"],
-      },
-      {
-        term: "Laminar flow",
-        plain:
-          "Pour gently and milk and coffee glide past each other in smooth sheets, holding a clean edge instead of churning together. (A helpful picture, not a precise measurement.)",
-      },
-      {
-        term: "Double-diffusive convection",
-        plain:
-          "Pour fast into the cup and the chaos sorts itself into stable layers — the same physics that layers oceans and stars.",
-        cites: ["nature-2017", "princeton-news-2017", "smithsonian-2017"],
       },
     ],
     outro: {
