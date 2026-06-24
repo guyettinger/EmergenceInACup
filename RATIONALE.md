@@ -1,8 +1,9 @@
 # Design Rationale — Emergence in a Cup
 
 > This is the written deliverable for the assignment. A companion ~5-minute video
-> script is at the bottom. Status: built and live at
-> <https://emergence-in-a-cup.vercel.app/>. The video recording is still pending.
+> walkthrough accompanies it (recorded; included in the repo at
+> `public/videos/emergence-in-a-cup.mp4`), and its script outline is at the bottom.
+> Status: built and live at <https://emergence-in-a-cup.vercel.app/>.
 
 ## Why this theme and approach (Theme 1: Exploration & Understanding)
 
