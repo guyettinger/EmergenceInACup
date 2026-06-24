@@ -148,9 +148,10 @@ npm run format      # prettier --write .
 ```
 
 Validate with **lint + typecheck + test + build** after each major step (this is
-also the CI gate, `.github/workflows/ci.yml`). Deploy to **Vercel**
-(zero-config Next.js; production = public URL). Repo is **private**; grant access
-to **`ehsanik`** per the assignment.
+also the CI gate, `.github/workflows/ci.yml`). Deployed to **Vercel** at
+<https://emergence-in-a-cup.vercel.app/> (zero-config Next.js; production =
+public URL). Repo is **private**; grant access to **`ehsanik`** per the
+assignment.
 
 > Note: in sandboxed shells, `npm install` may need a project-local cache
 > (`npm install --cache ./.npm-cache`) and `next build` needs network for

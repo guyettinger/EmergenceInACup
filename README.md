@@ -7,6 +7,8 @@ coffee drinkers," using **latte art** as the entry point and ending in a real
 
 > The heart in your latte is emergence — and nobody draws it.
 
+**▶ Live demo: [emergence-in-a-cup.vercel.app](https://emergence-in-a-cup.vercel.app/)**
+
 ## Sections
 
 Hero → A Short History → The Micro Level → The Macro Level → The Latte Art

@@ -1,7 +1,8 @@
 # Design Rationale — Emergence in a Cup
 
 > Written deliverable for the assignment. A companion ~5-minute video script lives
-> at the bottom. Status: core vertical slice built; deploy + recording pending.
+> at the bottom. Status: built and deployed at
+> <https://emergence-in-a-cup.vercel.app/>; video recording pending.
 
 ## Why this theme & approach (Theme 1: Exploration & Understanding)
 
