@@ -1,84 +1,98 @@
 # Design Rationale — Emergence in a Cup
 
-> Written deliverable for the assignment. A companion ~5-minute video script lives
-> at the bottom. Status: built and deployed at
-> <https://emergence-in-a-cup.vercel.app/>; video recording pending.
+> This is the written deliverable for the assignment. A companion ~5-minute video
+> script is at the bottom. Status: built and live at
+> <https://emergence-in-a-cup.vercel.app/>. The video recording is still pending.
 
-## Why this theme & approach (Theme 1: Exploration & Understanding)
+## Why this theme and approach (Theme 1: Exploration & Understanding)
 
-Emergent dynamics — simple local rules producing complex global patterns — is one
-of the most important ideas in science and one of the hardest to feel from text.
-People bounce off it because it's taught abstractly. The bet here: teach it
-through something millions of people already love and have physically held — **latte
-art** — and end on a **real fluid simulator** the learner drives themselves. The
-familiar object carries the abstract idea.
+The heart in a latte is a real example of one of science's biggest ideas:
+**emergence** — how simple rules, repeated over and over, add up to complex
+patterns. It's a powerful idea, but a hard one to _feel_, because it's almost
+always taught with abstract words.
 
-## What makes it non-obvious
+So I started from something millions of people have already held in their hands:
+**latte art**. The familiar object carries the abstract idea. The page walks you
+from the small-scale "rules" (foam, density, heat) up to the big-picture patterns,
+and then hands you a **real, playable fluid simulator** so you can pour your own
+cup and watch the patterns appear. You learn it by doing it.
+
+## What makes it interesting and non-obvious
 
 - **Latte art is genuinely emergent, and there's real peer-reviewed science behind
-  it** (Princeton/Stone lab, _Nature Communications_ 2017; _J. Fluid Mech._ 2020 on
-  double-diffusive convection). The connection isn't a cute metaphor — pour
-  velocity is a literal control parameter for whether a cup mixes or layers.
-- **Two-track fidelity strategy.** The Section 5 simulator is a real GPU
-  Navier–Stokes fluid solver (max fidelity, the "wow"). The teaching demos in
-  Sections 3–4 deliberately use the _simplest_ technique that makes each idea
-  obvious (Canvas2D particles for self-organization; a chaotic double-gyre flow for
-  sensitivity to initial conditions). Clarity beats realism where the goal is
-  comprehension.
+  it.** This isn't a cute metaphor. Researchers at Princeton (Stone lab) published
+  on it in _Nature Communications_ (2017) and _Journal of Fluid Mechanics_ (2020).
+  The key finding: how fast you pour is what decides whether the cup blends into one
+  color or settles into clean layers. The same physical idea — two liquids of
+  different temperature and density meeting and stacking up — is called
+  double-diffusive convection.
+- **Two different levels of fidelity, on purpose.** The big simulator at the end is
+  the real thing: a true physics simulation of moving liquid, the same kind of math
+  used for smoke and water in films and games. That's the "wow." But the small
+  teaching demos earlier in the page deliberately use the _simplest_ method that
+  makes each idea click — for example, simple moving dots to show how order appears
+  on its own, and a swirling test flow to show how two nearly identical pours drift
+  apart. When the goal is understanding, clarity beats realism.
 
-## Key design decisions & tradeoffs
+## Key design decisions and tradeoffs
 
-| Decision                                                                                                                                                     | Why                                                                                                                                                                   | Tradeoff                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| **Direct raw-WebGL port** of the PourMyFriends sim (actual `.vert`/`.frag` files, dual-res sim/dye, MacCormack, milk+crema dye, cup mask, latte-art display) | Faithfulness to the real fidelity target beats an in-spirit rewrite; the imperative multi-pass pipeline (feedback-loop handling, scratch buffers) ports cleanly as-is | More code than a wrapper; WebGL2 preferred with WebGL1 half-float fallback |
-| **Framer Motion** for scroll reveals                                                                                                                         | Declarative `whileInView`, first-class reduced-motion                                                                                                                 | A client dependency; gated behind `useReducedMotion`                       |
-| **Typed content modules + citations.ts**                                                                                                                     | Every claim traces to a verified source at compile time                                                                                                               | More plumbing than inline copy — worth it for trust                        |
-| **Graceful static fallback**                                                                                                                                 | The page must read beautifully with no WebGL / reduced motion                                                                                                         | A second rendering path to maintain                                        |
-| **Research validation as a graded first step**                                                                                                               | Caught a corrupted Princeton URL and a mis-attributed viscoelasticity claim in the seed                                                                               | Time spent before any feature code                                         |
+| Decision                                                | Why                                                                                      | Tradeoff                                                   |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **Faithfully port a real fluid simulator (PourMyFriends)** rather than write a simplified one | A real simulation is far more convincing than something that only looks the part         | More code than a shortcut, but it behaves like real fluid |
+| **Run the physics coarse and the coloring fine**        | Keeps it fast _and_ detailed, and it works on older graphics hardware too                | Two moving parts to keep in sync                          |
+| **Framer Motion for scroll animations**                 | Animations play as you scroll a section into view, and turn off for people who prefer less motion | One extra library to depend on                            |
+| **Keep all the writing in typed content files with a citations list** | Every claim is tied to a checked source, automatically                                   | More setup than just typing text into the page            |
+| **A clean static fallback**                             | The page still reads beautifully when animations or the simulator can't run              | A second version of the visuals to maintain               |
+| **Check the science first, before any code**            | This caught a broken Princeton link and a wrongly-attributed claim in the source notes   | Time spent up front, before anything was visible          |
 
-## What I'd change / extend next
+## What I'd change or add next
 
-- Mixed-resolution fluid (high-res dye, low-res velocity) + a dye/foam channel for
-  sharper rosetta edges and crema sheen closer to PourMyFriends.
-- A "layered latte" mode in the simulator that demonstrates the critical pour
-  velocity directly (mix vs. stratify), tying Section 4 science to Section 5 play.
-- Save/share a pour; a guided "make a heart" tutorial overlay.
-- Finish History/Recap polish and add a pour-sound layer.
+- Sharper, prettier pour patterns — more detail in the color and a glossier crema
+  (the brown foam on top) to get closer to the original simulator.
+- A "layered latte" mode in the simulator that lets you find the exact pour speed
+  where the cup flips from blending to forming layers — connecting the science
+  earlier on the page directly to the thing you're playing with.
+- Let people save and share a pour, plus a guided "make a heart" tutorial.
+- Finish polishing the History and Recap sections, and add a pouring sound.
 
-## AI-development transparency
+## How AI was used in development
 
-This was built with Claude Code under active human direction: I set the theme and
-quality bar, approved the architecture and library choices, validated the science,
-and reviewed the live build in-browser (the simulator's WebGL setup was debugged
-from a real console error → fix). Claude Code transcripts are captured and submitted
-alongside this repo; the judgment calls are visible throughout, not a blind
-generate.
+I built this with Claude Code, under active human direction. I set the topic and
+the quality bar, approved the architecture and the tools, checked the science
+myself, and reviewed the live site in the browser — for example, the simulator's
+graphics setup was debugged from a real error in the browser console and then
+fixed. The Claude Code transcripts are included with this repo, so the judgment
+calls are visible throughout. This wasn't a blind "generate and ship."
 
 ## Approximate time spent
 
-- Research validation + plan: ~0.75h
-- Scaffold + tooling + Claude Code fleet: ~1h
-- First vertical slice (hero, micro, macro, simulator, nav, demos): ~2h
-- In-browser verification + fixes: ~0.5h
+- Checking the science + planning: ~0.75h
+- Project setup, tooling, and Claude Code agents: ~1h
+- First working version (hero, micro, macro, simulator, navigation, demos): ~2h
+- Testing in the browser + fixes: ~0.5h
 
 ---
 
 ## ~5-minute video script (outline)
 
-1. **(0:00–0:30) Hook.** Show the hero. "The heart in your latte is emergence — and
-   nobody draws it." State the promise: leave able to explain emergence, through
-   coffee.
-2. **(0:30–1:15) Why this is hard / why coffee.** Emergence is abstract; latte art
-   is a thing you've held. Two-track plan: teach simply, pay off with a real sim.
-3. **(1:15–2:15) Micro → Macro.** Scroll the buoyancy demo (same rule per particle →
-   a foam layer). Then the sensitivity demo (two near-identical pours diverge).
-   Name the concepts as the cards appear.
-4. **(2:15–2:45) The science is real.** Princeton double-diffusive convection;
-   show the corrected citation and the layered-latte illustration. Note the
-   research-validation step caught a broken source.
-5. **(2:45–3:45) The payoff.** Drive the WebGL simulator live — pour, change height/
-   speed/temp, watch patterns emerge; show the graceful fallback.
-6. **(3:45–4:30) Architecture & decisions.** raw-WebGL/Framer Motion, typed-content +
-   citations, accessibility (reduced-motion, keyboard), the agent fleet.
-7. **(4:30–5:00) Extensions + AI transparency.** What I'd build next; how human
-   direction shaped the build; transcripts included.
+1. **(0:00–0:30) Hook.** Show the hero. "The heart in your latte is emergence —
+   and almost nobody realizes it." State the promise: you'll leave able to explain
+   emergence, through coffee.
+2. **(0:30–1:15) Why this is hard, and why coffee.** Emergence is abstract; latte
+   art is something you've physically held. Lay out the plan: teach it simply, then
+   pay it off with a real simulator.
+3. **(1:15–2:15) Small scale to big scale.** Scroll through the foam demo (the same
+   rule on each particle adds up to a foam layer). Then the sensitivity demo (two
+   nearly identical pours end up looking different). Name each concept as its card
+   appears.
+4. **(2:15–2:45) The science is real.** Show the Princeton work on layering, the
+   corrected citation, and the layered-latte illustration. Mention that checking
+   the science up front caught a broken source.
+5. **(2:45–3:45) The payoff.** Pour in the real simulator live — change the height,
+   speed, and milk temperature, and watch patterns form. Show the clean fallback
+   version too.
+6. **(3:45–4:30) Architecture and decisions.** The ported fluid simulator, the
+   animation choices, keeping all claims tied to sources, and accessibility
+   (reduced motion, keyboard support), plus the team of Claude Code agents.
+7. **(4:30–5:00) What's next + AI transparency.** What I'd build with more time,
+   how human direction shaped the build, and the included transcripts.
