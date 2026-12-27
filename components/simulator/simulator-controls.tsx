@@ -1,25 +1,20 @@
 "use client";
 
 import {
-  APPEARANCE_SPECS,
+  FINE_TUNE_SPECS,
   POUR_SPECS,
-  type AppearanceParams,
   type ControlSpec,
-  type PourParams,
+  type PourSettings,
 } from "./types";
 
 /**
  * Props for the {@link SimulatorControls} component.
  */
 interface SimulatorControlsProps {
-  /** Current pour parameter values. */
-  pour: PourParams;
-  /** Current appearance parameter values. */
-  appearance: AppearanceParams;
-  /** Called when a pour control changes. */
-  onPourChange: (key: keyof PourParams, value: number) => void;
-  /** Called when an appearance control changes. */
-  onAppearanceChange: (key: keyof AppearanceParams, value: number) => void;
+  /** Current slider values. */
+  settings: PourSettings;
+  /** Called when a slider changes. */
+  onChange: (key: keyof PourSettings, value: number) => void;
 }
 
 /**
@@ -75,42 +70,33 @@ function Slider<K extends string>({ spec, value, onChange }: SliderProps<K>) {
 }
 
 /**
- * The discoverable slider panel for the latte simulator. The five named pour
- * parameters lead; the secondary appearance controls live in a collapsible
- * group so the panel stays focused. Each control is a native range input.
+ * The slider panel for the latte simulator. The three main controls lead, and
+ * the finer ones sit in a collapsible group. Each is a native range input.
  */
 export function SimulatorControls({
-  pour,
-  appearance,
-  onPourChange,
-  onAppearanceChange,
+  settings,
+  onChange,
 }: SimulatorControlsProps) {
+  const slider = (spec: ControlSpec<keyof PourSettings>) => (
+    <Slider
+      key={spec.key}
+      spec={spec}
+      value={settings[spec.key]}
+      onChange={onChange}
+    />
+  );
   return (
     <div className="flex flex-col gap-5">
-      <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-        {POUR_SPECS.map((spec) => (
-          <Slider
-            key={spec.key}
-            spec={spec}
-            value={pour[spec.key]}
-            onChange={onPourChange}
-          />
-        ))}
+      <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1">
+        {POUR_SPECS.map(slider)}
       </div>
 
       <details className="border-foam bg-cream/40 rounded-xl border px-4 py-3">
         <summary className="text-espresso-ink marker:text-crema cursor-pointer text-sm font-medium">
-          Appearance
+          Fine-tune
         </summary>
-        <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-          {APPEARANCE_SPECS.map((spec) => (
-            <Slider
-              key={spec.key}
-              spec={spec}
-              value={appearance[spec.key]}
-              onChange={onAppearanceChange}
-            />
-          ))}
+        <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-1">
+          {FINE_TUNE_SPECS.map(slider)}
         </div>
       </details>
     </div>

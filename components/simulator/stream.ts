@@ -1,6 +1,9 @@
 /** Length of one simulation step, in seconds. */
 export const STEP_SECONDS = 1 / 60;
 
+/** How far a picture of the cup reaches from its center, in cup radii. */
+export const VIEW_HALF = 1.06;
+
 /** A position or direction in the cup: radius 1, center (0, 0), y up. */
 export type Point = readonly [number, number];
 
