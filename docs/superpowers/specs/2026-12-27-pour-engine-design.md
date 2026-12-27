@@ -1,6 +1,6 @@
 # A latte simulator that feels like pouring
 
-Status: draft, waiting for Guy's approval.
+Status: approved by Guy on 2026-12-27.
 
 ## Why
 
