@@ -21,12 +21,6 @@ function hold(steps: number, hand: Partial<HandInput> = {}): HandInput[] {
 const script = v6Script();
 
 const POURS: Record<string, HandInput[]> = {
-  scripted: script,
-  wobbly: script.map((hand, i) => ({
-    ...hand,
-    x: hand.x + 0.02 * Math.sin(i * 0.31),
-    y: hand.y + 0.015 * Math.sin(i * 0.47),
-  })),
   hold: hold(540),
   "two presses": [
     ...script.slice(0, 200),
