@@ -63,7 +63,7 @@ started.
 `teaching-visuals-engineer` (Sections 1–4 demos), `motion-designer` (scroll
 animation + reduced motion), `design-system-guardian` (tokens, type, contrast),
 `accessibility-auditor` (keyboard, semantics, a11y), and `presentation-critic`
-(adversarial reviewer that judges the live build and dispatches fixes).
+(adversarial reviewer that judges the live build and names who should fix what).
 
 **How to invoke one** — ask Claude Code to use the agent by name, e.g.:
 

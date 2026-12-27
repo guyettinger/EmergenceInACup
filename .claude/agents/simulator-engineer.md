@@ -20,15 +20,16 @@ You own the showpiece: the real fluid simulator.
 **PourMyFriends** (the author's Expo/RN GLSL project) is the visual reference:
 espresso base + grain, crema tint by density, milk diffuse lighting, specular
 highlight, foam exponential absorption, rim shadow. Its RN code is **not portable
-as-is** — port the math and the look. Palette + default sim params are recorded in
-`CLAUDE.md` / the research notes (espresso `#381F0D`, milk `#FFFAF5`, etc.;
-pressure iterations 20, velocity dissipation 0.98, splat radius 4.0, etc.).
+as-is** — port the math and the look. The palette is in
+`CLAUDE.md`; the default sim params are in `DEFAULT_SIM_CONFIG`
+(`components/simulator/fluid-engine.ts`), which is the source of truth.
 
 ## Rules
 
 - Target **~60fps** on a typical laptop. Cap simulation resolution and DPR;
   pause the rAF loop when the canvas is offscreen (IntersectionObserver).
-- **Graceful degradation:** if WebGL2 is unavailable or `prefers-reduced-motion`
+- **Graceful degradation:** if WebGL is unavailable (the engine
+  uses WebGL2 and falls back to WebGL1) or `prefers-reduced-motion`
   is set, render a **static fallback** image instead — never a broken canvas.
 - Controls (pour height, speed, angle, flow rate, milk temp) must be
   **discoverable without instructions**, keyboard-operable, and labelled. Write

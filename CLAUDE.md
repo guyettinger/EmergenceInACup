@@ -20,13 +20,13 @@ played with the simulator.
 
 > This should be **the best visual presentation of these resources available.**
 > If a draft does not clear that bar, **iterate until it does.** The
-> `presentation-critic` agent is empowered to say "not good enough" and dispatch
+> `presentation-critic` agent is empowered to say "not good enough" and assign
 > fixes to the specialist agents.
 
 Hard requirements: reading comfort (generous type, strong hierarchy, calm
 pacing); **accessibility** (keyboard nav, semantic landmarks, WCAG AA contrast,
 `prefers-reduced-motion` fallback); the simulator targets **~60fps** and degrades
-gracefully (static fallback when WebGL2 is unavailable).
+gracefully (static fallback when WebGL is unavailable).
 
 ## Section structure (scroll-driven guided presentation)
 
@@ -98,7 +98,7 @@ Use as `bg-espresso`, `text-muted`, `border-foam`, etc. Always verify AA contras
 ## Code conventions (enforced)
 
 Follow **`docs/input/typescript-practices.mdc`** and
-**`docs/input/react-practices.mdc`** (committed to the repo). Key points:
+**`docs/input/react-practices.mdc`**. Key points:
 
 - TS **strict**; **`interface` over `type`** for object shapes; **no `any`**
   (ESLint error → use `unknown` + guards); **TSDoc** on exported types/functions/
@@ -116,7 +116,7 @@ Follow **`docs/input/typescript-practices.mdc`** and
 ## Scroll-animation approach
 
 `motion` (Framer Motion): `whileInView`/`useScroll` for reveals and pinned
-sequences; `IntersectionObserver` for nav active-state and lazy-mounting the
+sequences; `IntersectionObserver` for nav active-state and pausing the
 simulator. **All motion is gated behind `useReducedMotion()`** — reduced-motion
 users get static content, no parallax/auto-play. Animation should feel like an
 intentional guided presentation, never gratuitous.
@@ -135,6 +135,11 @@ hook (`use-fluid-simulator.ts`) drives it: pointer pouring, a scripted demo pour
 (so it's alive on first load), offscreen pause, and WebGL feature detection.
 **Fallback:** a static SVG latte when WebGL is unavailable or
 `prefers-reduced-motion` is set. Owned by `simulator-engineer`.
+
+## Next.js docs
+
+Before writing Next.js code, read the relevant page in
+`node_modules/next/dist/docs/`. Those docs match the installed version.
 
 ## Run / build / deploy
 
@@ -162,4 +167,4 @@ assignment.
 See `AGENTS.md` and `.claude/agents/*`. Specialists: `research-validator`,
 `content-writer`, `simulator-engineer`, `teaching-visuals-engineer`,
 `motion-designer`, `design-system-guardian`, `accessibility-auditor`,
-`presentation-critic` (adversarial reviewer / dispatcher).
+`presentation-critic` (adversarial reviewer).

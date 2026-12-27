@@ -8,7 +8,7 @@ interface SimulatorFallbackProps {
 
 /**
  * A static, on-brand stand-in shown when the live WebGL simulator can't or
- * shouldn't run (no WebGL2, or the user prefers reduced motion). Renders a
+ * shouldn't run (no usable WebGL, or the user prefers reduced motion). Renders a
  * clean SVG latte with a poured rosetta so the page still reads beautifully.
  */
 export function SimulatorFallback({ reason }: SimulatorFallbackProps) {
