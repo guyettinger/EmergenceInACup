@@ -16,7 +16,7 @@ import {
 /**
  * The Section 5 payoff: an interactive WebGL latte-pour simulator. Manages the
  * control state, drives the fluid engine via {@link useFluidSimulator}, and
- * degrades gracefully to a static fallback when WebGL2 is unavailable or the
+ * degrades gracefully to a static fallback when WebGL is unavailable or the
  * user prefers reduced motion. Pours a demo on load (no setup required).
  */
 export function LatteSimulator() {
@@ -35,7 +35,7 @@ export function LatteSimulator() {
   const showFallback = reduced || !supported;
   const fallbackReason = reduced
     ? "Showing a still latte because your device prefers reduced motion."
-    : "Your browser doesn't support WebGL2 — here's a still latte instead.";
+    : "Your browser doesn't support the WebGL features this needs — here's a still latte instead.";
 
   return (
     <div className="border-foam bg-milk grid gap-6 rounded-3xl border p-5 shadow-md sm:p-6 lg:grid-cols-[1fr_320px]">

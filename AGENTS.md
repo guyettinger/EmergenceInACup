@@ -39,7 +39,7 @@ a single area of ownership so that work composes cleanly and reviews stay sharp.
 3. **Guard:** `design-system-guardian` and `accessibility-auditor` review for
    tokens/contrast/typography and a11y (reduced-motion + keyboard + semantics).
 4. **Critique loop:** `presentation-critic` reviews the live build against the
-   quality bar, files **concrete** issues, and **dispatches fixes to the owning
+   quality bar, files **concrete** issues, and **names the owning
    specialist**. Repeat until it passes. This is the iteration engine behind
    "best presentation available — iterate if not."
 
@@ -51,5 +51,5 @@ a single area of ownership so that work composes cleanly and reviews stay sharp.
 
 ## Human + AI transparency
 
-Claude Code transcripts are captured and submitted with the assignment; human
-judgment and direction are visible throughout (planning, choices, and reviews).
+This project was built with Claude Code under human direction: planning, choices,
+and reviews. `RATIONALE.md` describes how AI was used.
