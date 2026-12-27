@@ -23,3 +23,14 @@ export {
   macCormackShader,
   advectionShader,
 };
+
+export { default as fullscreenShader } from "./fullscreen.vert";
+export { default as commonShader } from "./common.frag";
+export { default as noiseShader } from "./noise.frag";
+export { default as fillCupShader } from "./fill-cup.frag";
+export { default as streamForceShader } from "./stream-force.frag";
+export { default as flowDivergenceShader } from "./flow-divergence.frag";
+export { default as flowPressureShader } from "./flow-pressure.frag";
+export { default as flowProjectShader } from "./flow-project.frag";
+export { default as surfaceMoveShader } from "./surface-move.frag";
+export { default as drawCupShader } from "./draw-cup.frag";
