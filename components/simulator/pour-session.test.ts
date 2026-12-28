@@ -155,6 +155,52 @@ describe("replay", () => {
   });
 });
 
+describe("a steadied pour", () => {
+  it("moves the stream gradually to where the mouse jumped", () => {
+    const { session, calls, run } = setUp();
+    session.setSteady(true);
+    session.press(0, 0);
+    run(5);
+    session.move(0.3, 0);
+    run(1);
+    expect(calls.commands.at(-1)?.at[0]).toBeGreaterThan(0);
+    expect(calls.commands.at(-1)?.at[0]).toBeLessThan(0.15);
+    run(60);
+    expect(calls.commands.at(-1)?.at[0]).toBeCloseTo(0.3, 3);
+  });
+
+  it("replays with the same commands", () => {
+    const { session, calls, run, swing } = setUp();
+    session.setSteady(true);
+    swing(200);
+    run(30);
+    swing(100);
+    run(20);
+    const live = calls.commands;
+    session.replay();
+    run(live.length + 1);
+    expect(calls.commands).toEqual(live);
+  });
+
+  it("does not carry on after the cup is reset or hidden", () => {
+    for (const stop of ["reset", "hide"] as const) {
+      const { session, calls, run } = setUp();
+      session.setSteady(true);
+      session.press(0, 0);
+      run(240);
+      session.move(0.8, 0);
+      run(2);
+      if (stop === "reset") session.reset();
+      else session.setVisible(false);
+      session.setVisible(true);
+      const before = calls.commands.length;
+      run(20);
+      const after = calls.commands.slice(before);
+      expect(after.every((command) => command.flow === 0)).toBe(true);
+    }
+  });
+});
+
 describe("leaving and coming back", () => {
   it("ends a live pour", () => {
     const { session, calls, run } = setUp();

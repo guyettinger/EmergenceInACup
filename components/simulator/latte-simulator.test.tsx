@@ -172,6 +172,23 @@ describe("LatteSimulator", () => {
     expect(lastCommand().at[1]).toBeCloseTo(0.5, 10);
   });
 
+  it("smooths a mouse but follows a finger exactly", () => {
+    const canvas = renderOnScreen();
+    const reach = (pointerType: string) => {
+      const at = (x: number) => ({ ...pointer(1, x, 53), pointerType });
+      fireEvent.pointerDown(canvas, at(53));
+      runFrames(3);
+      fireEvent.pointerMove(canvas, at(78));
+      runFrames(1);
+      const x = lastCommand().at[0];
+      fireEvent.pointerUp(canvas, at(78));
+      runFrames(30);
+      return x;
+    };
+    expect(reach("mouse")).toBeLessThan(0.25);
+    expect(reach("touch")).toBeCloseTo(0.5, 10);
+  });
+
   it("ignores a second finger", () => {
     const canvas = renderOnScreen();
     fireEvent.pointerDown(canvas, pointer(1, 53, 53));

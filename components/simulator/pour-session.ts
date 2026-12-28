@@ -1,5 +1,6 @@
 import { createFrameClock } from "./frame-clock";
 import { scriptedRosetta, type PourRecording } from "./pour-recording";
+import { createSteadyHand } from "./steady-hand";
 import {
   createStreamState,
   pourStatus,
@@ -50,8 +51,10 @@ export interface PourSession {
   press(x: number, y: number): void;
   /** Moves the stream. Ignored unless pouring. */
   move(x: number, y: number): void;
-  /** Stops pouring. */
+  /** Stops pouring. A steadied pour first finishes the movement under way. */
   release(): void;
+  /** Whether to smooth the hand. For a mouse or trackpad, which are jerky. */
+  setSteady(steady: boolean): void;
   /** Empties the cup and plays the scripted rosetta. */
   playDemo(): void;
   /** Empties the cup and plays the visitor's last pour. */
@@ -87,6 +90,8 @@ export function createPourSession({
   let state = createStreamState();
   let mode: PourMode = "live";
   let hand: HandInput = { x: 0, y: 0, down: false };
+  const steadyHand = createSteadyHand();
+  let steady = false;
   let visible = true;
   let idleSteps = REST_AFTER_STEPS;
   let drawnShade: number | null = null;
@@ -106,6 +111,7 @@ export function createPourSession({
     hand = { ...hand, down: false };
     idleSteps = hands.length > 0 ? 0 : REST_AFTER_STEPS;
     drawnShade = null;
+    steadyHand.putDown();
     clock.restart();
   }
 
@@ -135,6 +141,11 @@ export function createPourSession({
     release() {
       hand = { ...hand, down: false };
     },
+    setSteady(next) {
+      if (next === steady) return;
+      steady = next;
+      steadyHand.putDown();
+    },
     playDemo() {
       startCup("demo", scriptedRosetta());
     },
@@ -149,6 +160,7 @@ export function createPourSession({
       if (next === visible) return;
       visible = next;
       hand = { ...hand, down: false };
+      steadyHand.putDown();
       clock.restart();
     },
     frame(now) {
@@ -159,9 +171,10 @@ export function createPourSession({
           for (const due of clock.advance(now, hand)) {
             if (isResting()) break;
             if (mode === "live") {
-              recorded.push(due);
+              const live = steady ? steadyHand.follow(due) : due;
+              recorded.push(live);
               recordedParams = params;
-              run(due, params);
+              run(live, params);
             } else {
               const next = playlist[played] ?? { ...due, down: false };
               played += 1;

@@ -46,7 +46,8 @@ function toCupPosition(event: PointerEvent, canvas: HTMLCanvasElement) {
 }
 
 /**
- * Lets one finger or mouse button pour.
+ * Lets one finger or mouse button pour. A finger is followed exactly; a mouse
+ * or trackpad is smoothed.
  * @param canvas - The cup.
  * @param session - The session to pour into.
  * @returns A cleanup function.
@@ -62,6 +63,7 @@ function listenForPouring(
     activePointer = event.pointerId;
     canvas.setPointerCapture(event.pointerId);
     const { x, y } = toCupPosition(event, canvas);
+    session.setSteady(event.pointerType === "mouse"); // Trackpads count as mice.
     session.press(x, y);
   };
   const onMove = (event: PointerEvent) => {
