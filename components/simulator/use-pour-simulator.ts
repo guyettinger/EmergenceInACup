@@ -26,6 +26,8 @@ interface UsePourSimulatorResult {
   supported: boolean;
   /** What is happening in the cup. */
   status: PourStatus;
+  /** Whether the visitor is pouring now. */
+  pouring: boolean;
   /** Whether there is a visitor's pour to replay. */
   canReplay: boolean;
   /** Empties the cup and plays the scripted rosetta. */
@@ -45,9 +47,18 @@ function toCupPosition(event: PointerEvent, canvas: HTMLCanvasElement) {
   };
 }
 
+/** A mouse press shorter than this, in milliseconds, is a click. */
+const CLICK_MS = 300;
+/** A mouse press that moves further than this, in cup radii, is a drag. */
+const CLICK_DISTANCE = 0.08;
+
 /**
- * Lets one finger or mouse button pour. A finger is followed exactly; a mouse
- * or trackpad is smoothed.
+ * Lets one finger, mouse or trackpad pour.
+ *
+ * A finger pours while it touches the cup and is followed exactly. A mouse or
+ * trackpad is smoothed, and can pour in two ways: click to start and click
+ * again to stop, or press and hold. Swinging a trackpad with its button held is
+ * hard, and the button often comes up mid-pour.
  * @param canvas - The cup.
  * @param session - The session to pour into.
  * @returns A cleanup function.
@@ -56,36 +67,58 @@ function listenForPouring(
   canvas: HTMLCanvasElement,
   session: PourSession,
 ): () => void {
-  let activePointer: number | null = null;
+  /** The press in progress. Null between presses, even while milk pours. */
+  let press: { id: number; time: number; x: number; y: number } | null = null;
 
   const onDown = (event: PointerEvent) => {
-    if (activePointer !== null || event.button !== 0) return;
-    activePointer = event.pointerId;
-    canvas.setPointerCapture(event.pointerId);
+    if (press !== null || event.button !== 0) return;
+    if (session.isPouring()) {
+      session.release(); // The click that stops a pour started by a click.
+      return;
+    }
     const { x, y } = toCupPosition(event, canvas);
+    if (Math.hypot(x, y) > 1) return;
+    press = { id: event.pointerId, time: event.timeStamp, x, y };
+    canvas.setPointerCapture(event.pointerId);
     session.setSteady(event.pointerType === "mouse"); // Trackpads count as mice.
     session.press(x, y);
   };
   const onMove = (event: PointerEvent) => {
-    if (event.pointerId !== activePointer) return;
+    if (press !== null && event.pointerId !== press.id) return;
     const { x, y } = toCupPosition(event, canvas);
     session.move(x, y);
   };
-  const onEnd = (event: PointerEvent) => {
-    if (event.pointerId !== activePointer) return;
-    activePointer = null;
+  const onUp = (event: PointerEvent) => {
+    if (press === null || event.pointerId !== press.id) return;
+    const { x, y } = toCupPosition(event, canvas);
+    const clicked =
+      event.pointerType === "mouse" &&
+      event.timeStamp - press.time < CLICK_MS &&
+      Math.hypot(x - press.x, y - press.y) < CLICK_DISTANCE;
+    press = null;
+    if (!clicked) session.release();
+  };
+  const onCancel = (event: PointerEvent) => {
+    if (event.pointerId !== press?.id) return;
+    press = null;
     session.release();
+  };
+  const onLeave = () => {
+    // During a press the cup keeps the pointer, so this is only for clicks.
+    if (press === null) session.release();
   };
 
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
-  window.addEventListener("pointerup", onEnd);
-  window.addEventListener("pointercancel", onEnd);
+  canvas.addEventListener("pointerleave", onLeave);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onCancel);
   return () => {
     canvas.removeEventListener("pointerdown", onDown);
     canvas.removeEventListener("pointermove", onMove);
-    window.removeEventListener("pointerup", onEnd);
-    window.removeEventListener("pointercancel", onEnd);
+    canvas.removeEventListener("pointerleave", onLeave);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onCancel);
   };
 }
 
@@ -106,6 +139,7 @@ export function usePourSimulator({
   const paramsRef = useRef(toStreamParams(settings));
   const [supported, setSupported] = useState(true);
   const [status, setStatus] = useState<PourStatus>("Ready");
+  const [pouring, setPouring] = useState(false);
   const [canReplay, setCanReplay] = useState(false);
   /** Goes up each time the browser gives the graphics context back. */
   const [contextNumber, setContextNumber] = useState(0);
@@ -157,6 +191,7 @@ export function usePourSimulator({
         fullnessRef.current.style.width = `${snapshot.fill * 100}%`;
       }
       setStatus(snapshot.status);
+      setPouring(session.isPouring());
       setCanReplay(snapshot.canReplay);
     };
     const updateRunning = () => {
@@ -208,6 +243,7 @@ export function usePourSimulator({
     fullnessRef,
     supported,
     status,
+    pouring,
     canReplay,
     pourDemo,
     replay,

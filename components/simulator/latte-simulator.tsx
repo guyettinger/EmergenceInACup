@@ -23,6 +23,7 @@ export function LatteSimulator() {
     fullnessRef,
     supported,
     status,
+    pouring,
     canReplay,
     pourDemo,
     replay,
@@ -45,11 +46,16 @@ export function LatteSimulator() {
               <canvas
                 ref={canvasRef}
                 className="absolute inset-0 h-full w-full cursor-crosshair touch-none"
-                aria-label="Latte cup. Press and hold to pour milk, or use Pour for me."
+                aria-label="Latte cup. Click to start and stop pouring milk, or touch and hold. Or use Pour for me."
                 role="img"
               />
               <p className="bg-espresso/70 text-foam pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs whitespace-nowrap">
-                Press and hold to pour
+                <span className="pointer-coarse:hidden">
+                  {pouring ? "Click to stop" : "Click to pour, then swing"}
+                </span>
+                <span className="hidden pointer-coarse:inline">
+                  Touch and hold to pour
+                </span>
               </p>
             </div>
             <PourStatusLine status={status} fullnessRef={fullnessRef} />

@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -59,8 +59,13 @@ describe("recordings", () => {
     expect(() => parseRecording(text)).toThrow("This file isn't a saved pour.");
   });
 
-  it.each(readdirSync(FIXTURES))("fixture matches v6: %s", (file) => {
+  // From about step 395 the wobbly hand trembles. v6 took that for the final
+  // pull and cut the milk, which was a fault, so only the part before must match.
+  it.each([
+    ["scripted.json", Infinity],
+    ["wobbly.json", 390],
+  ])("fixture matches v6: %s", (file, steps) => {
     const saved = parseRecording(readFileSync(join(FIXTURES, file), "utf8"));
-    expectSameAsV6(saved.hands, saved.params);
+    expectSameAsV6(saved.hands.slice(0, steps), saved.params);
   });
 });

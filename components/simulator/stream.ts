@@ -43,8 +43,6 @@ export interface StreamParams {
   draw: number;
   /** How much the current calms as the hand climbs. */
   calm: number;
-  /** Extra draw at the very start of the pull. */
-  cleft: number;
   /** How deep the pull cuts into the heart. */
   split: number;
   /** How far above the pull's start its wake begins. */
@@ -93,7 +91,6 @@ export const DEFAULT_STREAM_PARAMS: Readonly<StreamParams> = Object.freeze({
   ease: 0.5,
   draw: 1.6,
   calm: 0.5,
-  cleft: 0,
   split: 1.3,
   above: 0.2,
   round: 1,
@@ -125,9 +122,9 @@ export interface StreamState {
   readonly wakeFrom: Point;
   /** Lowest point the hand has reached since foam rose. */
   readonly lowest: number;
-  /** Highest point the hand has reached since foam rose. */
+  /** Height at which the hand's latest move down the cup began. */
   readonly highest: number;
-  /** Sideways position of the highest point. */
+  /** Sideways position of that point. */
   readonly highestX: number;
   /** Smoothed hand speed. */
   readonly pace: number;
@@ -270,14 +267,17 @@ export function stepStream({ state, hand, params: p }: StepStreamArgs): {
   let { lowest, highest, highestX } = state;
   if (pouring && state.fill > p.bloom + BLOOM_MARGIN) {
     lowest = Math.min(lowest, now[1]);
-    if (now[1] >= highest) {
+    const swinging = Math.abs(now[0] - highestX) > highest - now[1];
+    if (now[1] >= highest || swinging || state.lastHand === null) {
       highest = now[1];
       highestX = now[0];
     }
   }
 
-  // The final pull starts once the hand has climbed and then drops below its
-  // highest point. It is judged by position, not speed, so a slow pull works.
+  // The final pull starts once the hand has climbed and then moves down more
+  // than sideways. A move that goes further sideways is a swing, however tilted,
+  // and a new press starts afresh. It is judged by position, not speed, so a
+  // slow pull works.
   const drop = highest - lowest > MIN_CLIMB ? Math.max(0, highest - now[1]) : 0;
   const pulling = ramp(0.004, 0.05, drop);
   const pace =
@@ -339,7 +339,7 @@ export function stepStream({ state, hand, params: p }: StepStreamArgs): {
         ((dy / STEP_SECONDS) * handForce - p.push * (0.4 + 0.6 * foam) * calm) *
           jug *
           (1 - pulling) -
-          p.draw * pace * pulling * (1 + p.cleft * (1 - ramp(0.1, 0.4, drop))),
+          p.draw * pace * pulling,
       ]
     : [0, 0];
   const wakeFrom: Point = pouring

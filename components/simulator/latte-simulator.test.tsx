@@ -53,6 +53,8 @@ vi.mock("./pour-engine", async (importOriginal) => ({
 let frames: Map<number, FrameRequestCallback>;
 let nextFrame: number;
 let now: number;
+/** When the next input happened, if that differs from when it is handled. */
+let eventTime: number | null;
 let showCanvas: (visible: boolean) => void;
 
 beforeEach(() => {
@@ -60,6 +62,10 @@ beforeEach(() => {
   frames = new Map();
   nextFrame = 1;
   now = 0;
+  eventTime = null;
+  vi.spyOn(Event.prototype, "timeStamp", "get").mockImplementation(
+    () => eventTime ?? now,
+  );
   vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
     frames.set(nextFrame, callback);
     return nextFrame++;
@@ -143,7 +149,7 @@ describe("LatteSimulator", () => {
 
   it("invites a pour and says what is happening in the cup", () => {
     renderOnScreen();
-    expect(screen.getByText("Press and hold to pour")).toBeTruthy();
+    expect(screen.getByText("Click to pour, then swing")).toBeTruthy();
     runFrames(10);
     expect(screen.getByRole("status").textContent).toBe("Filling");
     runFrames(200);
@@ -187,6 +193,103 @@ describe("LatteSimulator", () => {
     };
     expect(reach("mouse")).toBeLessThan(0.25);
     expect(reach("touch")).toBeCloseTo(0.5, 10);
+  });
+
+  describe("with a mouse or trackpad", () => {
+    const mouse = (x: number, y: number) => ({
+      ...pointer(1, x, y),
+      pointerType: "mouse",
+    });
+    const click = (canvas: HTMLCanvasElement, x = 53, y = 53) => {
+      fireEvent.pointerDown(canvas, mouse(x, y));
+      runFrames(5);
+      fireEvent.pointerUp(canvas, mouse(x, y));
+    };
+    const isPouring = () => {
+      runFrames(20);
+      return lastCommand().lighten > 0;
+    };
+
+    it("starts on a click, follows the cursor, and stops on the next", () => {
+      const canvas = renderOnScreen();
+      click(canvas);
+      expect(isPouring()).toBe(true);
+      expect(screen.getByText("Click to stop")).toBeTruthy();
+      fireEvent.pointerMove(canvas, mouse(63, 53));
+      runFrames(60);
+      expect(lastCommand().at[0]).toBeCloseTo(0.2, 2);
+      click(canvas, 63, 53);
+      expect(isPouring()).toBe(false);
+      expect(screen.queryByText("Click to stop")).toBeNull();
+      click(canvas, 63, 53);
+      expect(isPouring()).toBe(true);
+    });
+
+    it("counts a quick click even when the page is slow to handle it", () => {
+      const canvas = renderOnScreen();
+      eventTime = 100;
+      fireEvent.pointerDown(canvas, mouse(53, 53));
+      runFrames(3, 200);
+      eventTime = 180;
+      fireEvent.pointerUp(canvas, mouse(53, 53));
+      expect(isPouring()).toBe(true);
+    });
+
+    it("stops on release after a hold", () => {
+      const canvas = renderOnScreen();
+      fireEvent.pointerDown(canvas, mouse(53, 53));
+      runFrames(40);
+      fireEvent.pointerUp(canvas, mouse(53, 53));
+      expect(isPouring()).toBe(false);
+    });
+
+    it("stops on release after a quick drag", () => {
+      const canvas = renderOnScreen();
+      fireEvent.pointerDown(canvas, mouse(53, 53));
+      runFrames(5);
+      fireEvent.pointerMove(canvas, mouse(73, 53));
+      runFrames(5);
+      fireEvent.pointerUp(canvas, mouse(73, 53));
+      expect(isPouring()).toBe(false);
+    });
+
+    it("stops when the cursor leaves the cup", () => {
+      const canvas = renderOnScreen();
+      click(canvas);
+      fireEvent.pointerLeave(canvas, mouse(53, 110));
+      expect(isPouring()).toBe(false);
+    });
+
+    it("starts again on the first click after scrolling away", () => {
+      const canvas = renderOnScreen();
+      click(canvas);
+      runFrames(5);
+      act(() => showCanvas(false));
+      act(() => showCanvas(true));
+      expect(isPouring()).toBe(false);
+      click(canvas);
+      expect(isPouring()).toBe(true);
+    });
+  });
+
+  it("stops when a finger lifts, however short the touch", () => {
+    const canvas = renderOnScreen();
+    const touch = { ...pointer(1, 53, 53), pointerType: "touch" };
+    fireEvent.pointerDown(canvas, touch);
+    runFrames(5);
+    fireEvent.pointerUp(canvas, touch);
+    runFrames(5);
+    expect(lastCommand().lighten).toBe(0);
+  });
+
+  it("does not pour outside the cup", () => {
+    const canvas = renderOnScreen();
+    runFrames(5);
+    const pours = engine().commands.length;
+    fireEvent.pointerDown(canvas, pointer(1, 2, 2));
+    runFrames(5);
+    // The demo is still running, so the press did not empty the cup.
+    expect(engine().commands.length).toBeGreaterThan(pours);
   });
 
   it("ignores a second finger", () => {

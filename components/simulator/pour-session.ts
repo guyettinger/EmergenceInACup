@@ -51,6 +51,8 @@ export interface PourSession {
   press(x: number, y: number): void;
   /** Moves the stream. Ignored unless pouring. */
   move(x: number, y: number): void;
+  /** Whether the visitor is pouring. False again if the cup was hidden or emptied. */
+  isPouring(): boolean;
   /** Stops pouring. A steadied pour first finishes the movement under way. */
   release(): void;
   /** Whether to smooth the hand. For a mouse or trackpad, which are jerky. */
@@ -138,6 +140,7 @@ export function createPourSession({
     move(x, y) {
       if (hand.down) hand = { x, y, down: true };
     },
+    isPouring: () => hand.down,
     release() {
       hand = { ...hand, down: false };
     },
