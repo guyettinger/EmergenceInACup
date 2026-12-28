@@ -39,6 +39,21 @@ describe("steady hand", () => {
     expect(width).toBeLessThan(SWING * 1.05);
   });
 
+  it.each([
+    { what: "a normal swing", rate: 1.5, least: 0.9, most: 1 },
+    { what: "a shaking hand", rate: 7.3, least: 0, most: 0.15 },
+  ])("passes the right amount of $what", ({ rate, least, most }) => {
+    const steady = createSteadyHand();
+    const xs: number[] = [];
+    for (let i = 0; i < 600; i++) {
+      const x = SWING * Math.sin(2 * Math.PI * rate * i * STEP_SECONDS);
+      xs.push(steady.follow({ x, y: 0, down: true }).x);
+    }
+    const kept = Math.max(...xs.slice(200)) / SWING;
+    expect(kept).toBeGreaterThanOrEqual(least);
+    expect(kept).toBeLessThanOrEqual(most);
+  });
+
   it("finishes a fast pull after the button is let go", () => {
     const steady = createSteadyHand();
     let y = 0.7;

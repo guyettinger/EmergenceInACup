@@ -1,11 +1,16 @@
 import { STEP_SECONDS, type HandInput } from "./stream";
 
 /**
- * How tightly the stream follows the mouse, per second. Higher follows sooner
- * but lets more of the shake through. At 25 the stream trails by about 80 ms,
- * and a swing of one and a half cycles a second keeps nine tenths of its width.
+ * How fast the jug swings by itself, in radians per second. Lower filters more
+ * shake but trails further behind. At 15 the stream trails by about 90 ms.
  */
-const FOLLOW_RATE = 25;
+const SWING_RATE = 15;
+/**
+ * How strongly that swing is held back: 1 stops it carrying past the hand, less
+ * lets it carry on a little, like a hanging pitcher. At 0.7 a swing of one and a
+ * half cycles a second keeps over nine tenths of its width.
+ */
+const HOLD = 0.7;
 /** After the button is let go, pour on until this close to the mouse. */
 const ARRIVED = 0.02;
 
@@ -23,14 +28,21 @@ export interface SteadyHand {
   putDown(): void;
 }
 
-/** One step of a spring that settles as fast as it can without overshooting. */
-function spring(position: number, speed: number, target: number) {
-  const decay = Math.exp(-FOLLOW_RATE * STEP_SECONDS);
+/** One step of a lightly held pendulum pulled toward `target`. */
+function swing(position: number, speed: number, target: number) {
+  const slowing = HOLD * SWING_RATE;
+  const turning = SWING_RATE * Math.sqrt(1 - HOLD * HOLD);
+  const decay = Math.exp(-slowing * STEP_SECONDS);
+  const cos = Math.cos(turning * STEP_SECONDS);
+  const sin = Math.sin(turning * STEP_SECONDS) / turning;
   const offset = position - target;
-  const change = (speed + FOLLOW_RATE * offset) * STEP_SECONDS;
   return {
-    position: target + (offset + change) * decay,
-    speed: (speed - FOLLOW_RATE * change) * decay,
+    position:
+      target + decay * (offset * cos + (speed + slowing * offset) * sin),
+    speed:
+      decay *
+      (speed * cos -
+        (SWING_RATE * SWING_RATE * offset + slowing * speed) * sin),
   };
 }
 
@@ -47,8 +59,8 @@ export function createSteadyHand(): SteadyHand {
         if (hand.down) jug = { x: hand.x, y: hand.y, vx: 0, vy: 0 };
         return hand;
       }
-      const x = spring(jug.x, jug.vx, hand.x);
-      const y = spring(jug.y, jug.vy, hand.y);
+      const x = swing(jug.x, jug.vx, hand.x);
+      const y = swing(jug.y, jug.vy, hand.y);
       jug = { x: x.position, y: y.position, vx: x.speed, vy: y.speed };
       if (!hand.down && Math.hypot(jug.x - hand.x, jug.y - hand.y) <= ARRIVED) {
         jug = null;
