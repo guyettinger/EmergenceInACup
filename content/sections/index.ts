@@ -145,11 +145,16 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     navLabel: "Pour",
     kicker: "The Latte Art Simulator",
     title: "Pour my friends.",
-    lede: "Change the rules. Watch the pattern change with them.",
+    lede: "Your hand moves the milk. The pattern takes shape around it.",
     body: [
       {
-        text: "This is a real fluid simulation. You set the initial conditions — pour height, speed, angle, flow rate, milk temperature — and the pattern emerges from the physics, not from a script. Pour slowly and it blends; pour faster and structure appears, just as the research describes.",
-        cites: ["nature-2017", "smithsonian-2017"],
+        text: "To pour a rosetta, start in one spot and wait for the foam to rise. Then swing side to side, wide at first and narrower as you move up the cup. When the swings shrink to a thin line, pull quickly back down through the center.",
+      },
+      {
+        text: "Then change one thing and pour again. Flow rate sets how much milk comes out, pour speed sets how hard it pushes the coffee, and milk temperature sets how thick it is. Small changes in your hand matter too. If you'd like to watch one first, press “Pour for me.”",
+      },
+      {
+        text: "The liquid here is simulated: milk takes up space, pushes the coffee aside, and folds each leaf around the last. A few details, like when the foam rises and how the heart splits, are rules tuned by eye to match a real pour.",
       },
     ],
   },
@@ -161,7 +166,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
     title: "Emergence, in plain words.",
     body: [
       {
-        text: "Everything you just poured came from one idea: simple local rules — float, sink, spread — repeated across millions of tiny parts until a pattern no one drew appears. In the simulator you set only the initial conditions; the shape emerged from the physics, not from a script.",
+        text: "Everything you just poured came from one idea: simple local rules — float, sink, spread — repeated across millions of tiny parts until a pattern no one drew appears. In the simulator you only moved the milk; the leaves took shape as it flowed.",
         cites: ["wikipedia-latte-art", "nature-2017"],
       },
     ],

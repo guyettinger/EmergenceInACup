@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { SectionContent } from "@/content/sections/types";
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
 
 /**
  * Props for the {@link SectionShell} component.
@@ -11,8 +10,6 @@ interface SectionShellProps {
   section: SectionContent;
   /** Section body / interactive content. */
   children: ReactNode;
-  /** Optional extra classes for the section element. */
-  className?: string;
 }
 
 /**
@@ -20,19 +17,12 @@ interface SectionShellProps {
  * Provides the semantic `<section>` with its anchor id, an eyebrow kicker, the
  * title, and an optional lede — keeping spacing and hierarchy uniform.
  */
-export function SectionShell({
-  section,
-  children,
-  className,
-}: SectionShellProps) {
+export function SectionShell({ section, children }: SectionShellProps) {
   return (
     <section
       id={section.id}
       aria-labelledby={`${section.id}-title`}
-      className={cn(
-        "mx-auto w-full max-w-3xl scroll-mt-24 px-6 py-24 sm:py-28",
-        className,
-      )}
+      className="mx-auto w-full max-w-3xl scroll-mt-24 px-6 py-24 sm:py-28"
     >
       <Reveal>
         <p className="text-crema text-sm font-semibold tracking-[0.2em] uppercase">

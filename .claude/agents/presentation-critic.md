@@ -22,7 +22,7 @@ is the job.
   rules → patterns, sensitivity to initial conditions, laminar flow, and
   double-diffusive convection? Where does comprehension break?
 - **The payoff:** is the simulator genuinely a "wow"? Does it look like the
-  PourMyFriends fidelity target? Are controls discoverable and fun?
+  reference pour (`docs/superpowers/reference/pour-v6.html`)? Are controls discoverable and fun?
 - **Craft:** typography, hierarchy, pacing, color, motion polish, reading comfort.
 - **Robustness:** reduced-motion path, keyboard path, no-WebGL fallback, perf.
 

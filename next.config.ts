@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Import GLSL shader files (.vert/.frag) and Markdown research docs (.md) as
-  // raw strings so the PourMyFriends shader sources (see shaders/glsl/*) and the
+  // raw strings so the latte simulator's shaders (see shaders/glsl/*) and the
   // validated research doc (content/research/latte-emergence.md) can live as
   // real, separate files yet be rendered in-app.
   turbopack: {

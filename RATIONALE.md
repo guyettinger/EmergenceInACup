@@ -28,8 +28,8 @@ cup and watch the patterns appear. You learn it by doing it.
   different temperature and density meeting and stacking up — is called
   double-diffusive convection.
 - **Two different levels of fidelity, on purpose.** The big simulator at the end is
-  the real thing: a true physics simulation of moving liquid, the same kind of math
-  used for smoke and water in films and games. That's the "wow." But the small
+  a real simulation of moving liquid, the same kind of math used for smoke and water
+  in films and games, with a few details tuned by eye to match a real pour. That's the "wow." But the small
   teaching demos earlier in the page deliberately use the _simplest_ method that
   makes each idea click — for example, simple moving dots to show how order appears
   on its own, and a swirling test flow to show how two nearly identical pours drift
@@ -40,6 +40,7 @@ cup and watch the patterns appear. You learn it by doing it.
 | Decision                                                | Why                                                                                      | Tradeoff                                                   |
 | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | **Faithfully port a real fluid simulator (PourMyFriends)** rather than write a simplified one | A real simulation is far more convincing than something that only looks the part         | More code than a shortcut, but it behaves like real fluid |
+| **Later, replace that port with an engine built around the pouring hand** | In the port, milk took up no space and the hand's speed was ignored, so it never felt like pouring | Some details, like when the foam rises, are rules tuned by eye |
 | **Run the physics coarse and the coloring fine**        | Keeps it fast _and_ detailed, and it works on older graphics hardware too                | Two moving parts to keep in sync                          |
 | **Framer Motion for scroll animations**                 | Animations play as you scroll a section into view, and turn off for people who prefer less motion | One extra library to depend on                            |
 | **Keep all the writing in typed content files with a citations list** | Every claim is tied to a checked source, automatically                                   | More setup than just typing text into the page            |
@@ -89,10 +90,10 @@ calls are visible throughout. This wasn't a blind "generate and ship."
 4. **(2:15–2:45) The science is real.** Show the Princeton work on layering, the
    corrected citation, and the layered-latte illustration. Mention that checking
    the science up front caught a broken source.
-5. **(2:45–3:45) The payoff.** Pour in the real simulator live — change the height,
+5. **(2:45–3:45) The payoff.** Pour in the real simulator live — change the flow,
    speed, and milk temperature, and watch patterns form. Show the clean fallback
    version too.
-6. **(3:45–4:30) Architecture and decisions.** The ported fluid simulator, the
+6. **(3:45–4:30) Architecture and decisions.** The fluid simulator, the
    animation choices, keeping all claims tied to sources, and accessibility
    (reduced motion, keyboard support), plus the team of Claude Code agents.
 7. **(4:30–5:00) What's next + AI transparency.** What I'd build with more time,

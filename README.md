@@ -20,9 +20,9 @@ persistent jump-to-section nav.
 - **Next.js 16 (App Router)** · **React 19** · **TypeScript (strict)**
 - **Tailwind CSS v4** design tokens (espresso/latte palette)
 - **Framer Motion** (`motion`) for scroll-driven, reduced-motion-aware animation
-- **Raw-WebGL** GPU fluid simulator (Section 5), a direct port of the
-  [PourMyFriends](https://github.com/guyettinger/PourMyFriends) shaders + pipeline
-  (the actual `.vert`/`.frag` files live in `shaders/glsl/`)
+- **Raw-WebGL2** GPU pour simulator (Section 5), built around a pouring hand: milk
+  takes up space, pushes the coffee aside, and folds into leaves (the
+  `.vert`/`.frag` files live in `shaders/glsl/`)
 - Teaching demos: Canvas2D / SVG (clarity over fidelity)
 
 ## Develop
@@ -101,5 +101,5 @@ new copy must trace to the research doc.
 
 Semantic landmarks, keyboard-navigable nav and simulator controls, WCAG AA
 contrast, and full `prefers-reduced-motion` fallbacks. The simulator targets
-~60fps, pauses when offscreen, and degrades to a static latte when WebGL is
+~60fps, pauses when offscreen, and degrades to a static latte when WebGL2 is
 unavailable.

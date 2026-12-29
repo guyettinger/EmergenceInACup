@@ -1,59 +1,36 @@
-import { DEFAULT_SIM_CONFIG } from "./fluid-engine";
+import { DEFAULT_STREAM_PARAMS, type StreamParams } from "./stream";
 
-/**
- * The five pour parameters the article promises the reader can set, expressed
- * in the article's own vocabulary and intuitive units. These do not map 1:1
- * onto {@link SimConfig}; {@link deriveSimConfig} translates them into the
- * underlying engine knobs (some article params feed more than one knob).
- */
-export interface PourParams {
-  /** Pour height: 0 = low/visible "draw", 1 = high/invisible "fill". */
-  pourHeight: number;
-  /** Pour speed: injection velocity of the stream (engine `SPLAT_FORCE`). */
-  pourSpeed: number;
-  /** Pour angle: cup tilt in degrees (0 = level, sign = lean direction). */
-  pourAngle: number;
-  /** Flow rate: how much milk pours at once (engine `SPLAT_RADIUS`). */
+/** What the visitor can set, in the article's words. */
+export interface PourSettings {
+  /** How much milk pours. */
   flowRate: number;
-  /** Milk temperature in °C (drives a viscosity analogy — see {@link deriveSimConfig}). */
+  /** How hard the stream pushes the coffee around. */
+  pourSpeed: number;
+  /** Milk temperature in °C (a teaching analogy, see {@link toStreamParams}). */
   milkTemperature: number;
+  /** How strongly the tan lines show inside the leaves. */
+  leafLines: number;
+  /** How deep the final pull cuts into the heart. */
+  heartSplit: number;
 }
 
-/** Default pour values, anchored to the tuned PourMyFriends config. */
-export const DEFAULT_POUR_PARAMS: PourParams = {
-  pourHeight: DEFAULT_SIM_CONFIG.PITCHER_HEIGHT,
-  pourSpeed: DEFAULT_SIM_CONFIG.SPLAT_FORCE,
-  pourAngle: 0,
-  flowRate: DEFAULT_SIM_CONFIG.SPLAT_RADIUS,
-  milkTemperature: 55,
-};
+/** The temperature at which milk moves exactly as it does in v6. */
+const NEUTRAL_TEMPERATURE = 60;
+/** Cooling the milk by this many degrees makes it settle twice as fast. */
+const DEGREES_PER_DOUBLING = 10;
 
-/**
- * Secondary "appearance" controls that still map 1:1 onto {@link SimConfig}.
- * These are tucked behind a collapsible group so the five pour parameters lead.
- */
-export interface AppearanceParams {
-  /** Swirl (vorticity confinement). */
-  CURL: number;
-  /** Edge definition (valley/petal darkening). */
-  VALLEY_STRENGTH: number;
-  /** Foam absorption in the milk composite. */
-  FOAM_ABSORPTION: number;
-  /** Milk shine (specular intensity). */
-  MILK_SPECULAR: number;
-}
-
-/** Default appearance values, taken from the PourMyFriends config. */
-export const DEFAULT_APPEARANCE_PARAMS: AppearanceParams = {
-  CURL: DEFAULT_SIM_CONFIG.CURL,
-  VALLEY_STRENGTH: DEFAULT_SIM_CONFIG.VALLEY_STRENGTH,
-  FOAM_ABSORPTION: DEFAULT_SIM_CONFIG.FOAM_ABSORPTION,
-  MILK_SPECULAR: DEFAULT_SIM_CONFIG.MILK_SPECULAR,
+/** The settings approved by feel in v6. */
+export const DEFAULT_POUR_SETTINGS: PourSettings = {
+  flowRate: DEFAULT_STREAM_PARAMS.flow,
+  pourSpeed: DEFAULT_STREAM_PARAMS.push,
+  milkTemperature: NEUTRAL_TEMPERATURE,
+  leafLines: DEFAULT_STREAM_PARAMS.shade,
+  heartSplit: DEFAULT_STREAM_PARAMS.split,
 };
 
 /** Metadata describing one slider control, keyed by `K`. */
 export interface ControlSpec<K extends string = string> {
-  /** The params key this control edits. */
+  /** The settings key this control edits. */
   key: K;
   /** Visible label. */
   label: string;
@@ -67,42 +44,25 @@ export interface ControlSpec<K extends string = string> {
   hint: string;
 }
 
-/**
- * The five headline pour controls, in the article's vocabulary. Hints tie each
- * knob back to the concepts the surrounding copy teaches.
- */
-export const POUR_SPECS: ControlSpec<keyof PourParams>[] = [
+/** The main sliders. */
+export const POUR_SPECS: ControlSpec<keyof PourSettings>[] = [
   {
-    key: "pourHeight",
-    label: "Pour height",
-    min: 0,
-    max: 1,
-    step: 0.05,
-    hint: "Low draws a pattern on top; high sinks in and fills the cup",
+    key: "flowRate",
+    label: "Flow rate",
+    // Outside this range the scripted pour raises no foam, or fills the cup
+    // before its final pull.
+    min: 0.1,
+    max: 0.3,
+    step: 0.01,
+    hint: "How much milk pours at once",
   },
   {
     key: "pourSpeed",
     label: "Pour speed",
-    min: 50,
-    max: 500,
-    step: 10,
-    hint: "How fast the stream hits — tiny changes here send the pattern in wildly different directions",
-  },
-  {
-    key: "pourAngle",
-    label: "Pour angle",
-    min: -20,
-    max: 20,
-    step: 1,
-    hint: "Tilt of the cup — the pattern leans the way you lean",
-  },
-  {
-    key: "flowRate",
-    label: "Flow rate",
-    min: 0.5,
-    max: 10,
-    step: 0.1,
-    hint: "How much milk pours at once — a thin stream layers, a thick one mixes",
+    min: 0,
+    max: 30,
+    step: 0.5,
+    hint: "How hard the stream pushes the coffee around",
   },
   {
     key: "milkTemperature",
@@ -110,42 +70,55 @@ export const POUR_SPECS: ControlSpec<keyof PourParams>[] = [
     min: 50,
     max: 70,
     step: 1,
-    hint: "Cooler milk is thicker and sluggish; warmer milk is looser and spreads",
+    hint: "Cooler milk is thicker and settles fast; warmer milk is looser",
   },
 ];
 
-/** The secondary appearance controls, shown in a collapsible group. */
-export const APPEARANCE_SPECS: ControlSpec<keyof AppearanceParams>[] = [
+/** Finer controls, shown in a collapsible group. */
+export const FINE_TUNE_SPECS: ControlSpec<keyof PourSettings>[] = [
   {
-    key: "CURL",
-    label: "Swirl",
-    min: 0,
-    max: 10,
-    step: 0.5,
-    hint: "Extra curl in the flow",
-  },
-  {
-    key: "VALLEY_STRENGTH",
-    label: "Edge definition",
-    min: 0,
-    max: 1,
-    step: 0.05,
-    hint: "Crispness of the rosetta petals",
-  },
-  {
-    key: "FOAM_ABSORPTION",
-    label: "Foam",
+    key: "leafLines",
+    label: "Leaf lines",
     min: 0,
     max: 2,
-    step: 0.1,
-    hint: "How opaque the milk foam reads",
+    step: 0.05,
+    hint: "How strongly the tan lines show inside the leaves",
   },
   {
-    key: "MILK_SPECULAR",
-    label: "Milk shine",
+    key: "heartSplit",
+    label: "Heart split",
     min: 0,
-    max: 0.6,
-    step: 0.02,
-    hint: "Wet-foam highlight",
+    max: 3,
+    step: 0.1,
+    hint: "How deep the final pull cuts into the heart",
   },
 ];
+
+const RANGES = new Map(
+  [...POUR_SPECS, ...FINE_TUNE_SPECS].map((spec) => [spec.key, spec]),
+);
+
+/**
+ * Turns the visitor's settings into the values the pour runs on. Everything
+ * without a slider keeps its v6 value.
+ *
+ * Milk temperature is a teaching analogy, not a measurement: cooler milk is
+ * treated as thicker, so motion settles sooner.
+ * @param settings - The slider values.
+ * @returns The full set of pour values, kept inside the slider ranges.
+ */
+export function toStreamParams(settings: PourSettings): StreamParams {
+  const inRange = (key: keyof PourSettings) => {
+    const { min = -Infinity, max = Infinity } = RANGES.get(key) ?? {};
+    return Math.min(max, Math.max(min, settings[key]));
+  };
+  const cooling = NEUTRAL_TEMPERATURE - inRange("milkTemperature");
+  return {
+    ...DEFAULT_STREAM_PARAMS,
+    flow: inRange("flowRate"),
+    push: inRange("pourSpeed"),
+    drag: DEFAULT_STREAM_PARAMS.drag * 2 ** (cooling / DEGREES_PER_DOUBLING),
+    shade: inRange("leafLines"),
+    split: inRange("heartSplit"),
+  };
+}
