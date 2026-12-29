@@ -34,14 +34,14 @@ gracefully (static fallback when WebGL is unavailable).
 2. **A Short History** — origins (Italy + Seattle/Schomer, Lupi), microfoam, heart/rosetta/tulip.
 3. **The Micro Level** — the "agents": microfoam, crema, density, buoyancy, surface tension → simple local rules.
 4. **The Macro Level** — emergence; sensitivity to initial conditions; laminar flow & viscoelastic boundaries; double-diffusive convection.
-5. **The Latte Art Simulator** — the real WebGL pour sim (pour height, speed, angle, flow rate, milk temp…).
+5. **The Latte Art Simulator** — the real WebGL pour sim (flow rate, pour speed, milk temperature; your hand does the rest).
 6. **Recap** — ties simulator behavior back to the named concepts.
 
 ## Architecture & directory layout
 
 - **Stack:** Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind
-  CSS v4 · `motion` (Framer Motion) for scroll animation · a **faithful raw-WebGL
-  port of the PourMyFriends fluid sim** for the simulator · shadcn/ui conventions
+  CSS v4 · `motion` (Framer Motion) for scroll animation · a **raw-WebGL2
+  pour engine** for the simulator · shadcn/ui conventions
   (`cn()`, new-york, lucide). Fully static/client; no backend, db, or auth.
 
 ```
@@ -58,7 +58,7 @@ content/
   research/          latte-emergence.md (VALIDATED) + citations.ts (typed)
   sections/          typed TS content modules (copy + citation refs)
 lib/                 utils (cn, canvas/observer helpers), hooks
-shaders/             GLSL ported from the PourMyFriends approach (raw-string imports)
+shaders/             GLSL for the pour engine (raw-string imports)
 .claude/agents/      the agent fleet
 docs/input/          source material + the TS/React rule files
 ```
@@ -110,7 +110,7 @@ Follow **`docs/input/typescript-practices.mdc`** and
 - **Tailwind:** utility-first with **complete static class names** (never
   string-concatenate classes); inline `style` only for truly dynamic values
   (scroll transforms, simulator readouts); use `cn()` from `@/lib/utils`.
-- **Naming:** files kebab-case (`fluid-simulator.tsx`); components PascalCase;
+- **Naming:** files kebab-case (`latte-simulator.tsx`); components PascalCase;
   hooks `useX`; constants `SCREAMING_SNAKE_CASE`.
 
 ## Scroll-animation approach
@@ -123,18 +123,28 @@ intentional guided presentation, never gratuitous.
 
 ## Simulator architecture
 
-A GPU "stable fluids" Navier–Stokes solver, ported **directly** from
-**PourMyFriends** (raw WebGL): dual-resolution sim/dye grids, a milk+crema dye
-model (R = milk, G = crema), MacCormack advection, a circular cup mask, and the
-full latte-art display shading (foam absorption, valley/petal darkening, beveled
-ceramic rim, specular). The actual `.vert`/`.frag` files live in
-`shaders/glsl/*` (imported as raw strings via a Turbopack rule in
-`next.config.ts`); the JS pipeline is in `components/simulator/fluid-engine.ts`,
-with `DEFAULT_SIM_CONFIG` matching the original's parameters and palette. A React
-hook (`use-fluid-simulator.ts`) drives it: pointer pouring, a scripted demo pour
-(so it's alive on first load), offscreen pause, and WebGL feature detection.
-**Fallback:** a static SVG latte when WebGL is unavailable or
-`prefers-reduced-motion` is set. Owned by `simulator-engineer`.
+A raw-WebGL2 engine built around a pouring hand. Milk takes up space and pushes
+the coffee aside, on a 128×128 flow grid under a surface picture of up to
+1024×1024. The path from hand to cup:
+
+- `use-pour-simulator.ts` — React hook: pointer input, offscreen pause, lost
+  WebGL context. Mouse/trackpad: click to start, click to stop (holding works
+  too). Touch: hold to pour.
+- `pour-session.ts` — live pours, "Pour for me", replay and recording, in fixed
+  1/60 s steps (`frame-clock.ts`). `steady-hand.ts` smooths mouse and trackpad.
+- `stream.ts` — a pure function with every hand rule (foam rising, climb, final
+  pull, leaf lines). No WebGL, so it is tested in CI.
+- `pour-engine.ts` + `shaders/glsl/*` — moves the liquid and draws the cup.
+  `surface-quality.ts` lowers the picture size on slow devices.
+
+The feel was tuned by eye against real pours. The reference is
+`docs/superpowers/reference/pour-v6.html`, and Guy's judgment wins. Known,
+deliberate differences from it: the final-pull rule, the crema seam, and input
+smoothing. Never claim the pattern is pure physics: some details are tuned rules.
+
+**Fallback:** a static SVG latte when WebGL2 or drawing to floating-point
+textures is unavailable, or `prefers-reduced-motion` is set. Owned by
+`simulator-engineer`.
 
 ## Next.js docs
 

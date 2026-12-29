@@ -189,3 +189,11 @@ Phones have not been tried at all, so this is the biggest unknown. The build tes
 ## Left to the builder
 
 File and function names, how state is stored, the lab's look, how the lab loads v6, how leaves are counted, and the order of work, apart from testing a phone early.
+
+## Changes made while building
+
+- **Mouse and trackpad:** click to start and stop, with smoothing. Holding still works. The cup's hint says which to do on each device.
+- **Final pull:** it needs a move further down than sideways, and each press starts fresh. v6 could mistake a tilted swing for the pull and stop the milk.
+- **Crema:** the seam on the left is blended away.
+- **Site words:** Guy approved longer text with steps for pouring a rosetta, in `content/sections/index.ts`.
+- **Published before** the pour lab and the blind comparison were built, at Guy's request.

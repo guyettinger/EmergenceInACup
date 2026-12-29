@@ -9,29 +9,25 @@ You own the showpiece: the real fluid simulator.
 ## Scope / ownership
 
 - `components/simulator/**` and `shaders/glsl/**`.
-- The GPU "stable fluids" Navier–Stokes solver, a **direct raw-WebGL port** of the
-  PourMyFriends pipeline: dual-resolution sim/dye grids, milk+crema dye, MacCormack
-  advection, cup mask, and the latte-art display shading. The actual `.vert`/`.frag`
-  files live in `shaders/glsl/*` (raw-string imports via the Turbopack rule in
-  `next.config.ts`); the JS engine is `fluid-engine.ts`.
+- The raw-WebGL2 pour engine: hand rules in `stream.ts` (a pure, tested function),
+  playback in `pour-session.ts`, drawing in `pour-engine.ts`. See "Simulator
+  architecture" in `CLAUDE.md`. The `.vert`/`.frag` files live in `shaders/glsl/*`
+  (raw-string imports via the Turbopack rule in `next.config.ts`).
 
 ## Fidelity target
 
-**PourMyFriends** (the author's Expo/RN GLSL project) is the visual reference:
-espresso base + grain, crema tint by density, milk diffuse lighting, specular
-highlight, foam exponential absorption, rim shadow. Its RN code is **not portable
-as-is** — port the math and the look. The palette is in
-`CLAUDE.md`; the default sim params are in `DEFAULT_SIM_CONFIG`
-(`components/simulator/fluid-engine.ts`), which is the source of truth.
+`docs/superpowers/reference/pour-v6.html`, the prototype Guy approved by pouring
+with it. Deliberate differences are listed in `CLAUDE.md`. Guy's judgment of the
+feel wins over any measurement. Default settings live in
+`components/simulator/types.ts`.
 
 ## Rules
 
 - Target **~60fps** on a typical laptop. Cap simulation resolution and DPR;
   pause the rAF loop when the canvas is offscreen (IntersectionObserver).
-- **Graceful degradation:** if WebGL is unavailable (the engine
-  uses WebGL2 and falls back to WebGL1) or `prefers-reduced-motion`
-  is set, render a **static fallback** image instead — never a broken canvas.
-- Controls (pour height, speed, angle, flow rate, milk temp) must be
+- **Graceful degradation:** if WebGL2 or drawing to floating-point textures is
+  unavailable, or `prefers-reduced-motion` is set, render a **static fallback** image instead — never a broken canvas.
+- Controls (flow rate, pour speed, milk temperature, plus fine-tuning) must be
   **discoverable without instructions**, keyboard-operable, and labelled. Write
   live values to a params ref read each frame; don't re-render React per frame.
 - GLSL lives in real `.vert`/`.frag` files under `shaders/glsl/` (raw-string
