@@ -13,7 +13,7 @@ import { SectionShell } from "./section-shell";
 export function SimulatorSection() {
   return (
     <SectionShell section={SECTIONS.simulator} className="max-w-5xl">
-      <div className="mx-auto max-w-2xl">
+      <div className="max-w-2xl">
         <Prose body={SECTIONS.simulator.body} />
       </div>
       <Reveal className="mt-14">
