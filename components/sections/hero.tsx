@@ -1,4 +1,5 @@
 import { SECTIONS } from "@/content/sections";
+import { cn } from "@/lib/utils";
 import { CitationRefs } from "@/components/ui/citation-ref";
 import { Reveal } from "@/components/ui/reveal";
 import { BODY_TEXT } from "@/components/ui/revealed-paragraph";
@@ -37,7 +38,7 @@ export function Hero() {
       <Reveal delay={0.3}>
         <div className="mt-8 max-w-xl space-y-4">
           {hero.body.map((p) => (
-            <p key={p.text} className={BODY_TEXT}>
+            <p key={p.text} className={cn("relative", BODY_TEXT)}>
               {p.text}
               {p.cites ? <CitationRefs ids={p.cites} /> : null}
             </p>

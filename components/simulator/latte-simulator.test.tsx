@@ -370,7 +370,7 @@ describe("LatteSimulator", () => {
     expect(engine().sizes).toEqual([]);
     fireEvent.pointerUp(canvas, pointer(1, 53, 53));
     fireEvent.click(screen.getByRole("button", { name: "Pour for me" }));
-    runFrames(70, 40);
+    runFrames(130, 40);
     expect(engine().sizes).toEqual([768]);
   });
 
@@ -383,6 +383,14 @@ describe("LatteSimulator", () => {
     if (!fineTune) throw new Error("no Fine-tune group");
     expect(within(fineTune).getByLabelText("Leaf lines")).toBeTruthy();
     expect(within(fineTune).getByLabelText("Heart split")).toBeTruthy();
+  });
+
+  it("shows and announces the temperature's unit", () => {
+    renderOnScreen();
+    expect(screen.getByText("60 °C")).toBeTruthy();
+    expect(
+      screen.getByLabelText("Milk temperature").getAttribute("aria-valuetext"),
+    ).toBe("60 °C");
   });
 
   it("applies a slider to the pour in progress", () => {

@@ -36,7 +36,7 @@ export function ConceptCards({ concepts, intro }: ConceptCardsProps) {
               <h3 className="text-espresso-ink text-base font-semibold">
                 {c.term}
               </h3>
-              <p className="text-muted mt-2 text-sm leading-6">
+              <p className="text-muted relative mt-2 text-sm leading-6">
                 {c.plain}
                 {c.cites ? <CitationRefs ids={c.cites} /> : null}
               </p>

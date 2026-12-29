@@ -18,14 +18,16 @@ interface SimulatorControlsProps {
 }
 
 /**
- * Formats a control value for display, with decimals inferred from the step.
+ * Formats a control value for display, with decimals inferred from the step
+ * and the unit after it.
  * @param spec - The control spec (for step + range).
  * @param value - The numeric value.
  * @returns A short display string.
  */
 function formatValue(spec: ControlSpec, value: number): string {
   const decimals = spec.step < 1 ? (spec.step < 0.1 ? 2 : 1) : 0;
-  return value.toFixed(decimals);
+  const number = value.toFixed(decimals);
+  return spec.unit ? `${number} ${spec.unit}` : number;
 }
 
 /** Props for {@link Slider}. */
@@ -60,6 +62,7 @@ function Slider<K extends string>({ spec, value, onChange }: SliderProps<K>) {
         value={value}
         onChange={(e) => onChange(spec.key, Number(e.target.value))}
         className="bg-foam accent-crema mt-1.5 h-2 w-full cursor-pointer appearance-none rounded-full"
+        aria-valuetext={formatValue(spec, value)}
         aria-describedby={`${id}-hint`}
       />
       <p id={`${id}-hint`} className="text-muted mt-1 text-xs">

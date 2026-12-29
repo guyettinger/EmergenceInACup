@@ -35,7 +35,7 @@ export function RevealedParagraph({
 }: RevealedParagraphProps) {
   return (
     <Reveal delay={delay} className={className}>
-      <p className={cn(BODY_TEXT)}>
+      <p className={cn("relative", BODY_TEXT)}>
         {paragraph.text}
         {paragraph.cites ? <CitationRefs ids={paragraph.cites} /> : null}
       </p>

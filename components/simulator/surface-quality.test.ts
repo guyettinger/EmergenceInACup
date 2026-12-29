@@ -35,6 +35,10 @@ describe("createSurfaceQuality", () => {
     expect(play(() => 33.3)).toEqual([768, 1024]);
   });
 
+  it("stays sharp after one slow second while the page loads", () => {
+    expect(play((_size, i) => (i < 60 ? 24 : 16.7))).toEqual([]);
+  });
+
   it("ignores the gap after a pause", () => {
     expect(play((_size, i) => (i % 2 === 0 ? 16.7 : 5000))).toEqual([]);
   });

@@ -151,7 +151,7 @@ simulator payoff.
 | 2 History   | Italy/Seattle, Schomer, Kelly, Lupi, dates                 | wikipedia-latte-art                                          |
 | 3 Micro     | microfoam, crema colloid, density/buoyancy/surface tension | livescience-2016, wikipedia-latte-art                        |
 | 4 Macro     | self-organization, sensitivity, laminar [analogy], DDC     | nature-2017, jfm-2020, princeton-news-2017, smithsonian-2017 |
-| 5 Simulator | pour velocity as control parameter; mixing vs. layering    | nature-2017, smithsonian-2017                                |
+| 5 Simulator | none; the copy only describes the simulator itself         | (none)                                                       |
 | 6 Recap     | ties all of the above back together                        | (all)                                                        |
 
 ---

@@ -201,6 +201,29 @@ describe("a steadied pour", () => {
     expect(calls.commands).toEqual(live);
   });
 
+  it("starts where the next press lands, even before the last one settles", () => {
+    const { session, calls, run } = setUp();
+    session.setSteady(true);
+    session.press(-0.5, 0);
+    run(240);
+    session.move(0.2, 0);
+    run(2);
+    session.release();
+    run(1);
+    expect(calls.commands.at(-1)?.flow).toBeGreaterThan(0);
+    session.press(0.6, 0.3);
+    const before = calls.commands.length;
+    run(3);
+    const pours = calls.commands.slice(before).filter(({ flow }) => flow > 0);
+    expect(pours.length).toBeGreaterThan(0);
+    for (const { moves } of pours) {
+      for (const { at, wakeFrom } of moves) {
+        expect(at).toEqual([0.6, 0.3]);
+        expect(wakeFrom[0]).toBeCloseTo(0.6, 10);
+      }
+    }
+  });
+
   it("does not carry on after the cup is reset or hidden", () => {
     for (const stop of ["reset", "hide"] as const) {
       const { session, calls, run } = setUp();

@@ -132,12 +132,27 @@ export function createPourEngine({
   canvas,
   surfaceSize = SURFACE_SIZES[0],
 }: CreatePourEngineArgs): PourEngine {
-  const context = getContext(canvas);
-  if (!context) {
+  const gl = getContext(canvas);
+  if (!gl) {
     throw new Error("The latte simulator needs WebGL2 with float textures.");
   }
-  const gl = context;
+  try {
+    return buildEngine({ gl, canvas, surfaceSize });
+  } catch (error) {
+    // Frees whatever was made before the failure.
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    throw error;
+  }
+}
 
+/** Arguments for {@link buildEngine}. */
+interface BuildEngineArgs {
+  gl: WebGL2RenderingContext;
+  canvas: HTMLCanvasElement;
+  surfaceSize: SurfaceSize;
+}
+
+function buildEngine({ gl, canvas, surfaceSize }: BuildEngineArgs): PourEngine {
   const passes = {
     fillCup: compile(gl, noiseShader + fillCupShader),
     streamForce: compile(gl, streamForceShader),
@@ -166,6 +181,10 @@ export function createPourEngine({
       texture,
       0,
     );
+    const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    if (status !== gl.FRAMEBUFFER_COMPLETE && !gl.isContextLost()) {
+      throw new Error("This device can't draw to the textures it needs.");
+    }
     return { texture, framebuffer, size };
   }
 

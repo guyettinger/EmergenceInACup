@@ -50,7 +50,7 @@ export function LatteSimulator() {
   return (
     <div className="border-foam bg-milk grid gap-6 rounded-3xl border p-5 shadow-md sm:p-6 lg:grid-cols-[1fr_320px]">
       <div>
-        <div className="border-foam bg-espresso relative aspect-square w-full overflow-hidden rounded-2xl border">
+        <div className="border-foam bg-espresso relative aspect-square w-full overflow-hidden rounded-2xl border select-none [-webkit-touch-callout:none]">
           <canvas
             ref={canvasRef}
             className="absolute inset-0 h-full w-full cursor-crosshair touch-none"
