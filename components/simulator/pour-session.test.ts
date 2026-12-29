@@ -67,6 +67,25 @@ describe("live pours", () => {
     expect(calls.commands.at(-1)?.flow).toBe(0);
   });
 
+  it.each([false, true])(
+    "end when the cup is full, then rest (steadied: %s)",
+    (steady) => {
+      const { session, calls, run } = setUp();
+      session.setSteady(steady);
+      session.press(0, 0);
+      let frames = 0;
+      while (run(1).fill < 1 && frames < 3000) frames += 1;
+      expect(frames).toBeLessThan(3000);
+      expect(session.isPouring()).toBe(false);
+      run(700);
+      const { draws } = calls;
+      const steps = session.recording("full")?.hands.length;
+      run(300);
+      expect(calls.draws).toBe(draws);
+      expect(session.recording("full")?.hands).toHaveLength(steps ?? -1);
+    },
+  );
+
   it("empty the cup when they interrupt the demo", () => {
     const { session, calls, run } = setUp();
     session.playDemo();

@@ -51,7 +51,7 @@ export interface PourSession {
   press(x: number, y: number): void;
   /** Moves the stream. Ignored unless pouring. */
   move(x: number, y: number): void;
-  /** Whether the visitor is pouring. False again if the cup was hidden or emptied. */
+  /** Whether the visitor is pouring. False again if the cup fills, is hidden or is emptied. */
   isPouring(): boolean;
   /** Stops pouring. A steadied pour first finishes the movement under way. */
   release(): void;
@@ -184,6 +184,12 @@ export function createPourSession({
               run(next, params);
             }
             stepped = true;
+          }
+          // A full cup takes no more milk. Without this, a pour started by a
+          // click would run on until the visitor clicked again.
+          if (mode === "live" && state.fill >= 1) {
+            hand = { ...hand, down: false };
+            steadyHand.putDown();
           }
         }
         if (stepped || drawnShade !== params.shade) {

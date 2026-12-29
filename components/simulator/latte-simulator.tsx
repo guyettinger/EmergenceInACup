@@ -32,35 +32,47 @@ export function LatteSimulator() {
 
   const showFallback = reduced || !supported;
   const fallbackReason = reduced
-    ? "Showing a still latte because your device prefers reduced motion."
-    : "Your browser doesn't support the WebGL features this needs — here's a still latte instead.";
+    ? "Pouring is off because your device prefers reduced motion. Here's a still latte instead."
+    : "Pouring is off because your browser doesn't support the graphics it needs. Here's a still latte instead.";
+
+  if (showFallback) {
+    return (
+      <div className="border-foam bg-milk rounded-3xl border p-5 shadow-md sm:p-6">
+        <div className="mx-auto max-w-xl">
+          <SimulatorFallback reason={fallbackReason} />
+        </div>
+      </div>
+    );
+  }
+
+  const cupIsFull = status === "Cup is full";
 
   return (
     <div className="border-foam bg-milk grid gap-6 rounded-3xl border p-5 shadow-md sm:p-6 lg:grid-cols-[1fr_320px]">
       <div>
-        {showFallback ? (
-          <SimulatorFallback reason={fallbackReason} />
-        ) : (
-          <>
-            <div className="border-foam bg-espresso relative aspect-square w-full overflow-hidden rounded-2xl border">
-              <canvas
-                ref={canvasRef}
-                className="absolute inset-0 h-full w-full cursor-crosshair touch-none"
-                aria-label="Latte cup. Click to start and stop pouring milk, or touch and hold. Or use Pour for me."
-                role="img"
-              />
-              <p className="bg-espresso/70 text-foam pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs whitespace-nowrap">
+        <div className="border-foam bg-espresso relative aspect-square w-full overflow-hidden rounded-2xl border">
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 h-full w-full cursor-crosshair touch-none"
+            aria-label="Latte cup. Click to start and stop pouring milk, or touch and hold. Or use Pour for me."
+            role="img"
+          />
+          <p className="bg-espresso/70 text-foam pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs whitespace-nowrap">
+            {cupIsFull ? (
+              "Reset the cup to pour again"
+            ) : (
+              <>
                 <span className="pointer-coarse:hidden">
                   {pouring ? "Click to stop" : "Click to pour, then swing"}
                 </span>
                 <span className="hidden pointer-coarse:inline">
                   Touch and hold to pour
                 </span>
-              </p>
-            </div>
-            <PourStatusLine status={status} fullnessRef={fullnessRef} />
-          </>
-        )}
+              </>
+            )}
+          </p>
+        </div>
+        <PourStatusLine status={status} fullnessRef={fullnessRef} />
       </div>
 
       <div className="flex flex-col gap-5">
@@ -70,25 +82,23 @@ export function LatteSimulator() {
             setSettings((prev) => ({ ...prev, [key]: value }))
           }
         />
-        {!showFallback ? (
-          <div className="grid grid-cols-2 gap-3">
-            <Button size="md" onClick={pourDemo}>
-              Pour for me
-            </Button>
-            <Button variant="secondary" size="md" onClick={reset}>
-              Reset cup
-            </Button>
-            <Button
-              variant="secondary"
-              size="md"
-              className="col-span-2 disabled:cursor-not-allowed disabled:opacity-50"
-              onClick={replay}
-              disabled={!canReplay}
-            >
-              Replay my pour
-            </Button>
-          </div>
-        ) : null}
+        <div className="grid grid-cols-2 gap-3">
+          <Button size="md" onClick={pourDemo}>
+            Pour for me
+          </Button>
+          <Button variant="secondary" size="md" onClick={reset}>
+            Reset cup
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            className="col-span-2 disabled:cursor-not-allowed disabled:opacity-50"
+            onClick={replay}
+            disabled={!canReplay}
+          >
+            Replay my pour
+          </Button>
+        </div>
         <button
           type="button"
           onClick={() => setSettings(DEFAULT_POUR_SETTINGS)}

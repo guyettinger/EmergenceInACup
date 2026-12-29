@@ -138,6 +138,27 @@ describe("LatteSimulator", () => {
     expect(screen.getByText(/prefers reduced motion/)).toBeTruthy();
   });
 
+  it.each(["reduced motion", "an unsupported browser"])(
+    "offers no controls that do nothing with %s",
+    (reason) => {
+      if (reason === "reduced motion") world.reducedMotion = true;
+      else world.supported = false;
+      render(<LatteSimulator />);
+      expect(screen.queryAllByRole("slider")).toHaveLength(0);
+      expect(screen.queryAllByRole("button")).toHaveLength(0);
+      expect(screen.getByText(/pouring is off/i)).toBeTruthy();
+    },
+  );
+
+  it("says to reset once the cup is full", () => {
+    const canvas = renderOnScreen();
+    fireEvent.pointerDown(canvas, pointer(1, 53, 53));
+    runFrames(1500);
+    expect(screen.getByRole("status").textContent).toBe("Cup is full");
+    expect(screen.getByText("Reset the cup to pour again")).toBeTruthy();
+    expect(screen.queryByText("Click to pour, then swing")).toBeNull();
+  });
+
   it("plays the demo once the cup is on screen", () => {
     render(<LatteSimulator />);
     runFrames(20);
