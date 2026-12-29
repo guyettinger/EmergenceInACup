@@ -27,6 +27,8 @@ export interface SurfaceQuality {
 export function createSurfaceQuality(): SurfaceQuality {
   let index = 0;
   let previousMedian: number | null = null;
+  /** Whether the last look at the sharpest size was slow too. */
+  let slowBefore = false;
   let settled = false;
   let frames: number[] = [];
 
@@ -46,6 +48,12 @@ export function createSurfaceQuality(): SurfaceQuality {
       if (median <= SLOW_FRAME_MS || index === SURFACE_SIZES.length - 1) {
         settled = index === SURFACE_SIZES.length - 1;
         previousMedian = null;
+        slowBefore = false;
+        return null;
+      }
+      // One slow second may only be the page loading.
+      if (index === 0 && !slowBefore) {
+        slowBefore = true;
         return null;
       }
       previousMedian = median;

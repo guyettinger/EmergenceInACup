@@ -154,7 +154,7 @@ export const SECTIONS: Record<SectionId, SectionContent> = {
         text: "Then change one thing and pour again. Flow rate sets how much milk comes out, pour speed sets how hard it pushes the coffee, and milk temperature sets how thick it is. Small changes in your hand matter too. If you'd like to watch one first, press “Pour for me.”",
       },
       {
-        text: "The liquid here is simulated: milk takes up space, pushes the coffee aside, and folds each leaf around the last. A few details, like when the foam rises and how the heart splits, are rules tuned by eye to match a real pour.",
+        text: "The liquid here is simulated: milk takes up space, pushes the coffee aside, and folds each leaf around the last. A few details, like when the foam rises and how the heart splits, are rules tuned by eye to match a real pour. Milk temperature is simplified too: here, cooler milk acts thicker and warmer milk looser.",
       },
     ],
   },

@@ -94,6 +94,8 @@ export function createPourSession({
   let hand: HandInput = { x: 0, y: 0, down: false };
   const steadyHand = createSteadyHand();
   let steady = false;
+  /** Whether the milk must lift for a step, so a press starts where it lands. */
+  let lift = false;
   let visible = true;
   let idleSteps = REST_AFTER_STEPS;
   let drawnShade: number | null = null;
@@ -114,6 +116,7 @@ export function createPourSession({
     idleSteps = hands.length > 0 ? 0 : REST_AFTER_STEPS;
     drawnShade = null;
     steadyHand.putDown();
+    lift = false;
     clock.restart();
   }
 
@@ -135,6 +138,9 @@ export function createPourSession({
         recorded = [];
       }
       if (isResting()) clock.restart();
+      // The last pour may still be finishing its movement.
+      lift = recorded.at(-1)?.down ?? false;
+      steadyHand.putDown();
       hand = { x, y, down: true };
     },
     move(x, y) {
@@ -174,7 +180,10 @@ export function createPourSession({
           for (const due of clock.advance(now, hand)) {
             if (isResting()) break;
             if (mode === "live") {
-              const live = steady ? steadyHand.follow(due) : due;
+              let live = due;
+              if (lift) live = { ...due, down: false };
+              else if (steady) live = steadyHand.follow(due);
+              lift = false;
               recorded.push(live);
               recordedParams = params;
               run(live, params);

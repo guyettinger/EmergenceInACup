@@ -40,6 +40,8 @@ export interface ControlSpec<K extends string = string> {
   max: number;
   /** Slider step. */
   step: number;
+  /** Unit shown after the value, if it has one. */
+  unit?: string;
   /** Short hint shown under the label. */
   hint: string;
 }
@@ -70,7 +72,8 @@ export const POUR_SPECS: ControlSpec<keyof PourSettings>[] = [
     min: 50,
     max: 70,
     step: 1,
-    hint: "Cooler milk is thicker and settles fast; warmer milk is looser",
+    unit: "°C",
+    hint: "Here, cooler milk acts thicker and settles fast; warmer milk is looser",
   },
 ];
 

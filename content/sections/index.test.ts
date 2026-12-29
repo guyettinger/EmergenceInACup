@@ -10,6 +10,10 @@ describe("simulator copy", () => {
     expect(simulator).toMatch(/rules tuned by eye to match a real pour/);
   });
 
+  it("says milk temperature is simplified", () => {
+    expect(simulator).toMatch(/temperature is simplified/);
+  });
+
   it("names the controls the simulator has, and none it doesn't", () => {
     expect(simulator).toMatch(/Flow rate.*pour speed.*milk temperature/);
     expect(simulator).not.toMatch(/height|angle/);

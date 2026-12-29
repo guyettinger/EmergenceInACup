@@ -40,6 +40,54 @@ describe("createPourEngine", () => {
   );
 });
 
+describe("when the engine fails to start", () => {
+  /** A WebGL2 context where everything works except what is overridden. */
+  function workingWebGl2(overrides: Record<string, unknown>) {
+    const loseContext = vi.fn();
+    const base: Record<string, unknown> = {
+      FRAMEBUFFER_COMPLETE: 1,
+      checkFramebufferStatus: () => 1,
+      isContextLost: () => false,
+      getShaderParameter: () => true,
+      getProgramParameter: () => true,
+      createShader: () => ({}),
+      getExtension: () => ({ loseContext }),
+      ...overrides,
+    };
+    const gl = new Proxy(base, {
+      get: (target, name) =>
+        name in target ? target[String(name)] : () => ({}),
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(
+      gl as unknown as null,
+    );
+    return { loseContext };
+  }
+  const create = () =>
+    createPourEngine({ canvas: document.createElement("canvas") });
+
+  it("starts when everything works", () => {
+    const { loseContext } = workingWebGl2({});
+    expect(create).not.toThrow();
+    expect(loseContext).not.toHaveBeenCalled();
+  });
+
+  it("fails if the device can't draw to its textures", () => {
+    const { loseContext } = workingWebGl2({ checkFramebufferStatus: () => 0 });
+    expect(create).toThrow(/can't draw/);
+    expect(loseContext).toHaveBeenCalledOnce();
+  });
+
+  it("frees the graphics card if a shader fails", () => {
+    const { loseContext } = workingWebGl2({
+      getShaderParameter: () => false,
+      getShaderInfoLog: () => "bad shader",
+    });
+    expect(create).toThrow("bad shader");
+    expect(loseContext).toHaveBeenCalledOnce();
+  });
+});
+
 describe("shaders", () => {
   it("declare their version once, on the first line", () => {
     const { commonShader, fullscreenShader, ...rest } = shaders;

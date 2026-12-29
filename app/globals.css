@@ -85,15 +85,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Generous, readable defaults for long-form reading comfort. */
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
+/* Generous, readable defaults for long-form reading comfort. In the base layer
+   so utilities such as whitespace-nowrap can override them. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
-p {
-  text-wrap: pretty;
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* Smooth anchor scrolling for the jump-to-section nav — disabled below for
